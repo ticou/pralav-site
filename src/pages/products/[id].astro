@@ -1,0 +1,483 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const products = {
+    "sup-bachi": {
+      id: "sup-bachi",
+      name: "Sup Bachi",
+      description: "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
+      price: 100,
+      images: [
+        "/images/sup-bachi.jpg",
+        "/images/sup-bachi-2.jpg",
+        "/images/sup-bachi-3.jpg",
+      ],
+      category: "Couscous",
+      details: [
+        "100% naturel",
+        "Riche en nutriments",
+        "Sans conservateurs",
+        "Préparation facile"
+      ],
+      reviews: [
+        {
+          name: "Marie K.",
+          rating: 5,
+          comment: "Excellent produit, je le recommande vivement !"
+        },
+        {
+          name: "Jean D.",
+          rating: 4,
+          comment: "Très bon goût, mais l'emballage pourrait être amélioré."
+        }
+      ]
+    },
+    "sup-couscous": {
+      id: "sup-couscous",
+      name: "Sup Couscous",
+      description: "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
+      price: 50,
+      images: [
+        "/images/sup-couscous.jpg",
+        "/images/sup-couscous-2.jpg",
+        "/images/sup-couscous-3.jpg",
+      ],
+      category: "Couscous",
+      details: [
+        "100% naturel",
+        "Très doux",
+        "Riche en fibres",
+        "Préparation rapide"
+      ],
+      reviews: [
+        {
+          name: "Sophie M.",
+          rating: 5,
+          comment: "Parfait pour le petit-déjeuner !"
+        }
+      ]
+    },
+    "sup-cereale": {
+      id: "sup-cereale",
+      name: "Sup Céréale",
+      description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
+      price: 100,
+      images: [
+        "/images/sup-cereale.jpg",
+        "/images/sup-cereale-2.jpg",
+        "/images/sup-cereale-3.jpg",
+      ],
+      category: "Céréales",
+      details: [
+        "100% naturel",
+        "Riche en vitamines",
+        "Sans sucres ajoutés",
+        "Idéal pour le petit-déjeuner"
+      ],
+      reviews: [
+        {
+          name: "Paul R.",
+          rating: 5,
+          comment: "Mes enfants adorent !"
+        }
+      ]
+    },
+    "sup-the": {
+      id: "sup-the",
+      name: "Sup Thé",
+      description: "Thé Sougban - Pure saveur et une vie saine ! Notre thé traditionnel est composé d'ingrédients naturels sélectionnés pour leurs bienfaits et leur goût unique.",
+      price: 25,
+      images: [
+        "/images/sup-the.jpg",
+        "/images/sup-the-2.jpg",
+        "/images/sup-the-3.jpg",
+      ],
+      category: "Boissons",
+      details: [
+        "100% naturel",
+        "25 sachets par boîte",
+        "Riche en antioxydants",
+        "Saveur authentique"
+      ],
+      reviews: [
+        {
+          name: "Aminata T.",
+          rating: 5,
+          comment: "Un thé délicieux aux vertus exceptionnelles !"
+        }
+      ]
+    }
+  };
+
+  return Object.keys(products).map(id => ({
+    params: { id },
+    props: { product: products[id] }
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<Layout title={product.name}>
+  <div class="container mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Product Images Gallery -->
+      <div class="space-y-4">
+        <div class="relative rounded-lg overflow-hidden">
+          <img 
+            id="main-image"
+            src={product.images[0]} 
+            alt={product.name}
+            class="w-full aspect-square object-cover"
+          />
+          <span class="absolute top-4 right-4 bg-primary text-white px-4 py-2 rounded-full">
+            {product.price} FCFA
+          </span>
+          
+          <!-- Navigation Arrows -->
+          <button 
+            id="prev-image" 
+            class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button 
+            id="next-image" 
+            class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Thumbnails -->
+        <div class="flex gap-4 overflow-x-auto pb-2">
+          {product.images.map((image, index) => (
+            <button 
+              class="thumbnail-btn flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 transition-colors"
+              data-index={index}
+            >
+              <img 
+                src={image} 
+                alt={`${product.name} - Vue ${index + 1}`}
+                class="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div>
+        <h1 class="text-4xl font-bold mb-4">{product.name}</h1>
+        <p class="text-gray-600 mb-8">{product.description}</p>
+
+        <div class="mb-8">
+          <h2 class="text-2xl font-semibold mb-4">Caractéristiques</h2>
+          <ul class="space-y-2">
+            {product.details.map(detail => (
+              <li class="flex items-center">
+                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <button 
+          class="add-to-cart w-full bg-primary text-white py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors mb-8"
+          data-product={JSON.stringify(product)}
+        >
+          Ajouter au panier
+        </button>
+
+        <!-- Reviews Section -->
+        <div class="mt-12">
+          <h2 class="text-2xl font-semibold mb-6">Avis clients</h2>
+          
+          <!-- Reviews List -->
+          <div class="space-y-4 mb-8">
+            {product.reviews.map(review => (
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex items-center mb-2">
+                  <div class="flex mr-2">
+                    {Array.from({ length: review.rating }).map(() => (
+                      <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <span class="font-semibold">{review.name}</span>
+                </div>
+                <p class="text-gray-600">{review.comment}</p>
+              </div>
+            ))}
+          </div>
+
+          <!-- Review Form -->
+          <div class="bg-white p-6 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold mb-4">Donnez votre avis</h3>
+            <form id="review-form" class="space-y-4">
+              <input type="hidden" name="productId" value={product.id} />
+              <input type="hidden" name="productName" value={product.name} />
+              
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+                  Votre nom
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+                />
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                  Note
+                </label>
+                <div class="rating flex gap-1">
+                  {[1, 2, 3, 4, 5].map(rating => (
+                    <label class="rating-label cursor-pointer">
+                      <input
+                        type="radio"
+                        name="rating"
+                        value={rating}
+                        required
+                        class="hidden"
+                      />
+                      <svg class="w-8 h-8 star-icon" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label for="comment" class="block text-sm font-medium text-gray-700 mb-1">
+                  Votre commentaire
+                </label>
+                <textarea
+                  id="comment"
+                  name="comment"
+                  required
+                  rows="4"
+                  class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-primary text-white py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+              >
+                Envoyer mon avis
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .rating-label .star-icon {
+    @apply text-gray-300 transition-colors;
+  }
+
+  .rating-label:hover .star-icon,
+  .rating-label:hover ~ .rating-label .star-icon,
+  .rating-label input:checked ~ .rating-label .star-icon,
+  .rating-label input:checked + .star-icon {
+    @apply text-yellow-400;
+  }
+
+  .rating {
+    direction: rtl;
+  }
+
+  .rating > .rating-label:hover .star-icon,
+  .rating > .rating-label:hover ~ .rating-label .star-icon,
+  .rating > .rating-label input:checked ~ .rating-label .star-icon,
+  .rating > .rating-label input:checked + .star-icon {
+    @apply text-yellow-400;
+  }
+</style>
+
+<script>
+  // Image Gallery
+  const mainImage = document.getElementById('main-image') as HTMLImageElement;
+  const prevButton = document.getElementById('prev-image');
+  const nextButton = document.getElementById('next-image');
+  const thumbnails = document.querySelectorAll('.thumbnail-btn');
+  
+  let currentImageIndex = 0;
+  const images = Array.from(thumbnails).map(thumb => 
+    thumb.querySelector('img')?.getAttribute('src')
+  ).filter(Boolean) as string[];
+
+  function updateMainImage(index: number) {
+    currentImageIndex = index;
+    mainImage.src = images[index];
+    
+    // Update thumbnails active state
+    thumbnails.forEach((thumb, i) => {
+      if (i === index) {
+        thumb.classList.add('border-primary');
+      } else {
+        thumb.classList.remove('border-primary');
+      }
+    });
+  }
+
+  // Initialize first thumbnail as active
+  updateMainImage(0);
+
+  // Previous image
+  prevButton?.addEventListener('click', () => {
+    const newIndex = (currentImageIndex - 1 + images.length) % images.length;
+    updateMainImage(newIndex);
+  });
+
+  // Next image
+  nextButton?.addEventListener('click', () => {
+    const newIndex = (currentImageIndex + 1) % images.length;
+    updateMainImage(newIndex);
+  });
+
+  // Thumbnail clicks
+  thumbnails.forEach((thumb, index) => {
+    thumb.addEventListener('click', () => {
+      updateMainImage(index);
+    });
+  });
+
+  // Rating Stars
+  const ratingLabels = document.querySelectorAll('.rating-label');
+  const ratingInputs = document.querySelectorAll('input[name="rating"]');
+
+  ratingLabels.forEach((label, index) => {
+    label.addEventListener('click', () => {
+      const input = label.querySelector('input') as HTMLInputElement;
+      if (input) {
+        input.checked = true;
+        updateStars(parseInt(input.value));
+      }
+    });
+  });
+
+  function updateStars(rating: number) {
+    ratingLabels.forEach((label, index) => {
+      const star = label.querySelector('.star-icon');
+      if (star) {
+        if (index >= 5 - rating) {
+          star.classList.remove('text-gray-300');
+          star.classList.add('text-yellow-400');
+        } else {
+          star.classList.add('text-gray-300');
+          star.classList.remove('text-yellow-400');
+        }
+      }
+    });
+  }
+
+  // Review Form
+  const reviewForm = document.getElementById('review-form');
+
+  reviewForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+
+    const data = {
+      productId: formData.get('productId'),
+      productName: formData.get('productName'),
+      name: formData.get('name'),
+      rating: parseInt(formData.get('rating') as string),
+      comment: formData.get('comment')
+    };
+
+    try {
+      const response = await fetch('/api/submit-review', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (response.ok) {
+        Toastify({
+          text: "Merci pour votre avis !",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          className: "toastify",
+        }).showToast();
+        
+        (e.target as HTMLFormElement).reset();
+        updateStars(0);
+      } else {
+        throw new Error('Erreur lors de l\'envoi de l\'avis');
+      }
+    } catch (error) {
+      Toastify({
+        text: "Une erreur est survenue. Veuillez réessayer plus tard.",
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        className: "toastify",
+        style: {
+          background: "linear-gradient(to right, #ff0000, #ff5555)",
+        }
+      }).showToast();
+      console.error('Error:', error);
+    }
+  });
+
+  // Cart functionality
+  const addToCartButton = document.querySelector('.add-to-cart');
+  const cartCount = document.getElementById('cart-count');
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cartCount) {
+      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
+    }
+  }
+
+  addToCartButton?.addEventListener('click', () => {
+    const productData = JSON.parse(addToCartButton.getAttribute('data-product') || '{}');
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    const existingItem = cart.find(item => item.id === productData.id);
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({ ...productData, quantity: 1 });
+    }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+
+    // Show notification
+    Toastify({
+      text: "Produit ajouté au panier !",
+      duration: 3000,
+      gravity: "top",
+      position: "right",
+      className: "toastify",
+    }).showToast();
+  });
+
+  // Initialize cart count
+  updateCartCount();
+</script>

@@ -1,0 +1,315 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const communes = [
+  { nom: "Abobo", frais: 2000 },
+  { nom: "Adjamé", frais: 1500 },
+  { nom: "Attécoubé", frais: 1500 },
+  { nom: "Cocody", frais: 1000 },
+  { nom: "Koumassi", frais: 1500 },
+  { nom: "Marcory", frais: 1000 },
+  { nom: "Plateau", frais: 1000 },
+  { nom: "Port-Bouët", frais: 2000 },
+  { nom: "Treichville", frais: 1000 },
+  { nom: "Yopougon", frais: 2000 }
+];
+---
+
+<Layout title="Panier">
+  <div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Votre Panier</h1>
+
+    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cart items will be rendered here -->
+      <div class="lg:col-span-2">
+        <div id="cart-items" class="space-y-4">
+          <!-- Items will be dynamically inserted here -->
+        </div>
+      </div>
+
+      <!-- Order summary -->
+      <div class="bg-white p-6 rounded-lg shadow-md h-fit">
+        <h2 class="text-xl font-semibold mb-4">Résumé de la commande</h2>
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between">
+            <span>Sous-total</span>
+            <span id="subtotal">0 FCFA</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Livraison</span>
+            <span id="delivery-fee">0 FCFA</span>
+          </div>
+          <div class="border-t pt-2 font-semibold">
+            <div class="flex justify-between">
+              <span>Total</span>
+              <span id="total">0 FCFA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout form -->
+        <form id="checkout-form" class="space-y-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Nom complet *</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+            />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700">Numéro de téléphone *</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              required
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+            />
+          </div>
+          <div>
+            <label for="commune" class="block text-sm font-medium text-gray-700">Commune de livraison *</label>
+            <select
+              id="commune"
+              name="commune"
+              required
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+            >
+              <option value="">Sélectionnez une commune</option>
+              {communes.map(commune => (
+                <option value={commune.nom} data-frais={commune.frais}>
+                  {commune.nom} - {commune.frais} FCFA
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="address" class="block text-sm font-medium text-gray-700">Détails de l'adresse *</label>
+            <textarea
+              id="address"
+              name="address"
+              required
+              rows="3"
+              placeholder="Quartier, rue, immeuble, etc."
+              class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+          >
+            Commander
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Empty cart message -->
+    <div id="empty-cart" class="text-center py-12 hidden">
+      <h2 class="text-2xl font-semibold mb-4">Votre panier est vide</h2>
+      <p class="text-gray-600 mb-8">Découvrez nos produits et ajoutez-les à votre panier</p>
+      <a
+        href="/products"
+        class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+      >
+        Voir les produits
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const cartItems = document.getElementById('cart-items');
+  const subtotalElement = document.getElementById('subtotal');
+  const deliveryFeeElement = document.getElementById('delivery-fee');
+  const totalElement = document.getElementById('total');
+  const cartContent = document.getElementById('cart-content');
+  const emptyCart = document.getElementById('empty-cart');
+  const checkoutForm = document.getElementById('checkout-form');
+  const communeSelect = document.getElementById('commune') as HTMLSelectElement;
+
+  let currentDeliveryFee = 0;
+
+  communeSelect?.addEventListener('change', () => {
+    const selectedOption = communeSelect.selectedOptions[0];
+    currentDeliveryFee = parseInt(selectedOption.dataset.frais || '0');
+    updateTotals();
+  });
+
+  function updateTotals() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const total = subtotal + currentDeliveryFee;
+
+    if (subtotalElement) subtotalElement.textContent = `${subtotal} FCFA`;
+    if (deliveryFeeElement) deliveryFeeElement.textContent = `${currentDeliveryFee} FCFA`;
+    if (totalElement) totalElement.textContent = `${total} FCFA`;
+  }
+
+  function updateCart() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    if (cart.length === 0) {
+      cartContent?.classList.add('hidden');
+      emptyCart?.classList.remove('hidden');
+      return;
+    }
+
+    cartContent?.classList.remove('hidden');
+    emptyCart?.classList.add('hidden');
+
+    if (!cartItems) return;
+
+    cartItems.innerHTML = cart.map(item => `
+      <div class="flex items-center bg-white p-4 rounded-lg shadow-md">
+        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-md">
+        <div class="ml-4 flex-grow">
+          <a href="/products/${item.id}" class="font-semibold hover:text-primary transition-colors">${item.name}</a>
+          <p class="text-gray-600">${item.price} FCFA</p>
+          <div class="flex items-center mt-2">
+            <button 
+              class="quantity-btn bg-gray-200 px-3 py-1 rounded-l" 
+              data-action="decrease"
+              data-id="${item.id}"
+            >-</button>
+            <span class="px-4 py-1 bg-gray-100">${item.quantity}</span>
+            <button 
+              class="quantity-btn bg-gray-200 px-3 py-1 rounded-r"
+              data-action="increase"
+              data-id="${item.id}"
+            >+</button>
+          </div>
+        </div>
+        <button 
+          class="remove-item ml-4 text-red-500 hover:text-red-700"
+          data-id="${item.id}"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    `).join('');
+
+    updateTotals();
+
+    // Add event listeners
+    document.querySelectorAll('.quantity-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.getAttribute('data-action');
+        const id = button.getAttribute('data-id');
+        updateQuantity(id, action === 'increase' ? 1 : -1);
+      });
+    });
+
+    document.querySelectorAll('.remove-item').forEach(button => {
+      button.addEventListener('click', () => {
+        const id = button.getAttribute('data-id');
+        removeItem(id);
+      });
+    });
+  }
+
+  function updateQuantity(id: string, change: number) {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const item = cart.find(item => item.id === id);
+    
+    if (item) {
+      item.quantity = Math.max(0, item.quantity + change);
+      if (item.quantity === 0) {
+        removeItem(id);
+      } else {
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCart();
+        updateCartCount();
+      }
+    }
+  }
+
+  function removeItem(id: string) {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const newCart = cart.filter(item => item.id !== id);
+    localStorage.setItem('cart', JSON.stringify(newCart));
+    updateCart();
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cartCount = document.getElementById('cart-count');
+    if (cartCount) {
+      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
+    }
+  }
+
+  // Handle form submission
+  checkoutForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target as HTMLFormElement);
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+    const orderData = {
+      customer: {
+        name: formData.get('name'),
+        phone: formData.get('phone'),
+        email: formData.get('email'),
+        commune: formData.get('commune'),
+        address: formData.get('address')
+      },
+      items: cart,
+      total: cart.reduce((total, item) => total + (item.price * item.quantity), 0) + currentDeliveryFee
+    };
+
+    try {
+      const response = await fetch('/api/submit-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(orderData)
+      });
+
+      if (response.ok) {
+        Toastify({
+          text: "Commande envoyée avec succès ! Nous vous contacterons bientôt.",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          className: "toastify",
+        }).showToast();
+        
+        localStorage.removeItem('cart');
+        updateCart();
+        updateCartCount();
+      } else {
+        throw new Error('Erreur lors de l\'envoi de la commande');
+      }
+    } catch (error) {
+      Toastify({
+        text: "Une erreur est survenue. Veuillez réessayer plus tard.",
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        className: "toastify",
+        style: {
+          background: "linear-gradient(to right, #ff0000, #ff5555)",
+        }
+      }).showToast();
+      console.error('Error:', error);
+    }
+  });
+
+  // Initialize cart on page load
+  updateCart();
+</script>
