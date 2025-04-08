@@ -306,9 +306,12 @@ const communes = [
           background: "linear-gradient(to right, #ff0000, #ff5555)",
         }
       }).showToast();
-      console.error('Error:', error);
+      // console.error('Error:', error);
     }
   });
+
+  // Initialize cart count
+  updateCartCount();
 
   // Initialize cart on page load
   updateCart();

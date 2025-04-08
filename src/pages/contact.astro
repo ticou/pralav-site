@@ -152,6 +152,36 @@ import Layout from '../layouts/Layout.astro';
             </div>
 
             <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+                Numéro de téléphone *
+              </label>
+              <input
+                type="phone"
+                id="phone"
+                name="phone"
+                required
+                class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+                placeholder="+2250734343434"
+              />
+            </div>
+          </div>
+
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">
+              Sujet *
+              </label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
+              placeholder="Sujet de votre message"
+              />
+            </div>
+
+            <div>
               <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
                 Email *
               </label>
@@ -166,19 +196,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
 
-          <div>
-            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">
-              Sujet *
-            </label>
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              required
-              class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors"
-              placeholder="Sujet de votre message"
-            />
-          </div>
+          
 
           <div>
             <label for="message" class="block text-sm font-medium text-gray-700 mb-1">
@@ -220,27 +238,66 @@ import Layout from '../layouts/Layout.astro';
       name: formData.get('name'),
       email: formData.get('email'),
       subject: formData.get('subject'),
-      message: formData.get('message')
+      message: formData.get('message'),
+      phone: formData.get('phone')
     };
 
     try {
+
+
+      console.log('JSON.stringify(data) ', JSON.stringify(data));
+      console.log('data ', data);
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify({
+          name: formData.get('name'),
+          email: formData.get('email'),
+          subject: formData.get('subject'),
+          phone: formData.get('phone'),
+          message: formData.get('message')
+        })
       });
 
       if (response.ok) {
-        alert('Message envoyé avec succès !');
+        Toastify({
+          text: "Message envoyé avec succès ! Nous vous contacterons bientôt.",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          className: "toastify",
+        }).showToast();
         (e.target as HTMLFormElement).reset();
       } else {
+              console.log('response:', response);
+
         throw new Error('Erreur lors de l\'envoi du message');
       }
     } catch (error) {
-      alert('Une erreur est survenue. Veuillez réessayer plus tard.');
-      console.error('Error:', error);
+      Toastify({
+          text: "Une erreur est survenue. Veuillez réessayer plus tard.",
+          duration: 3000,
+          gravity: "top",
+          position: "right",
+          className: "toastify",
+          style: {
+            background: "linear-gradient(to right, #ff0000, #ff5555)",
+          }
+        }).showToast();
+    // console.error('Error:', error);
     }
   });
+
+  const cartCount = document.getElementById('cart-count');
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cartCount) {
+      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
+    }
+  }
+  // Initialize cart count
+  updateCartCount();
 </script>

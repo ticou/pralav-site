@@ -115,3 +115,16 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </div>
 </Layout>
+
+<script>
+  const cartCount = document.getElementById('cart-count');
+
+  function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cartCount) {
+      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
+    }
+  }
+  // Initialize cart count
+  updateCartCount();
+</script>

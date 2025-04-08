@@ -115,19 +115,12 @@ const featuredProducts = [
               <div class="flex items-center justify-between">
                 <span class="text-lg font-bold">{product.price} FCFA</span>
                 <div class="product-actions">
-                  <div class="quantity-controls hidden">
-                    <button 
-                      class="decrease-btn bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors"
-                    >-</button>
+                 <!-- <div class="quantity-controls hidden">
+                    <button class="decrease-btn bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors">-</button>
                     <span class="quantity px-3 py-1 bg-gray-100">0</span>
-                    <button 
-                      class="increase-btn bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors"
-                    >+</button>
-                  </div>
-                  <button 
-                    class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors"
-                    data-product={JSON.stringify(product)}
-                  >
+                    <button class="increase-btn bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors">+</button>
+                  </div> -->
+                  <button class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors" data-product={JSON.stringify(product)}>
                     Ajouter au panier
                   </button>
                 </div>
@@ -144,7 +137,11 @@ const featuredProducts = [
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
       <div class="relative">
-        <div id="testimonials-container" class="flex transition-transform duration-500 ease-in-out">
+        <div 
+          id="testimonials-container" 
+          class="flex transition-transform duration-500 ease-in-out"
+          style={`width: ${testimonials.length * 100}%`}
+        >
           {testimonials.map(testimonial => (
             <div class="flex-shrink-0 w-full md:w-1/3 px-4">
               <div class="bg-white p-6 rounded-lg shadow h-full">
@@ -161,20 +158,12 @@ const featuredProducts = [
             </div>
           ))}
         </div>
-        
-        <!-- Navigation Buttons -->
-        <button 
-          id="prev-testimonial" 
-          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-        >
+        <button id="prev-testimonial" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
-        <button 
-          id="next-testimonial" 
-          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-        >
+        <button id="next-testimonial" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -186,16 +175,9 @@ const featuredProducts = [
   <!-- CTA Section -->
   <section class="bg-primary py-16">
     <div class="container mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold text-white mb-6">
-        Prêt à découvrir nos produits ?
-      </h2>
-      <p class="text-white/90 text-xl mb-8">
-        Commandez dès maintenant et faites-vous livrer partout en Côte d'Ivoire
-      </p>
-      <a 
-        href="/products" 
-        class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
-      >
+      <h2 class="text-3xl font-bold text-white mb-6">Prêt à découvrir nos produits ?</h2>
+      <p class="text-white/90 text-xl mb-8">Commandez dès maintenant et faites-vous livrer partout en Côte d'Ivoire</p>
+      <a href="/products" class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block">
         Voir le catalogue
       </a>
     </div>
@@ -207,24 +189,42 @@ const featuredProducts = [
   const container = document.getElementById('testimonials-container');
   const prevButton = document.getElementById('prev-testimonial');
   const nextButton = document.getElementById('next-testimonial');
-  
+
   let currentIndex = 0;
   const testimonialCount = container?.children.length || 0;
-  const slideWidth = 100 / 3; // Pour afficher 3 témoignages à la fois
 
   function updateSlidePosition() {
     if (container) {
-      container.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile) {
+        // Un seul témoignage visible
+        Array.from(container.children).forEach((child, index) => {
+          child.classList.toggle('hidden', index !== currentIndex);
+        });
+      } else {
+        const slideWidth = 100 / 3; // Pour afficher 3 témoignages à la fois
+        container.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
+      }
     }
   }
 
   function nextSlide() {
-    currentIndex = (currentIndex + 1) % (testimonialCount - 2);
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      currentIndex = (currentIndex + 1) % testimonialCount;
+    } else {
+      currentIndex = (currentIndex + 1) % (testimonialCount - 2);
+    }
     updateSlidePosition();
   }
 
   function prevSlide() {
-    currentIndex = (currentIndex - 1 + testimonialCount - 2) % (testimonialCount - 2);
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      currentIndex = (currentIndex - 1 + testimonialCount) % testimonialCount;
+    } else {
+      currentIndex = (currentIndex - 1 + (testimonialCount - 2)) % (testimonialCount - 2);
+    }
     updateSlidePosition();
   }
 
@@ -234,7 +234,6 @@ const featuredProducts = [
   // Auto-scroll
   let autoScrollInterval = setInterval(nextSlide, 5000);
 
-  // Pause auto-scroll on hover
   container?.addEventListener('mouseenter', () => {
     clearInterval(autoScrollInterval);
   });
@@ -243,26 +242,30 @@ const featuredProducts = [
     autoScrollInterval = setInterval(nextSlide, 5000);
   });
 
+  updateSlidePosition();
+
   // Cart functionality
-  function updateProductCard(productId: string) {
+  function updateProductCard(productId) {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     const cartItem = cart.find(item => item.id === productId);
     const productCard = document.querySelector(`[data-product-id="${productId}"]`);
-    
+
     if (!productCard) return;
 
     const quantityControls = productCard.querySelector('.quantity-controls');
     const addToCartButton = productCard.querySelector('.add-to-cart');
     const quantitySpan = productCard.querySelector('.quantity');
 
+    /*
     if (cartItem && cartItem.quantity > 0) {
-      if (quantityControls) quantityControls.classList.remove('hidden');
-      if (addToCartButton) addToCartButton.classList.add('hidden');
-      if (quantitySpan) quantitySpan.textContent = cartItem.quantity.toString();
+      quantityControls?.classList.remove('hidden');
+      addToCartButton?.classList.add('hidden');
+      quantitySpan.textContent = cartItem.quantity.toString();
     } else {
-      if (quantityControls) quantityControls.classList.add('hidden');
-      if (addToCartButton) addToCartButton.classList.remove('hidden');
-    }
+      quantityControls?.classList.add('hidden');
+      addToCartButton?.classList.remove('hidden');
+      quantitySpan.textContent = '0';
+    }*/
   }
 
   function updateAllProductCards() {
@@ -272,21 +275,23 @@ const featuredProducts = [
     });
   }
 
-  function updateQuantity(productId: string, change: number) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const item = cart.find(item => item.id === productId);
-    
-    if (item) {
+  function updateQuantity(productId, change) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    let item = cart.find(item => item.id === productId);
+
+    if (!item && change > 0) {
+      item = { id: productId, quantity: 1 };
+      cart.push(item);
+    } else if (item) {
       item.quantity = Math.max(0, item.quantity + change);
       if (item.quantity === 0) {
-        const newCart = cart.filter(i => i.id !== productId);
-        localStorage.setItem('cart', JSON.stringify(newCart));
-      } else {
-        localStorage.setItem('cart', JSON.stringify(cart));
+        cart = cart.filter(i => i.id !== productId);
       }
-      updateCartCount();
-      updateProductCard(productId);
     }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    updateProductCard(productId);
   }
 
   function updateCartCount() {
@@ -297,7 +302,15 @@ const featuredProducts = [
     }
   }
 
-  // Initialize product cards
+  function cleanCartStorage() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const cleaned = cart.filter(item => item.quantity > 0);
+    localStorage.setItem('cart', JSON.stringify(cleaned));
+  }
+
+  cleanCartStorage();
+
+  // Ajouter les cartes de produit et gérer les événements
   document.querySelectorAll('[data-product-id]').forEach(card => {
     const productId = card.getAttribute('data-product-id');
     if (!productId) return;
@@ -330,7 +343,7 @@ const featuredProducts = [
       updateProductCard(productId);
 
       Toastify({
-        text: "Produit ajouté au panier !",
+        text: "Produit " + productData.name + " ajouté au panier !",
         duration: 3000,
         gravity: "top",
         position: "right",
@@ -339,11 +352,9 @@ const featuredProducts = [
     });
   });
 
-  // Initialize cart count and product cards
   updateCartCount();
   updateAllProductCards();
 
-  // Update cart count when storage changes
   window.addEventListener('storage', (e) => {
     if (e.key === 'cart') {
       updateCartCount();
@@ -352,12 +363,21 @@ const featuredProducts = [
   });
 </script>
 
+
 <style>
   .product-actions {
     @apply flex items-center space-x-2;
   }
-
   .quantity-controls {
     @apply flex items-center;
   }
+  #testimonials-container {
+    display: flex;
+    transition: transform 0.3s ease-in-out;
+    width: 300%; /* ou 100% * nb de slides total */
+  }
+  .testimonial-card {
+    width: 100% / visibleCount; /* Utiliser flex: 0 0 calc(100% / n) en CSS */
+  }
+
 </style>

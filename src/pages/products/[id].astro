@@ -439,7 +439,7 @@ const { product } = Astro.props;
           background: "linear-gradient(to right, #ff0000, #ff5555)",
         }
       }).showToast();
-      console.error('Error:', error);
+     // console.error('Error:', error);
     }
   });
 
@@ -470,7 +470,7 @@ const { product } = Astro.props;
 
     // Show notification
     Toastify({
-      text: "Produit ajouté au panier !",
+      text: "Produit " + productData.name + " ajouté au panier !",
       duration: 3000,
       gravity: "top",
       position: "right",

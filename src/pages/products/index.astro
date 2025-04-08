@@ -84,6 +84,7 @@ const categories = [...new Set(products.map(p => p.category))];
             <div class="flex items-center justify-between">
               <span class="text-lg font-bold">{product.price} FCFA</span>
               <div class="product-actions">
+                <!--  
                 <div class="quantity-controls hidden">
                   <button 
                     class="decrease-btn bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors"
@@ -94,7 +95,8 @@ const categories = [...new Set(products.map(p => p.category))];
                     class="increase-btn bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors"
                     onclick="event.preventDefault()"
                   >+</button>
-                </div>
+                </div> 
+                -->
                 <button 
                   class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors"
                   data-product={JSON.stringify(product)}
@@ -156,6 +158,7 @@ const categories = [...new Set(products.map(p => p.category))];
     const addToCartButton = productCard.querySelector('.add-to-cart');
     const quantitySpan = productCard.querySelector('.quantity');
 
+    /*
     if (cartItem) {
       if (quantityControls) quantityControls.classList.remove('hidden');
       if (addToCartButton) addToCartButton.classList.add('hidden');
@@ -164,6 +167,7 @@ const categories = [...new Set(products.map(p => p.category))];
       if (quantityControls) quantityControls.classList.add('hidden');
       if (addToCartButton) addToCartButton.classList.remove('hidden');
     }
+    */
   }
 
   function updateAllProductCards() {
@@ -226,7 +230,7 @@ const categories = [...new Set(products.map(p => p.category))];
 
       // Show toast notification
       Toastify({
-        text: "Produit ajouté au panier !",
+        text: "Produit " + product.name + " ajouté au panier !",
         duration: 3000,
         gravity: "top",
         position: "right",
