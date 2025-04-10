@@ -20,5 +20,5 @@ RUN npm run build
 # Exposer le port sur lequel l'application va tourner
 EXPOSE 3000
 
-# Démarrer l'application
-CMD ["npm", "start"]
+# Démarrer l'application en mode preview
+CMD ["npm", "run", "preview"]
