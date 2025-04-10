@@ -19,7 +19,8 @@ export const POST: APIRoute = async ({ request }) => {
     const data = await request.json();
     const { productId, productName, name, rating, comment } = data;
     const mailOptions = {
-      from: "SITE PRALAV",
+      // from: "SITE PRALAV",
+      from: "contact@close-apps.com",
       to: ["coulctm@gmail.com", "coulibalycast@gmail.com"],
       subject: `Nouvel avis sur ${productName}`,
       text: `
