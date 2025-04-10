@@ -19,8 +19,8 @@ export const POST: APIRoute = async ({ request }) => {
     const data = await request.json();
     const { productId, productName, name, rating, comment } = data;
     const mailOptions = {
-      from: import.meta.env.EMAIL_USER,
-      to: import.meta.env.ADMIN_EMAIL,
+      from: import.meta.env.EMAIL_SENDER,
+      to: [import.meta.env.ADMIN_EMAIL, import.meta.env.ADMIN_2_EMAIL],
       subject: `Nouvel avis sur ${productName}`,
       text: `
 Nouvel avis client reçu !
