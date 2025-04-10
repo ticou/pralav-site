@@ -2,7 +2,7 @@
 import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
-
+export const prerender = false;
 const transporter = nodemailer.createTransport({
   host: import.meta.env.SMTP_HOST,
   port: parseInt(import.meta.env.SMTP_PORT || "587"),

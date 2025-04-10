@@ -2,7 +2,7 @@
 import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
-
+export const prerender = false;
 const transporter = nodemailer.createTransport({
   host: import.meta.env.SMTP_HOST,
   port: parseInt(import.meta.env.SMTP_PORT || "587"),
@@ -17,7 +17,8 @@ const transporter = nodemailer.createTransport({
 export const POST: APIRoute = async ({ request }) => {
   try {
     const data = await request.json();
-    const { name, email, subject, phone, message } = data;
+
+    const { email, message, name, phone, subject } = data;
 
     const mailOptions = {
       from: import.meta.env.EMAIL_USER,

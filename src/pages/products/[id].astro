@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-export async function getStaticPaths() {
+// export async function getStaticPaths() {
   const products = {
     "sup-bachi": {
       id: "sup-bachi",
@@ -110,13 +110,22 @@ export async function getStaticPaths() {
     }
   };
 
+/*
   return Object.keys(products).map(id => ({
     params: { id },
     props: { product: products[id] }
   }));
-}
+  */
+// }
 
-const { product } = Astro.props;
+export const prerender = false;
+
+const { id } = Astro.params;
+const product = products[id];
+
+if (!product) {
+  return Astro.redirect('/404');
+}
 ---
 
 <Layout title={product.name}>

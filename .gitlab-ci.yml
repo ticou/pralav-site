@@ -1,0 +1,47 @@
+stages:
+  - publish
+  - deploy
+
+variables:
+  DOCKER_IMAGE: "$CI_REGISTRY_USER/$DOCKER_IMAGE_SITE_WEB:v1"
+
+
+# Docker image creation and publishing
+create_and_publish_image:
+  stage: publish
+  image: docker:24.0.5  # Version spécifique de docker
+  services:
+    - docker:24.0.5-dind  # Même version pour dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"  # Nécessaire pour les versions récentes
+    DOCKER_DRIVER: overlay2
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD"
+  script:
+    - docker build -t $DOCKER_IMAGE .
+    - docker push $DOCKER_IMAGE
+  only:
+    - main
+    - master
+  
+# Deployment
+deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -p $PORT_SERVER $SERVER >> ~/.ssh/known_hosts
+  script:
+    - ssh $USER@$SERVER "
+        cd $REP_SITE_WEB &&
+        docker compose pull &&
+        docker compose down &&
+        docker compose up -d"
+  when: manual # Ce job doit être déclenché manuellement
+  only:
+    - main
+    - master
