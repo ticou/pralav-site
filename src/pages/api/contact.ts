@@ -21,7 +21,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const mailOptions = {
       from: import.meta.env.EMAIL_USER,
-      to: import.meta.env.ADMIN_EMAIL,
+      to: [import.meta.env.ADMIN_EMAIL, import.meta.env.ADMIN_2_EMAIL],
       subject: `Contact PRALAV: ${subject}`,
       text: `
 Nouveau message de contact :

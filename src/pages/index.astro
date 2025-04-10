@@ -132,7 +132,7 @@ const featuredProducts = [
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- Testimonials 
   <section class="bg-gray-50 py-16 overflow-hidden">
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
@@ -171,6 +171,52 @@ const featuredProducts = [
       </div>
     </div>
   </section>
+  -->
+
+  <!-- Testimonials -->
+  <section class="bg-gray-50 py-16 overflow-hidden">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
+      <div class="relative">
+        <div id="testimonials-container" class="flex transition-transform duration-500 ease-in-out">
+          {testimonials.map(testimonial => (
+            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
+              <div class="bg-white p-6 rounded-lg shadow h-full">
+                <div class="flex items-center mb-4">
+                  {Array.from({ length: testimonial.rating }).map(() => (
+                    <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <p class="text-gray-600 mb-4">{testimonial.comment}</p>
+                <p class="font-semibold">{testimonial.name}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        
+        <!-- Navigation Buttons -->
+        <button 
+          id="prev-testimonial" 
+          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button 
+          id="next-testimonial" 
+          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA Section -->
   <section class="bg-primary py-16">
@@ -189,42 +235,24 @@ const featuredProducts = [
   const container = document.getElementById('testimonials-container');
   const prevButton = document.getElementById('prev-testimonial');
   const nextButton = document.getElementById('next-testimonial');
-
+  
   let currentIndex = 0;
   const testimonialCount = container?.children.length || 0;
+  const slideWidth = 100 / 3; // Pour afficher 3 témoignages à la fois
 
   function updateSlidePosition() {
     if (container) {
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
-        // Un seul témoignage visible
-        Array.from(container.children).forEach((child, index) => {
-          child.classList.toggle('hidden', index !== currentIndex);
-        });
-      } else {
-        const slideWidth = 100 / 3; // Pour afficher 3 témoignages à la fois
-        container.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
-      }
+      container.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
     }
   }
 
   function nextSlide() {
-    const isMobile = window.innerWidth <= 768;
-    if (isMobile) {
-      currentIndex = (currentIndex + 1) % testimonialCount;
-    } else {
-      currentIndex = (currentIndex + 1) % (testimonialCount - 2);
-    }
+    currentIndex = (currentIndex + 1) % (testimonialCount - 2);
     updateSlidePosition();
   }
 
   function prevSlide() {
-    const isMobile = window.innerWidth <= 768;
-    if (isMobile) {
-      currentIndex = (currentIndex - 1 + testimonialCount) % testimonialCount;
-    } else {
-      currentIndex = (currentIndex - 1 + (testimonialCount - 2)) % (testimonialCount - 2);
-    }
+    currentIndex = (currentIndex - 1 + testimonialCount - 2) % (testimonialCount - 2);
     updateSlidePosition();
   }
 
@@ -234,6 +262,7 @@ const featuredProducts = [
   // Auto-scroll
   let autoScrollInterval = setInterval(nextSlide, 5000);
 
+  // Pause auto-scroll on hover
   container?.addEventListener('mouseenter', () => {
     clearInterval(autoScrollInterval);
   });
@@ -241,8 +270,6 @@ const featuredProducts = [
   container?.addEventListener('mouseleave', () => {
     autoScrollInterval = setInterval(nextSlide, 5000);
   });
-
-  updateSlidePosition();
 
   // Cart functionality
   function updateProductCard(productId) {
@@ -371,13 +398,6 @@ const featuredProducts = [
   .quantity-controls {
     @apply flex items-center;
   }
-  #testimonials-container {
-    display: flex;
-    transition: transform 0.3s ease-in-out;
-    width: 300%; /* ou 100% * nb de slides total */
-  }
-  .testimonial-card {
-    width: 100% / visibleCount; /* Utiliser flex: 0 0 calc(100% / n) en CSS */
-  }
+  
 
 </style>
