@@ -4,12 +4,12 @@ import nodemailer from "nodemailer";
 import type { APIRoute } from "astro";
 export const prerender = false;
 const transporter = nodemailer.createTransport({
-  host: import.meta.env.SMTP_HOST,
-  port: parseInt(import.meta.env.SMTP_PORT || "587"),
+  host: "mail.close-apps.com",
+  port: 25,
   secure: false, // true si port 465
   auth: {
-    user: import.meta.env.EMAIL_USER,
-    pass: import.meta.env.EMAIL_PASS,
+    user: "contact@close-apps.com",
+    pass: "Close-@pps10",
   },
 });
 
@@ -29,8 +29,8 @@ export const POST: APIRoute = async ({ request }) => {
       .join("\n");
 
     const mailOptions = {
-      from: import.meta.env.EMAIL_SENDER,
-      to: [import.meta.env.ADMIN_EMAIL, import.meta.env.ADMIN_2_EMAIL],
+      from: "SITE PRALAV",
+      to: ["coulctm@gmail.com", "coulibalycast@gmail.com"],
       subject: "Nouvelle commande PRALAV",
       text: `
 Nouvelle commande reçue !
