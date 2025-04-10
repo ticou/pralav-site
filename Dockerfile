@@ -1,25 +1,32 @@
-# Utilisation de l'image Node.js officielle comme base
-FROM node:18-alpine
+# Étape de build
+FROM node:20-alpine AS build
 
-# Définir le répertoire de travail dans le conteneur
 WORKDIR /app
 
-# Copier les fichiers package.json et package-lock.json
-# pour installer les dépendances
-COPY package*.json ./
+# Copie des fichiers de configuration pour installer les dépendances
+COPY package.json package-lock.json* ./
 
-# Installer les dépendances
-RUN npm install --production
+# Installation des dépendances
+RUN npm ci
 
-# Copier tout le reste du projet dans le conteneur
+# Copie du reste des fichiers du projet
 COPY . .
 
-# Construire l'application si c'est un projet Astro ou Next.js
+# Build du projet Astro
 RUN npm run build
 
-# Exposer le port sur lequel l'application va tourner
-EXPOSE 3000
+# Étape de production
+FROM node:20-alpine AS runtime
 
+WORKDIR /app
 
-# Démarrer l'application en mode preview
-CMD ["npm", "run", "preview"]
+# Copie seulement les fichiers nécessaires depuis l'étape de build
+COPY --from=build /app/dist /app/dist
+COPY --from=build /app/node_modules /app/node_modules
+COPY --from=build /app/package.json /app/package.json
+
+# Exposition du port par défaut d'Astro
+EXPOSE 4321
+
+# Commande pour démarrer le serveur
+CMD ["node", "./node_modules/.bin/astro", "preview", "--host", "0.0.0.0"]
