@@ -22,7 +22,11 @@ export const POST: APIRoute = async ({ request }) => {
 
     const mailOptions = {
       from: "SITE PRALAV <contact@close-apps.com>",
-      to: ["coulctm@gmail.com", "coulibalycast@gmail.com"],
+      to: [
+        "coulctm@gmail.com",
+        "coulibalycast@gmail.com",
+        "supbachi@gmail.com",
+      ],
       subject: `Contact PRALAV: ${subject}`,
       text: `
 Nouveau message de contact :
