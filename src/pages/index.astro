@@ -52,51 +52,109 @@ const featuredProducts = [
     image: "/images/sup-cereale.jpg"
   }
 ];
+
+const heroSlides = [
+  {
+    title: "Découvrez nos produits alimentaires africains",
+    description: "Des produits 100% naturels, fabriqués avec soin en Côte d'Ivoire",
+    image: "/images/hero-image-2.jpg"
+  },
+  {
+    title: "La qualité au meilleur prix",
+    description: "Des produits authentiques pour votre bien-être quotidien",
+    image: "/images/hero-image.jpg"
+  },
+  {
+    title: "Livraison dans toute la Côte d'Ivoire",
+    description: "Commandez en ligne et faites-vous livrer où que vous soyez",
+    image: "/images/sup-couscous.jpg"
+  }
+];
 ---
 
 <Layout title="Accueil">
   <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-primary/10 to-secondary/10 py-20">
-    <div class="container mx-auto px-4">
-      <div class="flex flex-col md:flex-row items-center justify-between">
-        <div class="md:w-1/2 mb-10 md:mb-0">
-          <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Découvrez nos produits alimentaires africains
-          </h1>
-          <p class="text-xl text-gray-700 mb-8">
-            Des produits 100% naturels, fabriqués avec soin en Côte d'Ivoire
-          </p>
-          <a 
-            href="/products" 
-            class="bg-primary text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-colors"
-          >
-            Voir nos produits
-          </a>
-        </div>
-        <!-- Image responsive réduite -->
-        <div class="md:w-1/2 w-full">
-          <div class="w-full max-w-md mx-auto">
+  <section class="hero-section relative w-full">
+    <div class="hero-carousel relative w-full overflow-hidden">
+      {heroSlides.map((slide, index) => (
+        <div 
+          class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+          data-index={index}
+        >
+          <div class="relative w-full h-full">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
             <img 
-              src="/images/hero-image.jpg" 
-              alt="Produits PRALAV" 
-              class="w-full h-auto object-cover rounded-lg shadow-xl"
+              src={slide.image}
+              alt={slide.title}
+              class="w-full h-full object-cover"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+              fetchpriority={index === 0 ? "high" : "low"}
             />
+            <div class="absolute inset-0 z-20 flex items-center">
+              <div class="container mx-auto px-4">
+                <div class="max-w-2xl">
+                  <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
+                    {slide.title}
+                  </h1>
+                  <p class="text-white/90 text-base sm:text-lg md:text-xl mb-6 md:mb-8 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
+                    {slide.description}
+                  </p>
+                  <a 
+                    href="/products" 
+                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
+                  >
+                    Voir nos produits
+                    <svg class="w-4 h-4 md:w-5 md:h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      ))}
+      <!-- Navigation -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-3 z-30">
+        {heroSlides.map((_, index) => (
+          <button 
+            class="hero-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/75 transition-all duration-300 shadow-md hover:scale-110"
+            data-index={index}
+            aria-label={`Slide ${index + 1}`}
+          ></button>
+        ))}
       </div>
+
+      <!-- Arrow Navigation -->
+      <button 
+        class="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 backdrop-blur-sm hidden md:block"
+        id="prev-slide"
+        aria-label="Previous slide"
+      >
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button 
+        class="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 backdrop-blur-sm hidden md:block"
+        id="next-slide"
+        aria-label="Next slide"
+      >
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </div>
   </section>
 
-  <!-- Featured Products -->
+  <!-- Featured Products Section -->
   <section class="py-16">
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12">Nos Produits Phares</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {featuredProducts.map(product => (
-          <div 
-            class="group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-            data-product-id={product.id}
-          >
+          <div class="group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300">
             <a href={`/products/${product.id}`}>
               <div class="relative">
                 <img 
@@ -109,111 +167,69 @@ const featuredProducts = [
               <div class="p-6">
                 <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
                 <p class="text-gray-600 mb-4">{product.description}</p>
-              </div>
-            </a>
-            <div class="px-6 pb-6">
-              <div class="flex items-center justify-between">
-                <span class="text-lg font-bold">{product.price} FCFA</span>
-                <div class="product-actions">
-                 <!-- <div class="quantity-controls hidden">
-                    <button class="decrease-btn bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors">-</button>
-                    <span class="quantity px-3 py-1 bg-gray-100">0</span>
-                    <button class="increase-btn bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors">+</button>
-                  </div> -->
-                  <button class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors" data-product={JSON.stringify(product)}>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold">{product.price} FCFA</span>
+                  <button 
+                    class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors"
+                    data-product={JSON.stringify(product)}
+                  >
                     Ajouter au panier
                   </button>
                 </div>
               </div>
-            </div>
+            </a>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Testimonials 
-  <section class="bg-gray-50 py-16 overflow-hidden">
+  <!-- Testimonials Section -->
+  <section class="bg-gray-50 py-16">
     <div class="container mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
-      <div class="relative">
-        <div 
-          id="testimonials-container" 
-          class="flex transition-transform duration-500 ease-in-out"
-          style={`width: ${testimonials.length * 100}%`}
-        >
-          {testimonials.map(testimonial => (
-            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
-              <div class="bg-white p-6 rounded-lg shadow h-full">
-                <div class="flex items-center mb-4">
-                  {Array.from({ length: testimonial.rating }).map(() => (
-                    <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
+      <div class="testimonials-carousel relative mx-auto max-w-7xl">
+        <div class="testimonials-viewport overflow-hidden">
+          <div class="testimonials-track flex transition-transform duration-500 ease-out">
+            {testimonials.map(testimonial => (
+              <div class="testimonial-slide w-full md:w-1/3 flex-shrink-0 px-4">
+                <div class="bg-white p-6 rounded-lg shadow-md h-full">
+                  <div class="flex items-center mb-4">
+                    {Array.from({ length: testimonial.rating }).map(() => (
+                      <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <p class="text-gray-600 mb-4">{testimonial.comment}</p>
+                  <p class="font-semibold">{testimonial.name}</p>
                 </div>
-                <p class="text-gray-600 mb-4">{testimonial.comment}</p>
-                <p class="font-semibold">{testimonial.name}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-        <button id="prev-testimonial" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button id="next-testimonial" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </section>
-  -->
-
-  <!-- Testimonials -->
-  <section class="bg-gray-50 py-16 overflow-hidden">
-    <div class="container mx-auto px-4">
-      <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
-      <div class="relative">
-        <div id="testimonials-container" class="flex transition-transform duration-500 ease-in-out">
-          {testimonials.map(testimonial => (
-            <div class="flex-shrink-0 w-full md:w-1/3 px-4">
-              <div class="bg-white p-6 rounded-lg shadow h-full">
-                <div class="flex items-center mb-4">
-                  {Array.from({ length: testimonial.rating }).map(() => (
-                    <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <p class="text-gray-600 mb-4">{testimonial.comment}</p>
-                <p class="font-semibold">{testimonial.name}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
         
-        <!-- Navigation Buttons -->
-        <button 
-          id="prev-testimonial" 
-          class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button 
-          id="next-testimonial" 
-          class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        <!-- Testimonials Navigation -->
+        <div class="flex justify-center mt-8 space-x-2">
+          <button 
+            id="prev-testimonial" 
+            class="p-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+            aria-label="Previous testimonial"
+          >
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button 
+            id="next-testimonial" 
+            class="p-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+            aria-label="Next testimonial"
+          >
+            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -221,9 +237,16 @@ const featuredProducts = [
   <!-- CTA Section -->
   <section class="bg-primary py-16">
     <div class="container mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold text-white mb-6">Prêt à découvrir nos produits ?</h2>
-      <p class="text-white/90 text-xl mb-8">Commandez dès maintenant et faites-vous livrer partout en Côte d'Ivoire</p>
-      <a href="/products" class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block">
+      <h2 class="text-3xl font-bold text-white mb-6">
+        Prêt à découvrir nos produits ?
+      </h2>
+      <p class="text-white/90 text-xl mb-8">
+        Commandez dès maintenant et faites-vous livrer partout en Côte d'Ivoire
+      </p>
+      <a 
+        href="/products" 
+        class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
+      >
         Voir le catalogue
       </a>
     </div>
@@ -231,96 +254,152 @@ const featuredProducts = [
 </Layout>
 
 <script>
-  // Testimonials Carousel
-  const container = document.getElementById('testimonials-container');
-  const prevButton = document.getElementById('prev-testimonial');
-  const nextButton = document.getElementById('next-testimonial');
-  
-  let currentIndex = 0;
-  const testimonialCount = container?.children.length || 0;
-  const slideWidth = 100 / 3; // Pour afficher 3 témoignages à la fois
+  // Hero Carousel
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  const prevButton = document.getElementById('prev-slide');
+  const nextButton = document.getElementById('next-slide');
+  let autoplayInterval: number;
 
-  function updateSlidePosition() {
-    if (container) {
-      container.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
-    }
+  function showSlide(index: number) {
+    slides.forEach((slide) => {
+      slide.classList.remove('opacity-100');
+      slide.classList.add('opacity-0');
+    });
+    dots.forEach((dot) => {
+      dot.classList.remove('bg-white', 'scale-110');
+      dot.classList.add('bg-white/50');
+    });
+
+    slides[index].classList.remove('opacity-0');
+    slides[index].classList.add('opacity-100');
+    dots[index].classList.remove('bg-white/50');
+    dots[index].classList.add('bg-white', 'scale-110');
   }
 
   function nextSlide() {
-    currentIndex = (currentIndex + 1) % (testimonialCount - 2);
-    updateSlidePosition();
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
   }
 
   function prevSlide() {
-    currentIndex = (currentIndex - 1 + testimonialCount - 2) % (testimonialCount - 2);
-    updateSlidePosition();
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
   }
 
-  prevButton?.addEventListener('click', prevSlide);
-  nextButton?.addEventListener('click', nextSlide);
+  function startAutoplay() {
+    autoplayInterval = setInterval(nextSlide, 5000);
+  }
 
-  // Auto-scroll
-  let autoScrollInterval = setInterval(nextSlide, 5000);
+  function stopAutoplay() {
+    clearInterval(autoplayInterval);
+  }
 
-  // Pause auto-scroll on hover
-  container?.addEventListener('mouseenter', () => {
-    clearInterval(autoScrollInterval);
+  // Initialize hero carousel
+  showSlide(0);
+  startAutoplay();
+
+  // Hero carousel event listeners
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      currentSlide = index;
+      showSlide(currentSlide);
+      stopAutoplay();
+      startAutoplay();
+    });
   });
 
-  container?.addEventListener('mouseleave', () => {
-    autoScrollInterval = setInterval(nextSlide, 5000);
+  prevButton?.addEventListener('click', () => {
+    prevSlide();
+    stopAutoplay();
+    startAutoplay();
+  });
+
+  nextButton?.addEventListener('click', () => {
+    nextSlide();
+    stopAutoplay();
+    startAutoplay();
+  });
+
+  const carousel = document.querySelector('.hero-carousel');
+  carousel?.addEventListener('mouseenter', stopAutoplay);
+  carousel?.addEventListener('mouseleave', startAutoplay);
+
+  // Testimonials Carousel
+  const testimonialTrack = document.querySelector('.testimonials-track');
+  const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+  const prevTestimonial = document.getElementById('prev-testimonial');
+  const nextTestimonial = document.getElementById('next-testimonial');
+  let currentTestimonial = 0;
+  let testimonialAutoplayInterval: number;
+
+  function updateTestimonialsTrack() {
+    const slideWidth = testimonialSlides[0].offsetWidth;
+    if (testimonialTrack) {
+      testimonialTrack.style.transform = `translateX(-${currentTestimonial * slideWidth}px)`;
+    }
+  }
+
+  function nextTestimonialSlide() {
+    const maxSlide = window.innerWidth >= 768 ? testimonialSlides.length - 3 : testimonialSlides.length - 1;
+    currentTestimonial = Math.min(currentTestimonial + 1, maxSlide);
+    updateTestimonialsTrack();
+  }
+
+  function prevTestimonialSlide() {
+    currentTestimonial = Math.max(currentTestimonial - 1, 0);
+    updateTestimonialsTrack();
+  }
+
+  function startTestimonialAutoplay() {
+    testimonialAutoplayInterval = setInterval(() => {
+      const maxSlide = window.innerWidth >= 768 ? testimonialSlides.length - 3 : testimonialSlides.length - 1;
+      if (currentTestimonial >= maxSlide) {
+        currentTestimonial = 0;
+      } else {
+        currentTestimonial++;
+      }
+      updateTestimonialsTrack();
+    }, 5000);
+  }
+
+  function stopTestimonialAutoplay() {
+    clearInterval(testimonialAutoplayInterval);
+  }
+
+  // Initialize testimonials carousel
+  updateTestimonialsTrack();
+  startTestimonialAutoplay();
+
+  // Testimonials carousel event listeners
+  prevTestimonial?.addEventListener('click', () => {
+    prevTestimonialSlide();
+    stopTestimonialAutoplay();
+    startTestimonialAutoplay();
+  });
+
+  nextTestimonial?.addEventListener('click', () => {
+    nextTestimonialSlide();
+    stopTestimonialAutoplay();
+    startTestimonialAutoplay();
+  });
+
+  const testimonialCarousel = document.querySelector('.testimonials-carousel');
+  testimonialCarousel?.addEventListener('mouseenter', stopTestimonialAutoplay);
+  testimonialCarousel?.addEventListener('mouseleave', startTestimonialAutoplay);
+
+  // Handle window resize
+  let resizeTimeout: number;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      currentTestimonial = 0;
+      updateTestimonialsTrack();
+    }, 100);
   });
 
   // Cart functionality
-  function updateProductCard(productId) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const cartItem = cart.find(item => item.id === productId);
-    const productCard = document.querySelector(`[data-product-id="${productId}"]`);
-
-    if (!productCard) return;
-
-    const quantityControls = productCard.querySelector('.quantity-controls');
-    const addToCartButton = productCard.querySelector('.add-to-cart');
-    const quantitySpan = productCard.querySelector('.quantity');
-
-    /*
-    if (cartItem && cartItem.quantity > 0) {
-      quantityControls?.classList.remove('hidden');
-      addToCartButton?.classList.add('hidden');
-      quantitySpan.textContent = cartItem.quantity.toString();
-    } else {
-      quantityControls?.classList.add('hidden');
-      addToCartButton?.classList.remove('hidden');
-      quantitySpan.textContent = '0';
-    }*/
-  }
-
-  function updateAllProductCards() {
-    document.querySelectorAll('[data-product-id]').forEach(card => {
-      const productId = card.getAttribute('data-product-id');
-      if (productId) updateProductCard(productId);
-    });
-  }
-
-  function updateQuantity(productId, change) {
-    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    let item = cart.find(item => item.id === productId);
-
-    if (!item && change > 0) {
-      item = { id: productId, quantity: 1 };
-      cart.push(item);
-    } else if (item) {
-      item.quantity = Math.max(0, item.quantity + change);
-      if (item.quantity === 0) {
-        cart = cart.filter(i => i.id !== productId);
-      }
-    }
-
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartCount();
-    updateProductCard(productId);
-  }
-
   function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     const cartCount = document.getElementById('cart-count');
@@ -329,33 +408,15 @@ const featuredProducts = [
     }
   }
 
-  function cleanCartStorage() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const cleaned = cart.filter(item => item.quantity > 0);
-    localStorage.setItem('cart', JSON.stringify(cleaned));
-  }
+  // Initialize cart
+  updateCartCount();
 
-  cleanCartStorage();
-
-  // Ajouter les cartes de produit et gérer les événements
-  document.querySelectorAll('[data-product-id]').forEach(card => {
-    const productId = card.getAttribute('data-product-id');
-    if (!productId) return;
-
-    const decreaseBtn = card.querySelector('.decrease-btn');
-    const increaseBtn = card.querySelector('.increase-btn');
-    const addToCartBtn = card.querySelector('.add-to-cart');
-
-    decreaseBtn?.addEventListener('click', () => {
-      updateQuantity(productId, -1);
-    });
-
-    increaseBtn?.addEventListener('click', () => {
-      updateQuantity(productId, 1);
-    });
-
-    addToCartBtn?.addEventListener('click', () => {
-      const productData = JSON.parse(addToCartBtn.getAttribute('data-product') || '{}');
+  // Add to cart functionality
+  document.querySelectorAll('.add-to-cart').forEach(button => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const productData = JSON.parse(button.getAttribute('data-product') || '{}');
       const cart = JSON.parse(localStorage.getItem('cart') || '[]');
 
       const existingItem = cart.find(item => item.id === productData.id);
@@ -367,10 +428,9 @@ const featuredProducts = [
 
       localStorage.setItem('cart', JSON.stringify(cart));
       updateCartCount();
-      updateProductCard(productId);
 
       Toastify({
-        text: "Produit " + productData.name + " ajouté au panier !",
+        text: "Produit ajouté au panier !",
         duration: 3000,
         gravity: "top",
         position: "right",
@@ -378,26 +438,60 @@ const featuredProducts = [
       }).showToast();
     });
   });
-
-  updateCartCount();
-  updateAllProductCards();
-
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'cart') {
-      updateCartCount();
-      updateAllProductCards();
-    }
-  });
 </script>
-
-
 <style>
-  .product-actions {
-    @apply flex items-center space-x-2;
+  /* Hero styles */
+  .hero-section {
+    height: 100vh;
+    max-height: 900px;
+    min-height: 600px;
   }
-  .quantity-controls {
-    @apply flex items-center;
-  }
-  
 
+  @media (max-width: 768px) {
+    .hero-section {
+      height: calc(100vh - 64px);
+      min-height: 500px;
+    }
+  }
+
+  .hero-carousel,
+  .hero-slide {
+    height: 100%;
+  }
+
+  /* Testimonials styles */
+  .testimonials-carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  .testimonials-viewport {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .testimonials-track {
+    display: flex;
+    width: 100%;
+  }
+
+  .testimonial-slide {
+    flex: 0 0 100%;
+  }
+
+  @media (min-width: 768px) {
+    .testimonial-slide {
+      flex: 0 0 33.333333%;
+    }
+  }
+
+  /* Ensure proper sizing and centering */
+  .testimonials-viewport {
+    overflow: hidden;
+  }
+
+  .testimonials-track {
+    transform: translateX(0);
+    transition: transform 0.5s ease-out;
+  }
 </style>
