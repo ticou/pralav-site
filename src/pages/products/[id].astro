@@ -245,7 +245,7 @@ if (!product) {
                   id="name"
                   name="name"
                   required
-                  class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+                  class="w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
                 />
               </div>
 
@@ -254,7 +254,7 @@ if (!product) {
                   Note
                 </label>
                 <div class="rating flex gap-1">
-                  {[1, 2, 3, 4, 5].map(rating => (
+                  {[5, 4, 3, 2, 1].map(rating => (
                     <label class="rating-label cursor-pointer">
                       <input
                         type="radio"
@@ -263,7 +263,7 @@ if (!product) {
                         required
                         class="hidden"
                       />
-                      <svg class="w-8 h-8 star-icon" viewBox="0 0 20 20">
+                      <svg class="w-8 h-8 star-icon text-gray-300 hover:text-yellow-400" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
                     </label>
@@ -280,7 +280,7 @@ if (!product) {
                   name="comment"
                   required
                   rows="4"
-                  class="w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring focus:ring-primary/20"
+                  class="w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
                 ></textarea>
               </div>
               <button
@@ -305,26 +305,39 @@ if (!product) {
 </Layout>
 
 <style>
-  .rating-label .star-icon {
-    @apply text-gray-300 transition-colors;
+ /* Style de base pour les étoiles */
+  .star-icon {
+    fill: currentColor;
+    transition: color 0.2s ease;
   }
-
+  
+  /* Configuration de la direction RTL pour le système de notation */
+  .rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  
+  /* État par défaut */
+  .rating-label .star-icon {
+    color: #D1D5DB; /* text-gray-300 */
+  }
+  
+  /* État au survol - colore cette étoile et toutes les précédentes */
   .rating-label:hover .star-icon,
-  .rating-label:hover ~ .rating-label .star-icon,
+  .rating-label:hover ~ .rating-label .star-icon {
+    color: #FBBF24; /* text-yellow-400 */
+  }
+  
+  /* État sélectionné */
   .rating-label input:checked ~ .rating-label .star-icon,
   .rating-label input:checked + .star-icon {
-    @apply text-yellow-400;
+    color: #FBBF24; /* text-yellow-400 */
   }
-
-  .rating {
-    direction: rtl;
-  }
-
-  .rating > .rating-label:hover .star-icon,
-  .rating > .rating-label:hover ~ .rating-label .star-icon,
-  .rating > .rating-label input:checked ~ .rating-label .star-icon,
-  .rating > .rating-label input:checked + .star-icon {
-    @apply text-yellow-400;
+  
+  /* Style pour les étoiles sélectionnées */
+  input:checked ~ .rating-label .star-icon {
+    color: #FBBF24; /* text-yellow-400 */
   }
 </style>
 
@@ -376,25 +389,67 @@ if (!product) {
     });
   });
 
-  // Rating Stars
+  // ---- SYSTÈME D'ÉVALUATION PAR ÉTOILES AMÉLIORÉ ----
   const ratingLabels = document.querySelectorAll('.rating-label');
   const ratingInputs = document.querySelectorAll('input[name="rating"]');
 
-  ratingLabels.forEach((label, index) => {
-    label.addEventListener('click', () => {
-      const input = label.querySelector('input') as HTMLInputElement;
-      if (input) {
-        input.checked = true;
-        updateStars(parseInt(input.value));
-      }
-    });
-  });
+  let currentRating = 0;
 
-  function updateStars(rating: number) {
+  // Initialiser les étoiles
+  function initRatingSystem() {
+    // Ajouter des événements pour le survol
+    ratingLabels.forEach((label, index) => {
+      // Événement au survol
+      
+      
+      label.addEventListener('mouseenter', () => {
+        const hoverRating = 5 - index; // Convertir l'index (inversé à cause du RTL)
+        console.log("hoverRating mouseenter : ", hoverRating)
+        highlightStars(hoverRating);
+      });
+      
+      
+      // Quitter le survol
+      label.addEventListener('mouseleave', () => {
+        // Revenir à la sélection actuelle
+        const selectedInput = document.querySelector('input[name="rating"]:checked') as HTMLInputElement;
+        console.log("currentRating mouseleave : ", currentRating)
+        currentRating = selectedInput ? parseInt(selectedInput.value) : 0;
+        highlightStars(currentRating);
+      });
+      
+      // Clic sur une étoile
+      label.addEventListener('click', () => {
+        const input = label.querySelector('input') as HTMLInputElement;
+        if (input) {
+          input.checked = true;
+          currentRating = parseInt(input.value);
+          updateStars(currentRating);
+          // highlightStars(parseInt(input.value));
+        }
+      });
+    });
+    
+    // Zone entière du rating
+    const ratingContainer = document.querySelector('.rating');
+   ratingContainer?.addEventListener('mouseleave', () => {
+      console.log("currentRating mouseleave : ", currentRating)
+
+      highlightStars(currentRating);
+    });
+  }
+  
+  // Fonction pour mettre en évidence les étoiles lors du survol
+  function highlightStars(rating: number) {
     ratingLabels.forEach((label, index) => {
       const star = label.querySelector('.star-icon');
+      const labelRating = 5 - index; // La valeur de cette étoile (5, 4, 3, 2, 1)
+      console.log("index " , index);
+      console.log("labelRating " , labelRating);
+      console.log("rating dd " , rating);
       if (star) {
-        if (index >= 5 - rating) {
+        // Si la valeur de l'étoile est inférieure ou égale à la note, colorier en jaune
+        if(labelRating >= rating) {
           star.classList.remove('text-gray-300');
           star.classList.add('text-yellow-400');
         } else {
@@ -404,6 +459,33 @@ if (!product) {
       }
     });
   }
+
+  // Fonction pour mettre à jour les étoiles de façon permanente
+  function updateStars(rating: number) {
+    currentRating = rating;
+    highlightStars(rating);
+
+    console.log('ratingInputs  ', ratingInputs)
+    
+    // Mise à jour des inputs radio
+    /*ratingInputs.forEach((input: Element) => {
+      const inputEl = input as HTMLInputElement;
+      if (parseInt(inputEl.value) === rating) {
+        inputEl.checked = true;
+      } else {
+        inputEl.checked = false;
+      }
+      inputEl.checked = true;
+
+    });*/
+
+        console.log('after ratingInputs  ', ratingInputs)
+
+  }
+  
+  
+  // Initialiser le système d'évaluation
+  initRatingSystem();
 
   // Review Form
   const reviewForm = document.getElementById('review-form');
@@ -419,7 +501,6 @@ if (!product) {
     submitButton.disabled = true;
     submitText.classList.add('hidden');
     loadingText.classList.remove('hidden');
-
 
     const formData = new FormData(e.target as HTMLFormElement);
 
@@ -450,7 +531,8 @@ if (!product) {
         }).showToast();
         
         (e.target as HTMLFormElement).reset();
-        updateStars(0);
+        currentRating = 0; // Réinitialiser la notation actuelle
+        updateStars(0); // Réinitialiser l'affichage des étoiles
       } else {
         throw new Error('Erreur lors de l\'envoi de l\'avis');
       }
