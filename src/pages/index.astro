@@ -1,55 +1,68 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+// src="https://images.pexels.com/photos/7363064/pexels-photo-7363064.jpeg" 
+
+
+const partners = [
+  { name: "GDIS NLLE", logo: "/images/gdisnlle.png" },
+  { name: "SOCOCE", logo: "/images/sococe.webp" }
+];
 const testimonials = [
   {
-    name: "Marie K.",
-    comment: "Le Sup Bachi est devenu mon petit-déjeuner préféré. 100% naturel et délicieux !",
+    name: "Porandjo S.",
+    comment: "Je confirme... Sup Bachi un jour ... Sup Bachi toujours...",
     rating: 5
   },
   {
-    name: "Jean D.",
-    comment: "Excellent service client et des produits de qualité. Le Sup Thé est fantastique.",
+    name: "Mariko A.",
+    comment: "Moi depuis 2 ans je ne peux plus m'en passer mes enfants aussi. Vous avez vraiment reussi",
     rating: 5
   },
   {
-    name: "Sophie M.",
-    comment: "Les céréales sont parfaites pour mes enfants. Merci PRALAV !",
+    name: "Kouanda M.",
+    comment: "C'est trop doux j'en raffole même",
     rating: 5
   },
   {
-    name: "Paul R.",
-    comment: "Je recommande vivement le Sup Couscous, un goût authentique qui me rappelle mon enfance.",
+    name: "Noor K.",
+    comment: "C'est aujourd'hui que je découvre cette pépite. J'aime trooooooop. Demain je vais chercher le carton et sécuriser",
     rating: 5
   },
   {
-    name: "Aminata T.",
-    comment: "Des produits de qualité, une livraison rapide. Très satisfaite !",
+    name: "Belinda T.",
+    comment: "C'est mal doux. je mange pour moi directement là directement hein sans eau mais j'utilise de l'eau pour celui des enfants Couscous De Mil et lait",
     rating: 5
   }
 ];
 
 const featuredProducts = [
   {
-    id: "sup-bachi",
-    name: "Sup Bachi",
-    description: "Couscous de mil & sucre, 100% naturel",
-    price: 100,
-    image: "/images/sup-bachi.jpg"
+    id: "sup-bachi-chapelet",
+    name: "Sup Bachi Chapelet",
+    description: "Lot de 10 sachets de Sup Bachi",
+    price: 900,
+    originalPrice: 1000,
+    image: "/images/bachi1.jpeg",
+    category: "Couscous"
   },
   {
-    id: "sup-couscous",
-    name: "Sup Couscous",
-    description: "Couscous au maïs, très doux",
-    price: 50,
-    image: "/images/sup-couscous.jpg"
+    id: "sup-cereale-chapelet",
+    name: "Sup Céréale Chapelet",
+    description: "Lot de 10 sachets de Sup Céréale",
+    price: 900,
+    originalPrice: 1000,
+    image: "/images/cereale1.jpeg",
+    category: "Céréales"
   },
   {
-    id: "sup-cereale",
-    name: "Sup Céréale",
-    description: "Céréale à base de maïs, 100% naturel",
-    price: 100,
-    image: "/images/sup-cereale.jpg"
+    id: "sup-couscous-paquet",
+    name: "Sup Couscous Paquet",
+    description: "Paquet de 50 sachets",
+    price: 2000,
+    originalPrice: 2500,
+    image: "/images/couscous1.jpeg",
+    category: "Couscous"
   }
 ];
 
@@ -67,7 +80,7 @@ const heroSlides = [
   {
     title: "Livraison dans toute la Côte d'Ivoire",
     description: "Commandez en ligne et faites-vous livrer où que vous soyez",
-    image: "/images/all.jpg"
+    image: "/images/hero-image-1.jpg"
   }
 ];
 ---
@@ -154,35 +167,167 @@ const heroSlides = [
       <h2 class="text-3xl font-bold text-center mb-12">Nos Produits Phares</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {featuredProducts.map(product => (
-          <div class="group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300">
-            <a href={`/products/${product.id}`}>
-              <div class="relative">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <a 
+          href={`/products/${product.id}`}
+          class="product-card group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
+          data-category={product.category}
+          data-product-id={product.id}
+        >
+          <div class="relative">
+            <img 
+              src={product.image} 
+              alt={product.name}
+              class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute top-4 right-4">
+              <div class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
               </div>
-              <div class="p-6">
-                <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
-                <p class="text-gray-600 mb-4">{product.description}</p>
-                <div class="flex items-center justify-between">
-                  <span class="text-lg font-bold">{product.price} FCFA</span>
-                  <button 
-                    class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors"
-                    data-product={JSON.stringify(product)}
-                  >
-                    Ajouter au panier
-                  </button>
-                </div>
-              </div>
-            </a>
+            </div>
           </div>
+          <div class="p-6">
+            <div class="mb-4">
+              <h2 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h2>
+              <p class="text-gray-600">{product.description}</p>
+            </div>
+            <div class="mb-4">
+              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
+              </div>
+              
+              <span class="text-sm text-green-600 font-medium">
+                Économisez {(product.originalPrice - product.price).toLocaleString()} FCFA
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+             
+              <button 
+                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2"
+                data-product={JSON.stringify(product)}
+              >
+                <span>Ajouter au panier</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </a>
         ))}
       </div>
     </div>
   </section>
+
+
+   <!-- Section Livraison -->
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Service de Livraison</h2>
+      
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
+            <div class="flex items-start space-x-4">
+              <div class="bg-primary/10 p-3 rounded-full">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-2">Livraison Gratuite</h3>
+                <p class="text-gray-600">Pour toute commande supérieure à 15 000 FCFA, profitez de la livraison gratuite !</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
+            <div class="flex items-start space-x-4">
+              <div class="bg-primary/10 p-3 rounded-full">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-2">Livraison Rapide</h3>
+                <p class="text-gray-600">Recevez votre commande dans les meilleurs délais grâce à notre service de livraison.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
+            <div class="flex items-start space-x-4">
+              <div class="bg-primary/10 p-3 rounded-full">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold mb-2">Suivi en Temps Réel</h3>
+                <p class="text-gray-600">Suivez votre commande en temps réel et restez informé de son statut de livraison.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <img 
+            src="/images/livraison.jpg" 
+            alt="Service de livraison" 
+            class="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
+          />
+          <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-xl shadow-xl">
+            <p class="text-2xl font-bold">Livraison Gratuite</p>
+            <p class="text-lg">dès 15 000 FCFA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Partenaires -->
+ <section class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Nos Partenaires</h2>
+      
+      {partners.length < 5 ? (
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
+          {partners.map(partner => (
+            <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-[300px] h-[250px] flex flex-col items-center justify-center">
+              <img 
+                src={partner.logo} 
+                alt={partner.name}
+                class="w-50 h-50 object-cover mb-4"
+              />
+              <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="partners-slider swiper">
+          <div class="swiper-wrapper">
+            {partners.map(partner => (
+              <div class="swiper-slide">
+                <div class="bg-white p-6 rounded-xl shadow-lg h-[250px] flex flex-col items-center justify-center">
+                  <img 
+                    src={partner.logo} 
+                    alt={partner.name}
+                    class="w-50 h-50 object-cover mb-4"
+                  />
+                  <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div class="swiper-pagination mt-8"></div>
+        </div>
+      )}
+    </div>
+  </section>
+
 
   <!-- Testimonials Section -->
   <section class="bg-gray-50 py-16">
@@ -235,7 +380,7 @@ const heroSlides = [
   </section>
 
   <!-- CTA Section -->
-  <section class="bg-primary py-16">
+  <section class="bg-primary py-8">
     <div class="container mx-auto px-4 text-center">
       <h2 class="text-3xl font-bold text-white mb-6">
         Prêt à découvrir nos produits ?
@@ -254,6 +399,13 @@ const heroSlides = [
 </Layout>
 
 <script>
+
+  import Swiper from 'swiper';
+  import { Pagination, Autoplay } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/pagination';
+
+
   // Hero Carousel
   let currentSlide = 0;
   const slides = document.querySelectorAll('.hero-slide');
@@ -411,6 +563,46 @@ const heroSlides = [
   // Initialize cart
   updateCartCount();
 
+
+
+   // Only initialize Partners Carousel if there are 5 or more partners
+  const partners = document.querySelectorAll('.partners-slider .swiper-slide');
+  if (partners.length >= 5) {
+    new Swiper('.partners-slider', {
+      modules: [Pagination, Autoplay],
+      centerInsufficientSlides:true,
+      slidesPerView: 1,
+      spaceBetween: 20,
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+        },
+        768: {
+          slidesPerView: 3,
+        },
+        1024: {
+          slidesPerView: 4,
+        },
+      },
+    });
+  }else{
+    new Swiper('.partners-slider', {
+      modules: [Pagination, Autoplay],
+      centeredSlides:true,
+            centerInsufficientSlides:true,
+
+    });
+  }
+
   // Add to cart functionality
   document.querySelectorAll('.add-to-cart').forEach(button => {
     button.addEventListener('click', (e) => {
@@ -435,6 +627,7 @@ const heroSlides = [
         gravity: "top",
         position: "right",
         className: "toastify",
+        close: true,
       }).showToast();
     });
   });
@@ -522,5 +715,28 @@ const heroSlides = [
   .testimonials-track {
     transform: translateX(0);
     transition: transform 0.5s ease-out;
+  }
+
+  
+
+  .partners-slider .swiper-wrapper {
+    align-items: center;
+  }
+
+  .swiper-pagination-bullet {
+    background: theme('colors.primary');
+  }
+
+   .partners-slider .swiper-slide {
+    height: 200px;
+  }
+
+  .swiper-pagination {
+    position: relative;
+    margin-top: 2rem;
+  }
+
+  .swiper-pagination-bullet {
+    background: theme('colors.primary');
   }
 </style>

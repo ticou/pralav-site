@@ -3,18 +3,26 @@ import Layout from '../../layouts/Layout.astro';
 
 // export async function getStaticPaths() {
   const products = {
-    "sup-bachi": {
-      id: "sup-bachi",
-      name: "Sup Bachi",
+
+    
+
+    "sup-bachi-chapelet": {
+      id: "sup-bachi-chapelet",
+      name: "Sup Bachi Chapelet",
       description: "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
-      price: 100,
+      price: 900,
+      originalPrice: 1000,
+      secondDescription: "Lot de 10 sachets de Sup Bachi",
       images: [
-        "/images/sup-bachi.jpg",
-        "/images/sup-bachi-2.jpg",
-        "/images/sup-bachi-3.jpg",
+        "/images/bachi1.jpeg",
+        "/images/bachi2.jpeg",
+        "/images/bachi3.jpeg",
+        "/images/bachi4.jpeg",
+        "/images/bachi5.jpeg",,
       ],
       category: "Couscous",
       details: [
+        "Lot de 10 sachets de Sup Bachi",
         "100% naturel",
         "Riche en nutriments",
         "Sans conservateurs",
@@ -22,29 +30,60 @@ import Layout from '../../layouts/Layout.astro';
       ],
       reviews: [
         {
-          name: "Marie K.",
+          name: "Coulibaly A.",
           rating: 5,
-          comment: "Excellent produit, je le recommande vivement !"
-        },
-        {
-          name: "Jean D.",
-          rating: 4,
-          comment: "Très bon goût, mais l'emballage pourrait être amélioré."
+          comment: "Sup Bachi c'est trop doux"
         }
       ]
     },
-    "sup-couscous": {
-      id: "sup-couscous",
-      name: "Sup Couscous",
-      description: "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
-      price: 50,
+
+    "sup-bachi-colis": {
+      id: "sup-bachi-colis",
+      name: "Sup Bachi Colis",
+      description: "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
+      price: 10500,
+      originalPrice: 12000,
+      secondDescription: "Colis de 12 chapelets (120 sachets)",
       images: [
-        "/images/sup-couscous.jpg",
-        "/images/sup-couscous-2.jpg",
-        "/images/sup-couscous-3.jpg",
+        "/images/bachi1.jpeg",
+        "/images/bachi2.jpeg",
+        "/images/bachi3.jpeg",
+        "/images/bachi4.jpeg",
+        "/images/bachi5.jpeg",,
       ],
       category: "Couscous",
       details: [
+        "Colis de 12 chapelets (120 sachets)",
+        "100% naturel",
+        "Riche en nutriments",
+        "Sans conservateurs",
+        "Préparation facile"
+      ],
+      reviews: [
+         {
+          name: "Coulibaly A.",
+          rating: 5,
+          comment: "Sup Bachi c'est trop doux"
+        }
+      ]
+    },
+    "sup-couscous-paquet": {
+      id: "sup-couscous-paquet",
+      name: "Sup Couscous Paquet",
+      description: "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
+      price: 2000,
+      originalPrice: 2500,
+      secondDescription:  "Lot de 10 sachets de Sup Céréale",
+      images: [
+        "/images/couscous1.jpeg",
+        "/images/couscous2.jpeg",
+        "/images/couscous3.jpeg",
+        "/images/couscous4.jpeg",
+        "/images/couscous5.jpeg",
+      ],
+      category: "Couscous",
+      details: [
+        "Lot de 10 sachets de Sup Céréale",
         "100% naturel",
         "Très doux",
         "Riche en fibres",
@@ -58,18 +97,21 @@ import Layout from '../../layouts/Layout.astro';
         }
       ]
     },
-    "sup-cereale": {
-      id: "sup-cereale",
-      name: "Sup Céréale",
+    "sup-cereale-chapelet": {
+      id: "sup-cereale-chapelet",
+      name: "Sup Céréale Chapelet",
       description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
-      price: 100,
+      price: 900,
+      originalPrice: 1000,
+      secondDescription : "Colis de 12 chapelets (120 sachets)",
       images: [
-        "/images/sup-cereale.jpg",
-        "/images/sup-cereale-2.jpg",
-        "/images/sup-cereale-3.jpg",
+        "/images/cereale1.jpeg",
+        "/images/all1.jpeg",
+        "/images/all2.jpeg",
       ],
       category: "Céréales",
       details: [
+        "Colis de 12 chapelets (120 sachets)",
         "100% naturel",
         "Riche en vitamines",
         "Sans sucres ajoutés",
@@ -83,30 +125,53 @@ import Layout from '../../layouts/Layout.astro';
         }
       ]
     },
-    "sup-the": {
-      id: "sup-the",
-      name: "Sup Thé",
-      description: "Thé Sougban - Pure saveur et une vie saine ! Notre thé traditionnel est composé d'ingrédients naturels sélectionnés pour leurs bienfaits et leur goût unique.",
-      price: 25,
+    "sup-cereale-colis": {
+      id: "sup-cereale-colis",
+      name: "Sup Céréale Colis",
+      description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
+      price: 10800,
+      originalPrice: 12000,
+      secondDescription: "Colis de 12 chapelets (120 sachets)",
       images: [
-        "/images/sup-the.jpg",
-        "/images/sup-the-2.jpg",
-        "/images/sup-the-3.jpg",
+        "/images/cereale1.jpeg",
+        "/images/all1.jpeg",
+        "/images/all2.jpeg",
+      ],
+      category: "Céréales",
+      details: [
+        "Colis de 12 chapelets (120 sachets)",
+        "100% naturel",
+        "Riche en vitamines",
+        "Sans sucres ajoutés",
+        "Idéal pour le petit-déjeuner"
+      ],
+      reviews: [
+        {
+          name: "Paul R.",
+          rating: 5,
+          comment: "Mes enfants adorent !"
+        }
+      ]
+    },
+    "sup-the-carton": {
+      id: "sup-the-carton",
+      name: "Sup Thé Carton",
+      description: "Thé Sougban - Pure saveur et une vie saine ! Notre thé traditionnel est composé d'ingrédients naturels sélectionnés pour leurs bienfaits et leur goût unique.",
+      price: 500,
+      originalPrice: 625,
+      secondDescription: "Carton de 25 sachets",
+      images: [
+        "/images/the1.jpeg"
       ],
       category: "Boissons",
       details: [
+        "Carton de 25 sachets",
         "100% naturel",
         "25 sachets par boîte",
         "Riche en antioxydants",
         "Saveur authentique"
       ],
-      reviews: [
-        {
-          name: "Aminata T.",
-          rating: 5,
-          comment: "Un thé délicieux aux vertus exceptionnelles !"
-        }
-      ]
+      
     }
   };
 
@@ -141,7 +206,7 @@ if (!product) {
             class="w-full aspect-square object-cover"
           />
           <span class="absolute top-4 right-4 bg-primary text-white px-4 py-2 rounded-full">
-            {product.price} FCFA
+            -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
           </span>
           
           <!-- Navigation Arrows -->
@@ -199,6 +264,13 @@ if (!product) {
           </ul>
         </div>
 
+        <div class="mb-4">
+              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
+              <div>
+                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
+              </div>
+        </div>
+
         <button 
           class="add-to-cart w-full bg-primary text-white py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors mb-8"
           data-product={JSON.stringify(product)}
@@ -212,7 +284,7 @@ if (!product) {
           
           <!-- Reviews List -->
           <div class="space-y-4 mb-8">
-            {product.reviews.map(review => (
+            {product.reviews?.map(review => (
               <div class="bg-gray-50 p-4 rounded-lg">
                 <div class="flex items-center mb-2">
                   <div class="flex mr-2">
@@ -527,6 +599,7 @@ if (!product) {
           duration: 3000,
           gravity: "top",
           position: "right",
+          close: true,
           className: "toastify",
         }).showToast();
         
@@ -542,6 +615,7 @@ if (!product) {
         duration: 3000,
         gravity: "top",
         position: "right",
+        close: true,
         className: "toastify",
         style: {
           background: "linear-gradient(to right, #ff0000, #ff5555)",
@@ -587,6 +661,7 @@ if (!product) {
       duration: 3000,
       gravity: "top",
       position: "right",
+      close: true,
       className: "toastify",
     }).showToast();
   });

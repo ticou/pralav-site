@@ -4,12 +4,16 @@ import Layout from '../layouts/Layout.astro';
 
 
 <Layout title="Contact">
+
+  <div class="container mx-auto px-4 py-12">
+
   <!-- Hero Section -->
-  <div class="relative h-[300px] bg-gradient-to-r from-primary to-secondary overflow-hidden">
-    <div class="absolute inset-0">
-      <div class="absolute inset-0 bg-black/30"></div>
-    </div>
-    <div class="relative container mx-auto px-4 h-full flex items-center">
+  <div class="relative h-[300px] rounded-2xl mb-16 overflow-hidden">
+   
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-secondary/90"></div>
+   <!-- <div class="relative container mx-auto px-4 h-full flex items-center"> -->
+          <div class="absolute inset-0 flex items-center justify-center text-white text-center p-8">
+
       <div class="text-white">
         <h1 class="text-4xl md:text-5xl font-bold mb-4">Contactez-nous</h1>
         <p class="text-xl text-white/90 max-w-2xl">
@@ -247,6 +251,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </div>
   </div>
+  </div>
 </Layout>
 
 <script>
@@ -299,6 +304,7 @@ import Layout from '../layouts/Layout.astro';
           duration: 3000,
           gravity: "top",
           position: "right",
+          close: true,
           className: "toastify",
         }).showToast();
         (e.target as HTMLFormElement).reset();
@@ -313,6 +319,7 @@ import Layout from '../layouts/Layout.astro';
           duration: 3000,
           gravity: "top",
           position: "right",
+          close: true,
           className: "toastify",
           style: {
             background: "linear-gradient(to right, #ff0000, #ff5555)",

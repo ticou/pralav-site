@@ -17,215 +17,223 @@ const communes = [
 
 <Layout title="Panier">
   <div class="container mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold mb-8">Votre Panier</h1>
+    <h1 class="text-3xl font-bold mb-8">Votre Panier</h1>
 
-    <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-      <!-- Cart items will be rendered here -->
+    <div class="grid lg:grid-cols-3 gap-8">
+      <!-- Cart Items -->
       <div class="lg:col-span-2">
         <div id="cart-items" class="space-y-4">
-          <!-- Items will be dynamically inserted here -->
+          <!-- Cart items will be inserted here -->
         </div>
       </div>
 
-      <!-- Order summary -->
-      <div class="bg-white p-6 rounded-lg shadow-md h-fit">
-        <h2 class="text-xl font-semibold mb-4">Résumé de la commande</h2>
-        <div class="space-y-2 mb-4">
-          <div class="flex justify-between">
-            <span>Sous-total</span>
-            <span id="subtotal">0 FCFA</span>
-          </div>
-          <div class="flex justify-between">
-            <span>Livraison</span>
-            <span id="delivery-fee">0 FCFA</span>
-          </div>
-          <div class="border-t pt-2 font-semibold">
+      <!-- Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+          <h2 class="text-xl font-semibold mb-4">Récapitulatif</h2>
+          
+          <div class="space-y-4">
             <div class="flex justify-between">
-              <span>Total</span>
-              <span id="total">0 FCFA</span>
+              <span>Sous-total</span>
+              <span id="subtotal">0 FCFA</span>
+            </div>
+            
+            <div>
+              <label for="commune" class="block text-sm font-medium text-gray-700 mb-2">
+                Commune de livraison <span class="text-red-500">*</span>
+              </label>
+              <select 
+                name="commune" 
+                id="commune"
+                required
+                                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+
+              >
+                <option value="">Sélectionnez une commune</option>
+                {communes.map(commune => (
+                  <option value={commune.nom} data-frais={commune.frais}>
+                    {commune.nom} - {commune.frais} FCFA
+                  </option>
+                ))}
+              </select>
+               <select 
+                name="commune" 
+                id="commune-hidden"
+                required
+
+                class="hidden mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+
+              >
+                <option value="">Sélectionnez une commune</option>
+                {communes.map(commune => (
+                  <option value={commune.nom} data-frais={commune.frais}>
+                    {commune.nom}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="flex justify-between">
+              <span>Frais de livraison</span>
+              <span id="delivery-fee">0 FCFA</span>
+            </div>
+
+            <div id="free-delivery-notice" class="hidden text-green-600 text-sm">
+              Livraison gratuite ! (Commande > 15 000 FCFA)
+            </div>
+
+            <div class="border-t pt-4">
+              <div class="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span id="total">0 FCFA</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Checkout form -->
-        <form id="checkout-form" class="space-y-4">
-          <div>
-            <label for="name" class="block text-sm font-medium text-gray-700">Nom complet *</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              required
-              class="mt-1 block w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-            />
-          </div>
-          <div>
-            <label for="phone" class="block text-sm font-medium text-gray-700">Numéro de téléphone *</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              required
-              class="mt-1 block w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-            />
-          </div>
-          <div>
-            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              class="mt-1 block w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-            />
-          </div>
-          <div>
-            <label for="commune" class="block text-sm font-medium text-gray-700">Commune de livraison *</label>
-            <select
-              id="commune"
-              name="commune"
-              required
-              class="mt-1 block w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+          <form id="checkout-form" class="mt-6 space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                Nom complet <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                required
+                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
+                Téléphone <span class="text-red-500">*</span>
+              </label>
+              <input 
+                type="tel" 
+                id="phone" 
+                name="phone" 
+                required
+                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+              />
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
+                Email (optionnel)
+              </label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email"
+                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+              />
+            </div>
+
+            <div>
+              <label for="address" class="block text-sm font-medium text-gray-700 mb-2">
+                Adresse de livraison
+              </label>
+              <textarea 
+                id="address" 
+                name="address" 
+                rows="3"
+                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <option value="">Sélectionnez une commune</option>
-              {communes.map(commune => (
-                <option value={commune.nom} data-frais={commune.frais}>
-                  {commune.nom} - {commune.frais} FCFA
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label for="address" class="block text-sm font-medium text-gray-700">Détails de l'adresse *</label>
-            <textarea
-              id="address"
-              name="address"
-              required
-              rows="3"
-              placeholder="Quartier, rue, immeuble, etc."
-              class="mt-1 block w-full px-4 py-2 rounded-md border border-gray-300"
-            ></textarea>
-          </div>
-          <button
-            type="submit"
-            class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span class="submit-text">Commander</span>
-            <span class="loading-text hidden">
-              Envoi en cours...
-              <svg class="animate-spin h-5 w-5 ml-2 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-            </span>
-          </button>
-        </form>
+              <span class="submit-text">Commander</span>
+              <span class="loading-text hidden">
+                Envoi en cours...
+                <svg class="animate-spin h-5 w-5 ml-2 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              </span>
+            </button>
+          </form>
+        </div>
       </div>
-    </div>
-
-    <!-- Empty cart message -->
-    <div id="empty-cart" class="text-center py-12 hidden">
-      <h2 class="text-2xl font-semibold mb-4">Votre panier est vide</h2>
-      <p class="text-gray-600 mb-8">Découvrez nos produits et ajoutez-les à votre panier</p>
-      <a
-        href="/products"
-        class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
-      >
-        Voir les produits
-      </a>
     </div>
   </div>
 </Layout>
 
 <script>
-  const cartItems = document.getElementById('cart-items');
-  const subtotalElement = document.getElementById('subtotal');
-  const deliveryFeeElement = document.getElementById('delivery-fee');
-  const totalElement = document.getElementById('total');
-  const cartContent = document.getElementById('cart-content');
-  const emptyCart = document.getElementById('empty-cart');
-  const checkoutForm = document.getElementById('checkout-form');
-  const communeSelect = document.getElementById('commune') as HTMLSelectElement;
-
   let currentDeliveryFee = 0;
 
-  communeSelect?.addEventListener('change', () => {
-    const selectedOption = communeSelect.selectedOptions[0];
-    currentDeliveryFee = parseInt(selectedOption.dataset.frais || '0');
-    updateTotals();
-  });
-
-  function updateTotals() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-    const total = subtotal + currentDeliveryFee;
-
-    if (subtotalElement) subtotalElement.textContent = `${subtotal} FCFA`;
-    if (deliveryFeeElement) deliveryFeeElement.textContent = `${currentDeliveryFee} FCFA`;
-    if (totalElement) totalElement.textContent = `${total} FCFA`;
-  }
-
   function updateCart() {
+    const cartItemsContainer = document.getElementById('cart-items');
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-
+    
+    if (!cartItemsContainer) return;
+    
     if (cart.length === 0) {
-      cartContent?.classList.add('hidden');
-      emptyCart?.classList.remove('hidden');
+      cartItemsContainer.innerHTML = `
+        <div class="text-center py-8">
+          <p class="text-gray-500">Votre panier est vide</p>
+
+<br/>
+           <a 
+                    href="/products" 
+                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
+                  >
+                    Voir nos produits
+                    <svg class="w-4 h-4 md:w-5 md:h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+        </div>
+      `;
       return;
     }
-
-    cartContent?.classList.remove('hidden');
-    emptyCart?.classList.add('hidden');
-
-    if (!cartItems) return;
-
-    cartItems.innerHTML = cart.map(item => `
-      <div class="flex items-center bg-white p-4 rounded-lg shadow-md">
-        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-md">
-        <div class="ml-4 flex-grow">
-          <a href="/products/${item.id}" class="font-semibold hover:text-primary transition-colors">${item.name}</a>
-          <p class="text-gray-600">${item.price} FCFA</p>
-          <div class="flex items-center mt-2">
-            <button 
-              class="quantity-btn bg-gray-200 px-3 py-1 rounded-l" 
-              data-action="decrease"
-              data-id="${item.id}"
-            >-</button>
-            <span class="px-4 py-1 bg-gray-100">${item.quantity}</span>
-            <button 
-              class="quantity-btn bg-gray-200 px-3 py-1 rounded-r"
-              data-action="increase"
-              data-id="${item.id}"
-            >+</button>
+    
+    cartItemsContainer.innerHTML = cart.map(item => `
+      <div class="bg-white rounded-lg shadow-md p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <img src="${item.image}" alt="${item.name}" class="w-full sm:w-20 h-32 sm:h-20 object-cover rounded-lg">
+          <div class="flex-grow">
+            <h3 class="text-lg font-semibold">${item.name}</h3>
+            <p class="text-gray-600">${item.price} FCFA</p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+            <div class="flex items-center space-x-2">
+              <button 
+                class="decrease-quantity bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors"
+                data-id="${item.id}"
+              >-</button>
+              <span class="quantity px-3 py-1 bg-gray-100">${item.quantity}</span>
+              <button 
+                class="increase-quantity bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors"
+                data-id="${item.id}"
+              >+</button>
+            </div>
+            <div class="text-right sm:ml-6">
+              <p class="font-semibold">${item.price * item.quantity} FCFA</p>
+            </div>
           </div>
         </div>
-        <button 
-          class="remove-item ml-4 text-red-500 hover:text-red-700"
-          data-id="${item.id}"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
       </div>
     `).join('');
 
+    // Add event listeners for quantity buttons
+    document.querySelectorAll('.decrease-quantity').forEach(button => {
+      button.addEventListener('click', () => {
+        const id = button.getAttribute('data-id');
+        updateQuantity(id, -1);
+      });
+    });
+
+    document.querySelectorAll('.increase-quantity').forEach(button => {
+      button.addEventListener('click', () => {
+        const id = button.getAttribute('data-id');
+        updateQuantity(id, 1);
+      });
+    });
+
     updateTotals();
-
-    // Add event listeners
-    document.querySelectorAll('.quantity-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        const action = button.getAttribute('data-action');
-        const id = button.getAttribute('data-id');
-        updateQuantity(id, action === 'increase' ? 1 : -1);
-      });
-    });
-
-    document.querySelectorAll('.remove-item').forEach(button => {
-      button.addEventListener('click', () => {
-        const id = button.getAttribute('data-id');
-        removeItem(id);
-      });
-    });
   }
 
   function updateQuantity(id: string, change: number) {
@@ -235,46 +243,130 @@ const communes = [
     if (item) {
       item.quantity = Math.max(0, item.quantity + change);
       if (item.quantity === 0) {
-        removeItem(id);
+        const newCart = cart.filter(i => i.id !== id);
+        localStorage.setItem('cart', JSON.stringify(newCart));
       } else {
         localStorage.setItem('cart', JSON.stringify(cart));
-        updateCart();
-        updateCartCount();
       }
+      updateCart();
+      updateCartCount();
     }
   }
 
-  function removeItem(id: string) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const newCart = cart.filter(item => item.id !== id);
-    localStorage.setItem('cart', JSON.stringify(newCart));
-    updateCart();
-    updateCartCount();
-  }
-
   function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     const cartCount = document.getElementById('cart-count');
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     if (cartCount) {
       cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
     }
   }
 
-  // Handle form submission
+  function updateTotals() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    const subtotalElement = document.getElementById('subtotal');
+    const deliveryFeeElement = document.getElementById('delivery-fee');
+    const totalElement = document.getElementById('total');
+    const freeDeliveryNotice = document.getElementById('free-delivery-notice');
+    const communeSelect = document.getElementById('commune');
+    const communeSelectHidden = document.getElementById('commune-hidden');
+
+    if (subtotalElement) {
+      subtotalElement.textContent = `${subtotal} FCFA`;
+    }
+    
+    // Check if subtotal is over 15000 FCFA for free delivery
+    if (subtotal >= 15000) {
+      currentDeliveryFee = 0;
+      if (freeDeliveryNotice) freeDeliveryNotice.classList.remove('hidden');
+      if (communeSelect) communeSelect.classList.add('hidden');
+      if (communeSelectHidden) communeSelectHidden.classList.remove('hidden');
+    } else {
+      if (freeDeliveryNotice) freeDeliveryNotice.classList.add('hidden');
+      if (communeSelect) communeSelect.classList.remove('hidden');
+      if (communeSelectHidden) communeSelectHidden.classList.add('hidden');
+  
+    }
+    
+    if (deliveryFeeElement) {
+      deliveryFeeElement.textContent = `${currentDeliveryFee} FCFA`;
+    }
+    
+    if (totalElement) {
+      const total = subtotal + (subtotal >= 15000 ? 0 : currentDeliveryFee);
+      totalElement.textContent = `${total} FCFA`;
+    }
+  }
+
+  // Commune selection handling
+  const communeSelect = document.getElementById('commune');
+  communeSelect?.addEventListener('change', (e) => {
+    const select = e.target as HTMLSelectElement;
+    const option = select.selectedOptions[0];
+    const frais = option.getAttribute('data-frais');
+    currentDeliveryFee = frais ? parseInt(frais) : 0;
+    updateTotals();
+  });
+
+  const communeSelectHidden = document.getElementById('commune-hidden');
+  communeSelectHidden?.addEventListener('change', (e) => {
+    const select = e.target as HTMLSelectElement;
+    const option = select.selectedOptions[0];
+    const frais = option.getAttribute('data-frais');
+    currentDeliveryFee = frais ? parseInt(frais) : 0;
+    updateTotals();
+  });
+
+  // Form submission
+  const checkoutForm = document.getElementById('checkout-form');
   checkoutForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    const communeSelect = document.getElementById('commune') as HTMLSelectElement;
+    if (!communeSelect.value) {
+      Toastify({
+        text: "Veuillez sélectionner une commune de livraison",
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        className: "toastify",
+        close: true,
+        style: {
+          background: "linear-gradient(to right, #ff0000, #ff5555)",
+        }
+      }).showToast();
+      communeSelect.focus();
+      return;
+    }
+
+    const communeSelectHidden = document.getElementById('commune-hidde') as HTMLSelectElement;
+    if (!communeSelectHidden.value) {
+      Toastify({
+        text: "Veuillez sélectionner une commune de livraison",
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        className: "toastify",
+        close: true,
+        style: {
+          background: "linear-gradient(to right, #ff0000, #ff5555)",
+        }
+      }).showToast();
+      communeSelect.focus();
+      return;
+    }
+
     const submitButton = e.target.querySelector('button[type="submit"]') as HTMLButtonElement;
     const submitText = submitButton.querySelector('.submit-text') as HTMLElement;
     const loadingText = submitButton.querySelector('.loading-text') as HTMLElement;
 
-    // Désactive le bouton et affiche l'état de chargement
     submitButton.disabled = true;
     submitText.classList.add('hidden');
     loadingText.classList.remove('hidden');
 
-
     const formData = new FormData(e.target as HTMLFormElement);
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
 
     const orderData = {
       customer: {
@@ -285,7 +377,7 @@ const communes = [
         address: formData.get('address')
       },
       items: cart,
-      total: cart.reduce((total, item) => total + (item.price * item.quantity), 0) + currentDeliveryFee
+      total: subtotal + (subtotal >= 15000 ? 0 : currentDeliveryFee)
     };
 
     try {
@@ -304,6 +396,7 @@ const communes = [
           gravity: "top",
           position: "right",
           className: "toastify",
+          close: true,
         }).showToast();
         
         localStorage.removeItem('cart');
@@ -318,23 +411,30 @@ const communes = [
         duration: 3000,
         gravity: "top",
         position: "right",
+        close: true,
         className: "toastify",
         style: {
           background: "linear-gradient(to right, #ff0000, #ff5555)",
         }
       }).showToast();
-      // console.error('Error:', error);
+      console.error('Error:', error);
     } finally {
-      // Réactive le bouton et restaure son état initial
       submitButton.disabled = false;
       submitText.classList.remove('hidden');
       loadingText.classList.add('hidden');
     }
   });
 
-  // Initialize cart count
-  updateCartCount();
-
   // Initialize cart on page load
   updateCart();
+  updateCartCount();
 </script>
+
+<style>
+  @media (max-width: 640px) {
+    .cart-item-image {
+      width: 100%;
+      height: 200px;
+    }
+  }
+</style>

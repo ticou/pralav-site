@@ -1,38 +1,62 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+
+
 const products = [
   {
-    id: "sup-bachi",
-    name: "Sup Bachi",
-    description: "Couscous de mil & sucre, 100% naturel",
-    price: 100,
-    image: "/images/sup-bachi.jpg",
+    id: "sup-bachi-chapelet",
+    name: "Sup Bachi Chapelet",
+    description: "Lot de 10 sachets de Sup Bachi",
+    price: 900,
+    originalPrice: 1000,
+    image: "/images/bachi1.jpeg",
     category: "Couscous"
   },
   {
-    id: "sup-couscous",
-    name: "Sup Couscous",
-    description: "Couscous au maïs, très doux",
-    price: 50,
-    image: "/images/sup-couscous.jpg",
+    id: "sup-bachi-colis",
+    name: "Sup Bachi Colis",
+    description: "Colis de 12 chapelets (120 sachets)",
+    price: 10500,
+    originalPrice: 12000,
+    image: "/images/bachi1.jpeg",
     category: "Couscous"
   },
   {
-    id: "sup-cereale",
-    name: "Sup Céréale",
-    description: "Céréale à base de maïs, 100% naturel",
-    price: 100,
-    image: "/images/sup-cereale.jpg",
+    id: "sup-cereale-chapelet",
+    name: "Sup Céréale Chapelet",
+    description: "Lot de 10 sachets de Sup Céréale",
+    price: 900,
+    originalPrice: 1000,
+    image: "/images/cereale1.jpeg",
     category: "Céréales"
   },
   {
-    id: "sup-the",
-    name: "Sup Thé",
-    description: "Thé Sougban - Pure saveur et une vie saine !",
-    price: 25,
-    image: "/images/sup-the.jpg",
+    id: "sup-cereale-colis",
+    name: "Sup Céréale Colis",
+    description: "Colis de 12 chapelets (120 sachets)",
+    price: 10500,
+    originalPrice: 12000,
+    image: "/images/cereale1.jpeg",
+    category: "Céréales"
+  },
+  {
+    id: "sup-the-carton",
+    name: "Sup Thé Carton",
+    description: "Carton de 25 sachets",
+    price: 500,
+    originalPrice: 625,
+    image: "/images/the1.jpeg",
     category: "Boissons"
+  },
+  {
+    id: "sup-couscous-paquet",
+    name: "Sup Couscous Paquet",
+    description: "Paquet de 50 sachets",
+    price: 2000,
+    originalPrice: 2500,
+    image: "/images/couscous1.jpeg",
+    category: "Couscous"
   }
 ];
 
@@ -62,8 +86,9 @@ const categories = [...new Set(products.map(p => p.category))];
     </div>
 
     <!-- Products Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {products.map(product => (
+        
         <a 
           href={`/products/${product.id}`}
           class="product-card group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
@@ -76,41 +101,46 @@ const categories = [...new Set(products.map(p => p.category))];
               alt={product.name}
               class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div class="absolute top-4 right-4">
+              <div class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
+              </div>
+            </div>
           </div>
           <div class="p-6">
-            <h2 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h2>
-            <p class="text-gray-600 mb-4">{product.description}</p>
-            <div class="flex items-center justify-between">
-              <span class="text-lg font-bold">{product.price} FCFA</span>
-              <div class="product-actions">
-                <!--  
-                <div class="quantity-controls hidden">
-                  <button 
-                    class="decrease-btn bg-gray-200 px-3 py-1 rounded-l hover:bg-gray-300 transition-colors"
-                    onclick="event.preventDefault()"
-                  >-</button>
-                  <span class="quantity px-3 py-1 bg-gray-100">0</span>
-                  <button 
-                    class="increase-btn bg-gray-200 px-3 py-1 rounded-r hover:bg-gray-300 transition-colors"
-                    onclick="event.preventDefault()"
-                  >+</button>
-                </div> 
-                -->
-                <button 
-                  class="add-to-cart bg-primary text-white px-4 py-2 rounded hover:bg-primary/90 transition-colors"
-                  data-product={JSON.stringify(product)}
-                  onclick="event.preventDefault()"
-                >
-                  Ajouter au panier
-                </button>
+            <div class="mb-4">
+              <h2 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h2>
+              <p class="text-gray-600">{product.description}</p>
+            </div>
+            <div class="mb-4">
+              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
               </div>
+              
+              <span class="text-sm text-green-600 font-medium">
+                Économisez {(product.originalPrice - product.price).toLocaleString()} FCFA
+              </span>
+            </div>
+            <div class="flex items-center justify-between">
+             
+              <button 
+                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2"
+                data-product={JSON.stringify(product)}
+              >
+                <span>Ajouter au panier</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+              </button>
             </div>
           </div>
         </a>
       ))}
     </div>
-  </div>
+   </div>
 </Layout>
 
 <script>
@@ -234,6 +264,7 @@ const categories = [...new Set(products.map(p => p.category))];
         duration: 3000,
         gravity: "top",
         position: "right",
+        close: true,
         className: "toastify",
       }).showToast();
     });
