@@ -12,6 +12,15 @@ const transporter = nodemailer.createTransport({
     pass: "Close-@pps10",
   },
 });
+// const transporter = nodemailer.createTransport({
+//   host: "mail.supdelices.com",
+//   port: 25,
+//   secure: false, // true si port 465
+//   auth: {
+//     user: "contact@supdelices.com",
+//     pass: "Cont@ct1234",
+//   },
+// });
 
 // export async function POST({ request }) {
 export const POST: APIRoute = async ({ request }) => {
@@ -30,6 +39,7 @@ export const POST: APIRoute = async ({ request }) => {
 
     const mailOptions = {
       from: "SITE PRALAV <contact@close-apps.com>",
+      //from: "SITE PRALAV <contact@supdelices.com>",
       to: [
         "coulctm@gmail.com",
         "coulibalycast@gmail.com",

@@ -5,9 +5,18 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: string;
 }
 
-const { title, description = "PRALAV - Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire." } = Astro.props;
+const { 
+  title, 
+  description = "PRALAV - Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire.", 
+  image = "/images/all2.jpeg",
+  type = "website"
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -17,24 +26,61 @@ const { title, description = "PRALAV - Produits Alimentaires Africains Valorisé
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | PRALAV</title>
+    
+    <!-- SEO Primary Meta Tags -->
+    <title>{title} | PRALAV - Produits Alimentaires Africains Valorisés</title>
+    <meta name="title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    
+    <!-- Keywords and additional meta -->
+    <meta name="keywords" content="PRALAV, produits africains, couscous, thé, céréales, Côte d'Ivoire, naturel, authentique, sup bachi, sup couscous, sup céréale, sup thé" />
+    <meta name="author" content="PRALAV" />
+    <meta name="robots" content="index, follow" />
     
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:site_name" content="PRALAV" />
+    <meta property="og:locale" content="fr_FR" />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
     <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content="/og-image.jpg" />
+    <meta property="twitter:image" content={new URL(image, Astro.site)} />
     
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "PRALAV",
+        "description": "Produits Alimentaires Africains Valorisés - Des produits naturels et authentiques fabriqués en Côte d'Ivoire",
+        "url": "https://supdelices.com",
+        "logo": "https://supdelices.com/favicon.svg",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+225-0150470707",
+          "contactType": "customer service",
+          "availableLanguage": "French"
+        },
+        "sameAs": [
+          "https://facebook.com/SupDélices",
+          "https://twitter.com/SupDélices",
+          "https://tiktok.com/@SupDélices"
+        ]
+      }
+    </script>
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />
