@@ -2,16 +2,18 @@
 import Layout from '../layouts/Layout.astro';
 
 const communes = [
-  { nom: "Abobo", frais: 2000 },
-  { nom: "Adjamé", frais: 1500 },
-  { nom: "Attécoubé", frais: 1500 },
+  { nom: "Abobo", frais: 1000 },
+  { nom: "Adjamé", frais: 1000 },
+  { nom: "Attécoubé", frais: 1000 },
   { nom: "Cocody", frais: 1000 },
-  { nom: "Koumassi", frais: 1500 },
+  { nom: "Koumassi", frais: 1000 },
   { nom: "Marcory", frais: 1000 },
   { nom: "Plateau", frais: 1000 },
-  { nom: "Port-Bouët", frais: 2000 },
+  { nom: "Port-Bouët", frais: 1000 },
   { nom: "Treichville", frais: 1000 },
-  { nom: "Yopougon", frais: 2000 }
+  { nom: "Yopougon", frais: 1000 },
+  { nom: "Anyama", frais: 1000 },
+  { nom: "Bingerville", frais: 1000 },
 ];
 ---
 
@@ -145,7 +147,7 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
 
             <button
               type="submit"
-              class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              class="w-full bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span class="submit-text">Commander</span>
               <span class="loading-text hidden">
@@ -180,7 +182,7 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
 <br/>
            <a 
                     href="/products" 
-                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
+                    class="bg-gray-500 text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
                   >
                     Voir nos produits
                     <svg class="w-4 h-4 md:w-5 md:h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
