@@ -18,7 +18,7 @@ const communes = [
 ---
 
 <Layout title="Panier"
-description="Finalisez votre commande de produits PRALAV en toute simplicité. Livraison rapide dans toute la ville d'Abidjan à seulement 1000 FCFA et service client disponible. Profitez de la livraison gratuite à partir de 15 000 FCFA d'achat."
+description="Finalisez votre commande de produits PRALAV, Sup Délices en toute simplicité. Livraison rapide dans toute la ville d'Abidjan à seulement 1000 FCFA et service client disponible. Profitez de la livraison gratuite à partir de 15 000 FCFA d'achat."
 >
   <div class="container mx-auto px-4 py-12">
     <h1 class="text-3xl font-bold mb-8">Votre Panier</h1>
@@ -50,8 +50,7 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
                 name="commune" 
                 id="commune"
                 required
-                                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-
+                class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
               >
                 <option value="">Sélectionnez une commune</option>
                 {communes.map(commune => (
@@ -64,9 +63,7 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
                 name="commune" 
                 id="commune-hidden"
                 required
-
                 class="hidden mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-
               >
                 <option value="">Sélectionnez une commune</option>
                 {communes.map(commune => (
@@ -314,10 +311,10 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
 
   const communeSelectHidden = document.getElementById('commune-hidden');
   communeSelectHidden?.addEventListener('change', (e) => {
-    const select = e.target as HTMLSelectElement;
-    const option = select.selectedOptions[0];
-    const frais = option.getAttribute('data-frais');
-    currentDeliveryFee = frais ? parseInt(frais) : 0;
+    // const select = e.target as HTMLSelectElement;
+    // const option = select.selectedOptions[0];
+    //const frais = option.getAttribute('data-frais');
+    currentDeliveryFee = 0;
     updateTotals();
   });
 
@@ -326,8 +323,13 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
   checkoutForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const communeSelect = document.getElementById('commune') as HTMLSelectElement;
-    if (!communeSelect.value) {
+    // Trouver l'élément de sélection visible (commune ou commune-hidden)
+  const communeSelects = document.getElementsByName('commune') as NodeListOf<HTMLSelectElement>;
+  const visibleCommune = Array.from(communeSelects).find(select => !select.classList.contains('hidden'));
+
+
+    console.log("visibleCommune ", visibleCommune.value) 
+    if (visibleCommune && !visibleCommune.value) {
       Toastify({
         text: "Veuillez sélectionner une commune de livraison",
         duration: 3000,
@@ -339,27 +341,11 @@ description="Finalisez votre commande de produits PRALAV en toute simplicité. L
           background: "linear-gradient(to right, #ff0000, #ff5555)",
         }
       }).showToast();
-      communeSelect.focus();
+      visibleCommune.focus();
       return;
     }
 
-    const communeSelectHidden = document.getElementById('commune-hidde') as HTMLSelectElement;
-    if (!communeSelectHidden.value) {
-      Toastify({
-        text: "Veuillez sélectionner une commune de livraison",
-        duration: 3000,
-        gravity: "top",
-        position: "right",
-        className: "toastify",
-        close: true,
-        style: {
-          background: "linear-gradient(to right, #ff0000, #ff5555)",
-        }
-      }).showToast();
-      communeSelect.focus();
-      return;
-    }
-
+   
     const submitButton = e.target.querySelector('button[type="submit"]') as HTMLButtonElement;
     const submitText = submitButton.querySelector('.submit-text') as HTMLElement;
     const loadingText = submitButton.querySelector('.loading-text') as HTMLElement;

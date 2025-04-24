@@ -38,7 +38,7 @@ export const POST: APIRoute = async ({ request }) => {
       .join("\n");
 
     const mailOptions = {
-      from: "SITE PRALAV <contact@close-apps.com>",
+      from: "Sup Délices <contact@close-apps.com>",
       //from: "SITE PRALAV <contact@supdelices.com>",
       to: [
         "coulctm@gmail.com",

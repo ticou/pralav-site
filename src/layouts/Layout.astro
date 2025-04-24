@@ -11,7 +11,7 @@ interface Props {
 
 const { 
   title, 
-  description = "PRALAV - Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire.", 
+  description = "Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire.", 
   image = "/images/all2.jpeg",
   type = "website"
 } = Astro.props;
@@ -28,29 +28,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="generator" content={Astro.generator} />
     
     <!-- SEO Primary Meta Tags -->
-    <title>{title} | PRALAV - Produits Alimentaires Africains Valorisés</title>
-    <meta name="title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
+    <title>{title} | Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés</title>
+    <meta name="title" content={`${title} | Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés`} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Keywords and additional meta -->
-    <meta name="keywords" content="PRALAV, produits africains, couscous, thé, céréales, Côte d'Ivoire, naturel, authentique, sup bachi, sup couscous, sup céréale, sup thé" />
-    <meta name="author" content="PRALAV" />
+    <meta name="keywords" content="PRALAV, Sup Délices, SupDélices, produits africains, couscous, thé, céréales, Côte d'Ivoire, naturel, authentique, sup bachi, sup couscous, sup céréale, sup thé" />
+    <meta name="author" content="PRALAV, Sup Délices" />
     <meta name="robots" content="index, follow" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
+    <meta property="og:title" content={`${title} | Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
-    <meta property="og:site_name" content="PRALAV" />
+    <meta property="og:site_name" content="Sup Délices, PRALAV" />
     <meta property="og:locale" content="fr_FR" />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={`${title} | PRALAV - Produits Alimentaires Africains Valorisés`} />
+    <meta property="twitter:title" content={`${title} | Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés`} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={new URL(image, Astro.site)} />
     
@@ -65,7 +65,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "PRALAV",
-        "description": "Produits Alimentaires Africains Valorisés - Des produits naturels et authentiques fabriqués en Côte d'Ivoire",
+        "description": "Produits Alimentaires Africains Valorisés - Des produits naturels et authentiques(Sup Délices) fabriqués en Côte d'Ivoire",
         "url": "https://supdelices.com",
         "logo": "https://supdelices.com/favicon.svg",
         "contactPoint": {
