@@ -14,6 +14,10 @@ const communes = [
   { nom: "Yopougon", frais: 1000 },
   { nom: "Anyama", frais: 1000 },
   { nom: "Bingerville", frais: 1000 },
+  { nom: "Sogon", frais: 1000 },
+  { nom: "Grand-Bassam", frais: 1000 },
+  { nom: "Bouaké", frais: 1000 },
+  { nom: "Autres (à préciser)", frais: 2000 },
 ];
 ---
 
@@ -44,7 +48,7 @@ description="Finalisez votre commande de produits PRALAV, Sup Délices en toute 
             
             <div>
               <label for="commune" class="block text-sm font-medium text-gray-700 mb-2">
-                Commune de livraison <span class="text-red-500">*</span>
+                Ville/Commune de livraison <span class="text-red-500">*</span>
               </label>
               <select 
                 name="commune" 
@@ -52,10 +56,10 @@ description="Finalisez votre commande de produits PRALAV, Sup Délices en toute 
                 required
                 class="mt-1 w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
               >
-                <option value="">Sélectionnez une commune</option>
+                <option value="">Sélectionnez une ville/commune</option>
                 {communes.map(commune => (
                   <option value={commune.nom} data-frais={commune.frais}>
-                    {commune.nom} - {commune.frais} FCFA
+                    {commune.nom} - {commune.frais.toLocaleString()} FCFA
                   </option>
                 ))}
               </select>
