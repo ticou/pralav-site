@@ -3,28 +3,17 @@ import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
 export const prerender = false;
+
 const transporter = nodemailer.createTransport({
-  host: "mail.close-apps.com",
-  port: 25,
-  secure: false, // true si port 465
+  service: import.meta.env.SMTP_HOST,
   auth: {
-    user: "contact@close-apps.com",
-    pass: "Close-@pps10",
+    user: import.meta.env.SMTP_USER,
+    pass: import.meta.env.SMTP_PASS,
   },
 });
-// const transporter = nodemailer.createTransport({
-//   host: "mail.supdelices.com",
-//   port: 25,
-//   secure: false, // true si port 465
-//   auth: {
-//     user: "contact@supdelices.com",
-//     pass: "Cont@ct1234",
-//   },
-// });
 
 // export async function POST({ request }) {
 export const POST: APIRoute = async ({ request }) => {
-  try {
     const data = await request.json();
     const { customer, items, total } = data;
 
@@ -37,14 +26,12 @@ export const POST: APIRoute = async ({ request }) => {
       )
       .join("\n");
 
+    // Convertir la chaîne d'emails en tableau
+    const toEmails = import.meta.env.SMTP_TO_EMAILS?.split(",") || [];
+
     const mailOptions = {
-      from: "Sup Délices <contact@close-apps.com>",
-      //from: "SITE PRALAV <contact@supdelices.com>",
-      to: [
-        "coulctm@gmail.com",
-        "coulibalycast@gmail.com",
-        "supbachi@gmail.com",
-      ],
+      from: `Sup Délices <${import.meta.env.SMTP_USER}>`,
+      to: toEmails,
       subject: "Nouvelle commande PRALAV",
       text: `
 Nouvelle commande reçue !
