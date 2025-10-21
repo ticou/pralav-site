@@ -14,6 +14,7 @@ const transporter = nodemailer.createTransport({
 
 // export async function POST({ request }) {
 export const POST: APIRoute = async ({ request }) => {
+  try {
     const data = await request.json();
     const { customer, items, total } = data;
 
