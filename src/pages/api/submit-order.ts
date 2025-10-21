@@ -4,11 +4,15 @@ import nodemailer from "nodemailer";
 import type { APIRoute } from "astro";
 export const prerender = false;
 
+const getEnv = (key: string) => {
+  return import.meta.env[key] || process.env[key];
+};
+
 const transporter = nodemailer.createTransport({
-  service: import.meta.env.SMTP_HOST,
+  service: getEnv("SMTP_HOST"),
   auth: {
-    user: import.meta.env.SMTP_USER,
-    pass: import.meta.env.SMTP_PASS,
+    user: getEnv("SMTP_USER"),
+    pass: getEnv("SMTP_PASS"),
   },
 });
 
@@ -16,9 +20,12 @@ const transporter = nodemailer.createTransport({
 export const POST: APIRoute = async ({ request }) => {
   try {
     // Debug
-    console.log("SMTP_HOST:", import.meta.env.SMTP_HOST);
-    console.log("SMTP_PORT:", import.meta.env.SMTP_PORT);
-    console.log("SMTP_USER:", import.meta.env.SMTP_USER);
+
+    // Debug
+    console.log("SMTP_HOST:", getEnv("SMTP_HOST"));
+    console.log("SMTP_PORT:", getEnv("SMTP_PORT"));
+    console.log("SMTP_USER:", getEnv("SMTP_USER"));
+
     const data = await request.json();
     const { customer, items, total } = data;
 
@@ -32,10 +39,10 @@ export const POST: APIRoute = async ({ request }) => {
       .join("\n");
 
     // Convertir la chaîne d'emails en tableau
-    const toEmails = import.meta.env.SMTP_TO_EMAILS?.split(",") || [];
+    const toEmails = getEnv("SMTP_TO_EMAILS")?.split(",") || [];
 
     const mailOptions = {
-      from: `Sup Délices <${import.meta.env.SMTP_USER}>`,
+      from: `Sup Délices <${getEnv("SMTP_USER")}>`,
       to: toEmails,
       subject: "Nouvelle commande PRALAV",
       text: `
