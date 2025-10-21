@@ -15,6 +15,10 @@ const transporter = nodemailer.createTransport({
 // export async function POST({ request }) {
 export const POST: APIRoute = async ({ request }) => {
   try {
+    // Debug
+    console.log("SMTP_HOST:", import.meta.env.SMTP_HOST);
+    console.log("SMTP_PORT:", import.meta.env.SMTP_PORT);
+    console.log("SMTP_USER:", import.meta.env.SMTP_USER);
     const data = await request.json();
     const { productId, productName, name, rating, comment } = data;
     // Convertir la chaîne d'emails en tableau
