@@ -301,6 +301,9 @@ description="Contactez PRALAV, Sup Délices pour toute question sur nos produits
       });
 
       if (response.ok) {
+        // Meta Pixel — formulaire de contact envoyé
+        window.fbq?.('track', 'Contact');
+
         Toastify({
           text: "Message envoyé avec succès ! Nous vous contacterons bientôt.",
           duration: 3000,

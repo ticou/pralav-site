@@ -374,6 +374,16 @@ description="Finalisez votre commande de produits PRALAV, Sup Délices en toute 
       total: subtotal + (subtotal >= 15000 ? 0 : currentDeliveryFee)
     };
 
+    // Meta Pixel — début de commande
+    window.fbq?.('track', 'InitiateCheckout', {
+      content_ids: cart.map(item => item.id),
+      contents: cart.map(item => ({ id: item.id, quantity: item.quantity, item_price: item.price })),
+      content_type: 'product',
+      num_items: cart.reduce((total, item) => total + item.quantity, 0),
+      value: orderData.total,
+      currency: 'XOF'
+    });
+
     try {
       const response = await fetch('/api/submit-order', {
         method: 'POST',
@@ -384,6 +394,16 @@ description="Finalisez votre commande de produits PRALAV, Sup Délices en toute 
       });
 
       if (response.ok) {
+        // Meta Pixel — commande confirmée
+        window.fbq?.('track', 'Purchase', {
+          content_ids: cart.map(item => item.id),
+          contents: cart.map(item => ({ id: item.id, quantity: item.quantity, item_price: item.price })),
+          content_type: 'product',
+          num_items: cart.reduce((total, item) => total + item.quantity, 0),
+          value: orderData.total,
+          currency: 'XOF'
+        });
+
         Toastify({
           text: "Commande envoyée avec succès ! Nous vous contacterons bientôt.",
           duration: 3000,

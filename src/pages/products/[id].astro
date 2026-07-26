@@ -631,6 +631,19 @@ if (!product) {
   const addToCartButton = document.querySelector('.add-to-cart');
   const cartCount = document.getElementById('cart-count');
 
+  // Meta Pixel — vue de la fiche produit
+  const viewedProduct = JSON.parse(addToCartButton?.getAttribute('data-product') || '{}');
+  if (viewedProduct.id) {
+    window.fbq?.('track', 'ViewContent', {
+      content_ids: [viewedProduct.id],
+      content_name: viewedProduct.name,
+      content_type: 'product',
+      content_category: viewedProduct.category,
+      value: viewedProduct.price,
+      currency: 'XOF'
+    });
+  }
+
   function updateCartCount() {
     const cart = JSON.parse(localStorage.getItem('cart') || '[]');
     if (cartCount) {
@@ -651,6 +664,16 @@ if (!product) {
 
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
+
+    // Meta Pixel — ajout au panier
+    window.fbq?.('track', 'AddToCart', {
+      content_ids: [productData.id],
+      content_name: productData.name,
+      content_type: 'product',
+      content_category: productData.category,
+      value: productData.price,
+      currency: 'XOF'
+    });
 
     // Show notification
     Toastify({
