@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-// export async function getStaticPaths() {
+export function getStaticPaths() {
   const products = {
     "sup-bachi-chapelet": {
       id: "sup-bachi-chapelet",
@@ -172,34 +172,81 @@ import Layout from '../../layouts/Layout.astro';
     }
   };
 
-/*
   return Object.keys(products).map(id => ({
     params: { id },
     props: { product: products[id] }
   }));
-  */
-// }
-
-export const prerender = false;
-
-const { id } = Astro.params;
-const product = products[id];
-
-if (!product) {
-  return Astro.redirect('/404');
 }
+
+const { product } = Astro.props;
+
+// Versions WebP pour l'affichage (les .jpeg sont conservés pour og:image et JSON-LD)
+const displayImages = product.images.filter(Boolean).map(img => img.replace(/\.(jpeg|jpg)$/i, '.webp'));
+
+const productJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  description: product.description,
+  image: product.images.filter(Boolean).map(img => new URL(img, Astro.site).href),
+  category: product.category,
+  brand: {
+    "@type": "Brand",
+    name: "Sup Délices"
+  },
+  offers: {
+    "@type": "Offer",
+    url: new URL(`/products/${product.id}`, Astro.site).href,
+    price: product.price,
+    priceCurrency: "XOF",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    seller: {
+      "@type": "Organization",
+      name: "PRALAV"
+    }
+  },
+  ...(product.reviews?.length ? {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: (product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length).toFixed(1),
+      reviewCount: product.reviews.length
+    },
+    review: product.reviews.map(r => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.name },
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+      reviewBody: r.comment
+    }))
+  } : {})
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Produits", item: new URL("/products", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: product.name, item: new URL(`/products/${product.id}`, Astro.site).href }
+  ]
+};
 ---
 
-<Layout title={product.name} description={product.description} >
+<Layout title={product.name} description={product.description} image={product.images[0]} type="product">
+  <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <div class="container mx-auto px-4 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <!-- Product Images Gallery -->
       <div class="space-y-4">
         <div class="relative rounded-lg overflow-hidden">
-          <img 
+          <img
             id="main-image"
-            src={product.images[0]} 
+            src={displayImages[0]}
             alt={product.name}
+            width="1080"
+            height="1080"
+            fetchpriority="high"
             class="w-full aspect-square object-cover"
           />
           <span class="absolute top-4 right-4 bg-gray-500 hover:bg-primary/90 text-white px-4 py-2 rounded-full">
@@ -227,14 +274,18 @@ if (!product) {
         
         <!-- Thumbnails -->
         <div class="flex gap-4 overflow-x-auto pb-2">
-          {product.images.map((image, index) => (
-            <button 
+          {displayImages.map((image, index) => (
+            <button
               class="thumbnail-btn flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 transition-colors"
               data-index={index}
             >
-              <img 
-                src={image} 
+              <img
+                src={image}
                 alt={`${product.name} - Vue ${index + 1}`}
+                width="96"
+                height="96"
+                loading="lazy"
+                decoding="async"
                 class="w-full h-full object-cover"
               />
             </button>

@@ -10,7 +10,7 @@ const products = [
     description: "Lot de 10 sachets de Sup Bachi",
     price: 900,
     originalPrice: 1000,
-    image: "/images/bachi1.jpeg",
+    image: "/images/bachi1.webp",
     category: "Couscous"
   },
   {
@@ -19,7 +19,7 @@ const products = [
     description: "Paquet de 12 chapelets (120 sachets)",
     price: 10000,
     originalPrice: 12000,
-    image: "/images/bachi1.jpeg",
+    image: "/images/bachi1.webp",
     category: "Couscous"
   },
   {
@@ -28,7 +28,7 @@ const products = [
     description: "Lot de 10 sachets de Sup Céréale",
     price: 900,
     originalPrice: 1000,
-    image: "/images/cereale1.jpeg",
+    image: "/images/cereale1.webp",
     category: "Céréales"
   },
   {
@@ -37,7 +37,7 @@ const products = [
     description: "Paquet de 12 chapelets (120 sachets)",
     price: 10000,
     originalPrice: 12000,
-    image: "/images/cereale1.jpeg",
+    image: "/images/cereale1.webp",
     category: "Céréales"
   },
   {
@@ -46,7 +46,7 @@ const products = [
     description: "Carton de 25 sachets",
     price: 500,
     originalPrice: 625,
-    image: "/images/the1.jpeg",
+    image: "/images/the1.webp",
     category: "Boissons"
   },
   {
@@ -55,7 +55,7 @@ const products = [
     description: "Paquet de 50 sachets",
     price: 2000,
     originalPrice: 2500,
-    image: "/images/couscous1.jpeg",
+    image: "/images/couscous1.webp",
     category: "Couscous"
   }
 ];
@@ -96,9 +96,13 @@ const categories = [...new Set(products.map(p => p.category))];
           data-product-id={product.id}
         >
           <div class="relative">
-            <img 
-              src={product.image} 
+            <img
+              src={product.image}
               alt={product.name}
+              width="1080"
+              height="1080"
+              loading="lazy"
+              decoding="async"
               class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute top-4 right-4">

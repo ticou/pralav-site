@@ -45,7 +45,7 @@ const featuredProducts = [
     description: "Lot de 10 sachets de Sup Bachi",
     price: 900,
     originalPrice: 1000,
-    image: "/images/bachi1.jpeg",
+    image: "/images/bachi1.webp",
     category: "Couscous"
   },
   {
@@ -54,7 +54,7 @@ const featuredProducts = [
     description: "Lot de 10 sachets de Sup Céréale",
     price: 900,
     originalPrice: 1000,
-    image: "/images/cereale1.jpeg",
+    image: "/images/cereale1.webp",
     category: "Céréales"
   },
   {
@@ -63,26 +63,80 @@ const featuredProducts = [
     description: "Paquet de 50 sachets",
     price: 2000,
     originalPrice: 2500,
-    image: "/images/couscous1.jpeg",
+    image: "/images/couscous1.webp",
     category: "Couscous"
   }
 ];
+
+const faqs = [
+  {
+    question: "Quels sont les frais de livraison à Abidjan ?",
+    answer: "La livraison à Abidjan coûte 1 000 FCFA. Elle est gratuite pour toute commande supérieure à 15 000 FCFA."
+  },
+  {
+    question: "Qu'est-ce que le Sup Bachi ?",
+    answer: "Le Sup Bachi est un couscous de mil sucré, 100% naturel, fabriqué en Côte d'Ivoire par PRALAV. Il est vendu en chapelet de 10 sachets (900 FCFA) ou en paquet de 12 chapelets (10 000 FCFA)."
+  },
+  {
+    question: "Où acheter les produits Sup Délices ?",
+    answer: "Vous pouvez commander en ligne sur supdelices.com avec livraison à Abidjan, ou retrouver nos produits chez nos partenaires distributeurs comme SOCOCE et GDIS NLLE."
+  },
+  {
+    question: "Comment passer une commande ?",
+    answer: "Ajoutez vos produits au panier sur supdelices.com puis validez votre commande : nous vous contactons pour confirmer la livraison. Vous pouvez aussi commander par WhatsApp au +225 01 50 47 07 07."
+  },
+  {
+    question: "Les produits Sup Délices sont-ils naturels ?",
+    answer: "Oui, tous nos produits (couscous Sup Bachi, Sup Couscous, céréales Sup Céréale et thé Sup Thé) sont 100% naturels, sans additifs ni conservateurs, et fabriqués en Côte d'Ivoire."
+  }
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(faq => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer }
+  }))
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Store",
+  name: "Sup Délices (PRALAV)",
+  description: "Vente de produits alimentaires africains 100% naturels : couscous de mil Sup Bachi, couscous de maïs, céréales et thé. Fabriqués en Côte d'Ivoire, livrés à Abidjan.",
+  url: "https://supdelices.com",
+  telephone: "+2250150470707",
+  email: "contact@supdelices.com",
+  image: "https://supdelices.com/images/all2.jpeg",
+  currenciesAccepted: "XOF",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Abidjan",
+    addressCountry: "CI"
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Abidjan"
+  }
+};
 
 const heroSlides = [
   {
     title: "Découvrez nos produits alimentaires africains",
     description: "Des produits 100% naturels, fabriqués avec soin en Côte d'Ivoire",
-    image: "/images/hero-image-1.jpg"
+    image: "/images/hero-image-1.webp"
   },
   {
     title: "La qualité au meilleur prix",
     description: "Des produits authentiques pour votre bien-être quotidien",
-    image: "/images/hero-image-2.jpg"
+    image: "/images/hero-image-2.webp"
   },
   {
     title: "Livraison dans toute la Côte d'Ivoire",
     description: "Commandez en ligne et faites-vous livrer où que vous soyez",
-    image: "/images/hero-image-1.jpg"
+    image: "/images/hero-image-1.webp"
   }
 ];
 ---
@@ -90,6 +144,8 @@ const heroSlides = [
 <Layout title="Accueil"
   description="PRALAV, Sup Délices votre spécialiste des produits alimentaires africains de qualité en Côte d'Ivoire. Découvrez notre gamme de couscous, thés et céréales 100% naturels, fabriqués selon les traditions ancestrales. Livraison disponible à Abidjan."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
   <!-- Hero Section -->
   <section class="hero-section relative w-full">
     <div class="hero-carousel relative w-full h-full overflow-hidden">
@@ -100,9 +156,11 @@ const heroSlides = [
         >
           <div class="relative w-full h-full">
             <div class="absolute inset-0 bg-black/40 z-10"></div>
-            <img 
+            <img
               src={slide.image}
               alt={slide.title}
+              width="1080"
+              height="411"
               class="w-full h-full object-cover"
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
@@ -111,9 +169,15 @@ const heroSlides = [
             <div class="absolute inset-0 z-20 flex items-center">
               <div class="container mx-auto px-4">
                 <div class="max-w-2xl">
-                  <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
-                    {slide.title}
-                  </h1>
+                  {index === 0 ? (
+                    <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
+                      {slide.title}
+                    </h1>
+                  ) : (
+                    <p class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
+                      {slide.title}
+                    </p>
+                  )}
                   <p class="text-white/90 text-base sm:text-lg md:text-xl mb-6 md:mb-8 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
                     {slide.description}
                   </p>
@@ -178,9 +242,13 @@ const heroSlides = [
           data-product-id={product.id}
         >
           <div class="relative">
-            <img 
-              src={product.image} 
+            <img
+              src={product.image}
               alt={product.name}
+              width="1080"
+              height="1080"
+              loading="lazy"
+              decoding="async"
               class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute top-4 right-4">
@@ -191,7 +259,7 @@ const heroSlides = [
           </div>
           <div class="p-6">
             <div class="mb-4">
-              <h2 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h2>
+              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
               <p class="text-gray-600">{product.description}</p>
             </div>
             <div class="mb-4">
@@ -376,9 +444,11 @@ const heroSlides = [
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
           {partners.map(partner => (
             <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-[300px] h-[250px] flex flex-col items-center justify-center">
-              <img 
-                src={partner.logo} 
+              <img
+                src={partner.logo}
                 alt={partner.name}
+                loading="lazy"
+                decoding="async"
                 class="w-50 h-50 object-cover mb-4"
               />
               <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
@@ -391,9 +461,11 @@ const heroSlides = [
             {partners.map(partner => (
               <div class="swiper-slide">
                 <div class="bg-white p-6 rounded-xl shadow-lg h-[250px] flex flex-col items-center justify-center">
-                  <img 
-                    src={partner.logo} 
+                  <img
+                    src={partner.logo}
                     alt={partner.name}
+                    loading="lazy"
+                    decoding="async"
                     class="w-50 h-50 object-cover mb-4"
                   />
                   <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
@@ -454,6 +526,26 @@ const heroSlides = [
             </svg>
           </button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Questions Fréquentes</h2>
+      <div class="max-w-3xl mx-auto space-y-4">
+        {faqs.map(faq => (
+          <details class="bg-white rounded-lg shadow-md group">
+            <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg list-none [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <svg class="w-5 h-5 flex-shrink-0 ml-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="px-6 pb-6 text-gray-600">{faq.answer}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

@@ -57,6 +57,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://connect.facebook.net">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Meta Pixel Code -->
@@ -83,7 +85,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "PRALAV",
-        "description": "Produits Alimentaires Africains Valorisés - Des produits naturels et authentiques(Sup Délices) fabriqués en Côte d'Ivoire",
+        "alternateName": "Sup Délices",
+        "description": "Produits Alimentaires Africains Valorisés - Des produits naturels et authentiques (Sup Délices) fabriqués en Côte d'Ivoire : couscous de mil Sup Bachi, couscous de maïs, céréales et thé.",
         "url": "https://supdelices.com",
         "logo": "https://supdelices.com/favicon.svg",
         "contactPoint": {
@@ -93,10 +96,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           "availableLanguage": "French"
         },
         "sameAs": [
-          "https://facebook.com/SupDélices",
-          "https://twitter.com/SupDélices",
-          "https://tiktok.com/@SupDélices"
+          "https://www.facebook.com/share/1BUZseY2cE/",
+          "https://www.tiktok.com/@supdelices"
         ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Sup Délices",
+        "url": "https://supdelices.com",
+        "inLanguage": "fr"
       }
     </script>
   </head>
