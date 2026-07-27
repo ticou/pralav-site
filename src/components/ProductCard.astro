@@ -4,6 +4,7 @@ import {
   cartPayload,
   discountPercent,
   formatXOF,
+  unitPrice,
   type Product,
 } from '../data/products';
 
@@ -12,9 +13,11 @@ interface Props {
   /** Niveau de titre, à accorder au contexte de la page. */
   headingLevel?: 'h2' | 'h3';
   eager?: boolean;
+  /** Rang dans la grille : décale l'apparition au défilement. */
+  reveal?: number;
 }
 
-const { product, headingLevel = 'h3', eager = false } = Astro.props;
+const { product, headingLevel = 'h3', eager = false, reveal } = Astro.props;
 const Heading = headingLevel;
 
 const discount = discountPercent(product);
@@ -30,6 +33,8 @@ const discount = discountPercent(product);
   class="product-card card group relative flex flex-col overflow-hidden shadow-card transition duration-200 hover:border-line-strong hover:shadow-lift focus-within:border-line-strong"
   data-category={product.category}
   data-product-id={product.id}
+  data-reveal={reveal === undefined ? undefined : ''}
+  data-reveal-index={reveal}
 >
   <div class="relative bg-secondary-pale">
     <img
@@ -64,16 +69,22 @@ const discount = discountPercent(product);
       {product.packaging} — {product.tagline}
     </p>
 
-    <p class="mt-auto flex items-baseline gap-2 pt-3 tabular-nums">
-      <span class="font-display text-2xl font-extrabold leading-none text-ink">
-        {formatXOF(product.price)}
-      </span>
-      {product.originalPrice > product.price && (
-        <span class="text-caption text-taupe line-through">
-          {product.originalPrice.toLocaleString('fr-FR')}&nbsp;F
+    <div class="mt-auto pt-3">
+      <p class="flex items-baseline gap-2 tabular-nums">
+        <span class="font-display text-2xl font-extrabold leading-none text-ink">
+          {formatXOF(product.price)}
         </span>
-      )}
-    </p>
+        {product.originalPrice > product.price && (
+          <span class="text-caption text-taupe line-through">
+            {product.originalPrice.toLocaleString('fr-FR')}&nbsp;F
+          </span>
+        )}
+      </p>
+      {/* Le prix au sachet est ce qui rend deux formats comparables. */}
+      <p class="mt-1 text-caption tabular-nums text-taupe">
+        soit {unitPrice(product)}&nbsp;F le sachet
+      </p>
+    </div>
 
     <button
       type="button"

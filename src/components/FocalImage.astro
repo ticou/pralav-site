@@ -1,0 +1,65 @@
+---
+/**
+ * Affiche une région précise d'une image, en pixels de la source.
+ *
+ * ⚠️ Composant de transition. Les visuels actuels sont des créations
+ * publicitaires Facebook : titres incrustés, hashtags, numéro de téléphone et
+ * — le plus gênant — des prix incrustés qui ne sont pas ceux du site
+ * (« 100 Frs » sur le sachet vendu 900 F le chapelet). On recadre donc pour
+ * ne garder que le packshot.
+ *
+ * Dès qu'il existe de vraies photos produit, on supprime ce composant et on
+ * repasse à un <img> nu : le recadrage n'est pas une solution, c'est un
+ * pansement sur un problème de production photo.
+ */
+interface Props {
+  src: string;
+  alt: string;
+  /** Dimensions réelles du fichier source. */
+  width: number;
+  height: number;
+  /** Région à conserver, en pixels de la source. */
+  crop: { x: number; y: number; width: number; height: number };
+  class?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  crop,
+  class: className = '',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+
+const pct = (value: number) => `${(value * 100).toFixed(4)}%`;
+
+/* La largeur de l'image pilote tout : la hauteur suit, et les décalages
+   s'expriment en pourcentage du cadre (donc indépendants de sa taille). */
+const style = [
+  `width:${pct(width / crop.width)}`,
+  `left:${pct(-crop.x / crop.width)}`,
+  `top:${pct(-crop.y / crop.height)}`,
+].join(';');
+---
+
+<div
+  class:list={['relative overflow-hidden', className]}
+  style={`aspect-ratio:${crop.width}/${crop.height}`}
+>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    class="absolute max-w-none"
+    style={style}
+  />
+</div>

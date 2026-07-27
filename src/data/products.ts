@@ -20,6 +20,17 @@ export interface Product {
   category: string;
   /** Conditionnement, ex. « Lot de 10 sachets ». Factuel, affiché partout. */
   packaging: string;
+  /**
+   * Nombre de sachets contenus. Sert au prix unitaire — c'est lui qui rend
+   * deux formats comparables : 900 F les 10 sachets contre 10 000 F les 120,
+   * personne ne fait la division de tête.
+   */
+  units: number;
+  /**
+   * Regroupe les formats d'un même produit (chapelet / paquet), pour proposer
+   * le passage au format supérieur. Un produit sans jumeau n'en a pas besoin.
+   */
+  family?: string;
   /** Une ligne de caractère produit, pour les cartes. */
   tagline: string;
   /** Texte long, fiche produit uniquement. */
@@ -39,6 +50,8 @@ export const products: Product[] = [
     name: 'Sup Bachi Chapelet',
     category: 'Couscous',
     packaging: 'Lot de 10 sachets',
+    units: 10,
+    family: 'bachi',
     tagline: 'Couscous de mil & sucre, le vrai goût du mil.',
     description:
       "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
@@ -68,6 +81,8 @@ export const products: Product[] = [
     name: 'Sup Bachi Paquet',
     category: 'Couscous',
     packaging: 'Paquet de 12 chapelets (120 sachets)',
+    units: 120,
+    family: 'bachi',
     tagline: 'Le format famille, pour ne jamais en manquer.',
     description:
       "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
@@ -96,6 +111,8 @@ export const products: Product[] = [
     name: 'Sup Céréale Chapelet',
     category: 'Céréales',
     packaging: 'Lot de 10 sachets',
+    units: 10,
+    family: 'cereale',
     tagline: 'Céréale de maïs, pour un petit-déjeuner équilibré.',
     description:
       "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
@@ -117,6 +134,8 @@ export const products: Product[] = [
     name: 'Sup Céréale Paquet',
     category: 'Céréales',
     packaging: 'Paquet de 12 chapelets (120 sachets)',
+    units: 120,
+    family: 'cereale',
     tagline: 'Le format famille, à partager au petit-déjeuner.',
     description:
       "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
@@ -137,6 +156,7 @@ export const products: Product[] = [
     name: 'Sup Thé Carton',
     category: 'Boissons',
     packaging: 'Carton de 25 sachets',
+    units: 25,
     tagline: 'Thé Sougban, pure saveur pour une vie saine.',
     description:
       "Thé Sougban - Pure saveur et une vie saine ! Notre thé traditionnel est composé d'ingrédients naturels sélectionnés pour leurs bienfaits et leur goût unique.",
@@ -157,6 +177,7 @@ export const products: Product[] = [
     name: 'Sup Couscous Paquet',
     category: 'Couscous',
     packaging: 'Paquet de 50 sachets',
+    units: 50,
     tagline: 'Couscous de maïs, très doux.',
     description:
       "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
@@ -218,6 +239,38 @@ export function discountPercent(product: Product): number {
 
 export function savings(product: Product): number {
   return product.originalPrice - product.price;
+}
+
+/** Prix d'un sachet, arrondi au franc. Le XOF n'a pas de décimales. */
+export function unitPrice(product: Product): number {
+  return Math.round(product.price / product.units);
+}
+
+/**
+ * Le format supérieur du même produit, s'il existe : le paquet quand on
+ * regarde le chapelet. Sert à proposer le passage au grand format.
+ */
+export function biggerPack(product: Product): Product | undefined {
+  if (!product.family) return undefined;
+  return products.find(
+    (other) => other.family === product.family && other.units > product.units
+  );
+}
+
+/**
+ * Ce que fait gagner le passage au grand format : combien coûterait la même
+ * quantité achetée en petits formats, et l'écart avec le prix du paquet.
+ */
+export function packSavings(small: Product, big: Product) {
+  const packsNeeded = big.units / small.units;
+  const priceIfSmall = packsNeeded * small.price;
+  const saved = priceIfSmall - big.price;
+  return {
+    packsNeeded,
+    priceIfSmall,
+    saved,
+    percent: Math.round((saved / priceIfSmall) * 100),
+  };
 }
 
 /** Format monétaire XOF — pas de décimales, espace insécable fine. */

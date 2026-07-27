@@ -1,0 +1,94 @@
+---
+/**
+ * Met le petit format et le grand face à face.
+ *
+ * Le calcul est le nôtre, pas celui du client : « 900 F les 10 sachets » et
+ * « 10 000 F les 120 » ne se comparent pas de tête. On affiche donc le prix
+ * au sachet des deux côtés et l'économie en francs — c'est le seul argument
+ * qui fasse monter le panier sans rien promettre de faux.
+ */
+import {
+  formatXOF,
+  packSavings,
+  unitPrice,
+  type Product,
+} from '../data/products';
+
+interface Props {
+  small: Product;
+  big: Product;
+  /** Le format que le visiteur regarde déjà, mis en retrait. */
+  current?: string;
+}
+
+const { small, big, current } = Astro.props;
+
+const gain = packSavings(small, big);
+const formats = [
+  {
+    product: small,
+    tag: 'Pour goûter',
+    highlight: false,
+  },
+  {
+    product: big,
+    tag: `Le plus avantageux · ${gain.percent} % moins cher au sachet`,
+    highlight: true,
+  },
+];
+---
+
+<div class="grid gap-4 sm:gap-5 md:grid-cols-2">
+  {formats.map(({ product, tag, highlight }) => (
+    <article
+      class:list={[
+        'relative flex flex-col rounded-panel border bg-white p-6 sm:p-7',
+        highlight ? 'border-success/40 bg-success-pale' : 'border-line',
+      ]}
+    >
+      <p
+        class:list={[
+          'eyebrow',
+          highlight ? 'text-success' : 'text-taupe',
+        ]}
+      >{tag}</p>
+
+      <h3 class="mt-2 font-display text-2xl font-bold text-ink">{product.name}</h3>
+      <p class="mt-1 text-body text-taupe">{product.packaging}</p>
+
+      <p class="mt-5 flex items-baseline gap-2 tabular-nums">
+        <span class="font-display text-4xl font-extrabold leading-none text-ink">
+          {formatXOF(product.price)}
+        </span>
+      </p>
+
+      <p class="mt-2 text-body font-semibold tabular-nums text-taupe">
+        soit {unitPrice(product)}&nbsp;F le sachet
+      </p>
+
+      <p class="mt-auto pt-6">
+        <a
+          href={`/products/${product.id}`}
+          class:list={[
+            'btn btn-md btn-block',
+            product.id === current
+              ? 'btn-outline pointer-events-none opacity-60'
+              : highlight
+                ? 'btn-primary'
+                : 'btn-outline',
+          ]}
+          aria-disabled={product.id === current ? 'true' : undefined}
+        >
+          {product.id === current ? 'Format affiché' : 'Voir ce format'}
+        </a>
+      </p>
+    </article>
+  ))}
+</div>
+
+<p class="mt-4 text-body text-taupe">
+  Acheté en {gain.packsNeeded} chapelets, l'équivalent de {big.units} sachets
+  reviendrait à <span class="tabular-nums">{formatXOF(gain.priceIfSmall)}</span>.
+  Le paquet vous fait donc économiser
+  <strong class="font-semibold tabular-nums text-ink">{formatXOF(gain.saved)}</strong>.
+</p>

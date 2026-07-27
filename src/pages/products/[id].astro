@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Reassurance from '../../components/Reassurance.astro';
 import StarRating from '../../components/StarRating.astro';
 import WhatsAppIcon from '../../components/icons/WhatsAppIcon.astro';
+import PackComparison from '../../components/PackComparison.astro';
 import { site } from '../../data/site';
 import {
   products,
@@ -10,6 +11,8 @@ import {
   cartPayload,
   discountPercent,
   formatXOF,
+  unitPrice,
+  biggerPack,
   type Product,
 } from '../../data/products';
 
@@ -29,6 +32,10 @@ const { product } = Astro.props;
 const gallery = displayImages(product);
 const discount = discountPercent(product);
 const payload = cartPayload(product);
+
+/* Le grand format du même produit, s'il existe : on le propose plutôt que de
+   laisser le visiteur faire lui-même la division. */
+const upsell = biggerPack(product);
 
 const productJsonLd = {
   '@context': 'https://schema.org',
@@ -200,6 +207,10 @@ const breadcrumbJsonLd = {
           )}
         </p>
 
+        <p class="mt-2 text-body tabular-nums text-taupe">
+          soit {unitPrice(product)}&nbsp;F le sachet · {product.units} sachets
+        </p>
+
         <!-- Quantité + ajout au panier -->
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
           <div class="flex min-h-[3.5rem] items-center rounded-btn border border-line bg-white">
@@ -274,6 +285,19 @@ const breadcrumbJsonLd = {
         </div>
       </div>
     </div>
+
+    <!-- =================== Passage au grand format =================== -->
+    {upsell && (
+      <section class="mt-14 md:mt-20" data-reveal>
+        <div class="section-head max-w-[46ch]">
+          <h2 class="h2">Vous en prenez souvent ?</h2>
+          <p class="mt-3 text-base text-taupe">
+            Le paquet revient moins cher au sachet. Voici l'écart exact.
+          </p>
+        </div>
+        <PackComparison small={product} big={upsell} current={product.id} />
+      </section>
+    )}
 
     <!-- ======================== Avis ======================== -->
     <section class="mx-auto mt-14 max-w-3xl md:mt-20">
@@ -382,8 +406,10 @@ const breadcrumbJsonLd = {
 
 <script>
   import { initCart, toastSuccess, toastError } from '../../lib/cart';
+  import { initReveal } from '../../lib/reveal';
 
   initCart();
+  initReveal();
 
   /* ---------------------------- Galerie ---------------------------- */
   const mainImage = document.getElementById('main-image') as HTMLImageElement | null;

@@ -40,7 +40,12 @@ import { products, categories } from '../../data/products';
     <!-- Grille produits -->
     <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       {products.map((product, index) => (
-        <ProductCard product={product} headingLevel="h2" eager={index < 3} />
+        <ProductCard
+          product={product}
+          headingLevel="h2"
+          eager={index < 3}
+          reveal={index % 3}
+        />
       ))}
     </div>
 
@@ -71,8 +76,10 @@ import { products, categories } from '../../data/products';
 
 <script>
   import { initCart } from '../../lib/cart';
+  import { initReveal } from '../../lib/reveal';
 
   initCart();
+  initReveal();
 
   const buttons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
   const cards = document.querySelectorAll<HTMLElement>('.product-card');

@@ -1,0 +1,40 @@
+---
+/**
+ * Pastille d'initiale, pour signer un avis client.
+ *
+ * Pas de portrait : la marque n'utilise pas de représentation d'être animé.
+ * L'initiale sur aplat teinté remplit le même rôle — donner un visage humain
+ * au témoignage — sans en montrer un. La teinte est tirée du nom, donc stable
+ * d'un rendu à l'autre : le même client garde la même couleur.
+ */
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+/* Teintes issues de la palette, toutes vérifiées sur fond pâle. */
+const TONES = [
+  'bg-secondary-pale text-secondary',
+  'bg-success-pale text-success',
+  'bg-accent-pale text-accent-ink',
+  'bg-cream text-taupe',
+] as const;
+
+const initial = name.trim().charAt(0).toUpperCase();
+
+/* Somme des codes de caractères : déterministe, et suffisant pour répartir. */
+const tone = TONES[
+  [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % TONES.length
+];
+---
+
+<span
+  class:list={[
+    'flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-bold leading-none',
+    tone,
+    className,
+  ]}
+  aria-hidden="true"
+>{initial}</span>

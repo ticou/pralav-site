@@ -201,6 +201,28 @@
   .icon-tile {
     @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-chip bg-primary/10 text-primary;
   }
+
+  /* Cadre du visuel héros : un rayon dissymétrique, seule liberté de forme
+     que s'autorise la marque. Il rappelle le galbe du sachet. */
+  .frame-organic {
+    border-radius: 26% 26% 24px 24px / 15% 15% 24px 24px;
+  }
+}
+
+/* ==========================================================================
+   Apparition au défilement
+   ==========================================================================
+   Le masquage est conditionné à `.js-reveal`, posé par le script seulement
+   quand il va effectivement animer. Sans JS, ou en mouvement réduit, la règle
+   ne s'applique jamais et le contenu s'affiche normalement. */
+
+.js-reveal [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal] {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
 /* ==========================================================================
