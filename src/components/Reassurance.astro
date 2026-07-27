@@ -34,7 +34,7 @@ const items = [
 
 {variant === 'band' ? (
   <section class="border-y border-line bg-white" aria-label="Nos garanties">
-    <div class="container mx-auto grid grid-cols-1 gap-5 px-5 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:py-7">
+    <div class="container-page grid grid-cols-1 gap-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-7">
       {items.map((item, index) => (
         <div
           class:list={[
@@ -47,23 +47,23 @@ const items = [
             <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
           </svg>
           <p class="leading-snug">
-            <span class="block text-[15px] font-semibold text-ink">{item.label}</span>
-            <span class="block text-[13px] text-taupe">{item.detail}</span>
+            <span class="block text-body font-semibold text-ink">{item.label}</span>
+            <span class="block text-caption text-taupe">{item.detail}</span>
           </p>
         </div>
       ))}
     </div>
   </section>
 ) : (
-  <ul class="grid gap-3 rounded-xl border border-line bg-white p-5">
+  <ul class="card card-pad grid gap-3">
     {items.map((item) => (
       <li class="flex items-start gap-3">
         <svg class="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
         </svg>
         <span class="leading-snug">
-          <span class="block text-[15px] font-semibold text-ink">{item.label}</span>
-          <span class="block text-[13px] text-taupe">{item.detail}</span>
+          <span class="block text-body font-semibold text-ink">{item.label}</span>
+          <span class="block text-caption text-taupe">{item.detail}</span>
         </span>
       </li>
     ))}

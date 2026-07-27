@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Feuille globale Sup Délices.
+
+   Tout est auto-hébergé : polices et Toastify sont servis depuis notre
+   domaine. Avant, trois domaines tiers (fonts.googleapis, fonts.gstatic,
+   cdn.jsdelivr) bloquaient le rendu — sur du mobile à Abidjan, c'était
+   autant de DNS + TLS avant le premier pixel.
+   ========================================================================== */
+
+/* Polices — Inter en variable (un seul fichier pour toutes les graisses),
+   Baloo 2 aux seules graisses réellement utilisées. Sous-ensemble latin
+   uniquement : il couvre tous les accents du français. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+
+@import 'toastify-js/src/toastify.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: theme('fontFamily.sans');
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Un seul style de focus pour tout le site. */
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid theme('colors.secondary');
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Composants — le vocabulaire visuel du site.
+
+   Règle : si une page a besoin d'un bouton, elle utilise `.btn`, elle ne
+   réécrit pas `rounded-lg px-7 py-4 font-bold`. C'est ce qui garantit qu'un
+   bouton a la même hauteur partout.
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------ Gabarit ------------------------------ */
+
+  /* Gouttières de page — identiques sur toutes les pages. */
+  .container-page {
+    @apply container mx-auto px-5 sm:px-6;
+  }
+
+  /* Rythme vertical d'une section. Une seule valeur, partout. */
+  .section {
+    @apply py-12 md:py-16;
+  }
+
+  /* Espace entre le titre d'une section et son contenu. */
+  .section-head {
+    @apply mb-7 sm:mb-10;
+  }
+
+  /* ------------------------------ Titres ------------------------------- */
+
+  .h1 {
+    @apply font-display text-display-1 font-extrabold text-ink;
+  }
+
+  .h2 {
+    @apply font-display text-display-3 font-bold text-ink;
+  }
+
+  .h3 {
+    @apply font-display text-display-4 font-bold text-ink;
+  }
+
+  /* Surtitre : la petite ligne capitales au-dessus d'un titre. */
+  .eyebrow {
+    @apply text-label font-semibold uppercase text-taupe;
+  }
+
+  /* ----------------------------- Boutons ------------------------------- */
+
+  /* Trois tailles, une hauteur fixe chacune : `min-height` garantit que deux
+     boutons côte à côte s'alignent même si leur libellé diffère. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-btn
+           font-bold leading-none transition-colors
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-lg {
+    @apply min-h-[3.5rem] px-7 py-4 text-base;
+  }
+
+  .btn-md {
+    @apply min-h-[3rem] px-5 py-3 text-body;
+  }
+
+  .btn-sm {
+    @apply min-h-[2.5rem] px-4 py-2 text-body;
+  }
+
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* Action principale — le seul aplat rouge de l'interface. */
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+  }
+
+  /* Action secondaire de confiance : WhatsApp, canal n°1 en Côte d'Ivoire. */
+  .btn-whatsapp {
+    @apply border-2 border-success/30 text-success hover:border-success hover:bg-success-pale;
+  }
+
+  /* Action neutre sur fond clair. */
+  .btn-outline {
+    @apply border-2 border-line bg-white text-ink hover:border-line-strong;
+  }
+
+  /* Les deux variantes posées sur un aplat rouge (bandeau CTA). */
+  .btn-light {
+    @apply bg-white text-primary-dark hover:bg-accent-pale;
+  }
+
+  .btn-outline-light {
+    @apply border-2 border-white/55 text-white hover:border-white hover:bg-white/10;
+  }
+
+  /* Lien d'action discret (« Tout le catalogue → »). */
+  .link-action {
+    @apply inline-flex items-center gap-1.5 font-bold text-primary hover:underline;
+  }
+
+  /* ------------------------- Surfaces & cartes -------------------------- */
+
+  .card {
+    @apply rounded-card border border-line bg-white;
+  }
+
+  .card-pad {
+    @apply p-5;
+  }
+
+  /* Grand bloc : encadré livraison, formulaire, galerie. */
+  .panel {
+    @apply rounded-panel border border-line bg-white p-6 sm:p-8;
+  }
+
+  /* --------------------------- Formulaires ------------------------------ */
+
+  .field-label {
+    @apply mb-1.5 block text-caption font-semibold text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-btn border border-line bg-white px-4 py-3 text-base text-ink
+           placeholder:text-taupe/70
+           focus:border-primary focus:outline-none;
+  }
+
+  /* Astérisque des champs obligatoires. */
+  .required {
+    @apply text-primary;
+  }
+
+  /* ------------------------------ Divers -------------------------------- */
+
+  /* Pastille : filtre de catégorie, badge de promo. */
+  .chip {
+    @apply inline-flex items-center rounded-chip px-4 py-2 text-body font-semibold transition-colors;
+  }
+
+  /* Pictogramme dans un carré teinté (coordonnées, avantages). */
+  .icon-tile {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-chip bg-primary/10 text-primary;
+  }
+}
+
+/* ==========================================================================
+   Toastify
+   ==========================================================================
+   Classe doublée à dessein : la feuille de Toastify définit aussi
+   `.toastify`. À spécificité égale c'est l'ordre de chargement qui tranche,
+   donc on monte la spécificité pour gagner à coup sûr. Les toasts d'erreur
+   passent un `style.background` inline, qui prime encore. */
+.toastify.toastify {
+  background: theme('colors.success');
+  border-radius: theme('borderRadius.btn');
+  font-family: theme('fontFamily.sans');
+}

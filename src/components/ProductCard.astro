@@ -27,7 +27,7 @@ const discount = discountPercent(product);
   la navigation clavier.
 */}
 <article
-  class="product-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-200 hover:border-[#D8C8B2] hover:shadow-lg hover:shadow-ink/10 focus-within:border-[#D8C8B2]"
+  class="product-card card group relative flex flex-col overflow-hidden shadow-card transition duration-200 hover:border-line-strong hover:shadow-lift focus-within:border-line-strong"
   data-category={product.category}
   data-product-id={product.id}
 >
@@ -42,18 +42,16 @@ const discount = discountPercent(product);
       class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
     />
     {discount > 0 && (
-      <span class="absolute left-3 top-3 rounded-md bg-accent px-2.5 py-1 text-sm font-bold tabular-nums text-accent-ink">
+      <span class="absolute left-3 top-3 rounded-chip bg-accent px-2.5 py-1 text-caption font-bold tabular-nums text-accent-ink">
         −{discount}&nbsp;%
       </span>
     )}
   </div>
 
-  <div class="flex flex-1 flex-col gap-1.5 p-4 sm:p-5">
-    <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-taupe">
-      {product.category}
-    </p>
+  <div class="flex flex-1 flex-col gap-1.5 p-5">
+    <p class="eyebrow">{product.category}</p>
 
-    <Heading class="font-display text-xl font-bold leading-tight text-ink">
+    <Heading class="h3">
       <a
         href={`/products/${product.id}`}
         class="after:absolute after:inset-0 after:content-[''] hover:text-primary focus-visible:text-primary"
@@ -62,16 +60,16 @@ const discount = discountPercent(product);
       </a>
     </Heading>
 
-    <p class="text-sm leading-relaxed text-taupe">
+    <p class="text-caption text-taupe">
       {product.packaging} — {product.tagline}
     </p>
 
     <p class="mt-auto flex items-baseline gap-2 pt-3 tabular-nums">
-      <span class="font-display text-2xl font-extrabold leading-none text-primary">
+      <span class="font-display text-2xl font-extrabold leading-none text-ink">
         {formatXOF(product.price)}
       </span>
       {product.originalPrice > product.price && (
-        <span class="text-sm text-taupe line-through">
+        <span class="text-caption text-taupe line-through">
           {product.originalPrice.toLocaleString('fr-FR')}&nbsp;F
         </span>
       )}
@@ -79,7 +77,7 @@ const discount = discountPercent(product);
 
     <button
       type="button"
-      class="add-to-cart relative z-10 mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-[15px] font-bold text-white transition-colors hover:bg-primary-dark"
+      class="add-to-cart btn btn-md btn-primary btn-block relative z-10 mt-3"
       data-product={JSON.stringify(cartPayload(product))}
     >
       Ajouter au panier

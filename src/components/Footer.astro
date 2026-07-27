@@ -6,8 +6,8 @@ import { categories } from '../data/products';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-[#241812] py-12 text-[#CFBEB1] md:py-16">
-  <div class="container mx-auto px-5 sm:px-6">
+<footer class="section bg-[#241812] text-[#CFBEB1]">
+  <div class="container-page">
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
       <div>
         <p class="font-display text-2xl font-extrabold text-white">{site.name}</p>
@@ -17,8 +17,8 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <nav aria-label="Boutique">
-        <h2 class="mb-3.5 text-xs font-bold uppercase tracking-[0.13em] text-white">Boutique</h2>
-        <ul class="grid gap-2.5 text-[15px]">
+        <h2 class="eyebrow mb-3.5 font-bold text-white">Boutique</h2>
+        <ul class="grid gap-2.5 text-body">
           {categories.map((category) => (
             <li>
               <a href="/products" class="hover:text-white hover:underline">{category}</a>
@@ -29,8 +29,8 @@ const currentYear = new Date().getFullYear();
       </nav>
 
       <nav aria-label="Navigation">
-        <h2 class="mb-3.5 text-xs font-bold uppercase tracking-[0.13em] text-white">Le site</h2>
-        <ul class="grid gap-2.5 text-[15px]">
+        <h2 class="eyebrow mb-3.5 font-bold text-white">Le site</h2>
+        <ul class="grid gap-2.5 text-body">
           <li><a href="/" class="hover:text-white hover:underline">Accueil</a></li>
           <li><a href="/about" class="hover:text-white hover:underline">À propos</a></li>
           <li><a href="/contact" class="hover:text-white hover:underline">Contact</a></li>
@@ -39,8 +39,8 @@ const currentYear = new Date().getFullYear();
       </nav>
 
       <div>
-        <h2 class="mb-3.5 text-xs font-bold uppercase tracking-[0.13em] text-white">Contact</h2>
-        <ul class="grid gap-2.5 text-[15px]">
+        <h2 class="eyebrow mb-3.5 font-bold text-white">Contact</h2>
+        <ul class="grid gap-2.5 text-body">
           <li>
             <a href={`tel:${site.phone}`} class="hover:text-white hover:underline">
               {site.phoneDisplay}
@@ -64,7 +64,7 @@ const currentYear = new Date().getFullYear();
           </li>
         </ul>
 
-        <h2 class="mb-3.5 mt-6 text-xs font-bold uppercase tracking-[0.13em] text-white">
+        <h2 class="eyebrow mb-3.5 mt-6 font-bold text-white">
           Suivez-nous
         </h2>
         <div class="flex gap-4">
@@ -88,7 +88,7 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <p class="mt-10 border-t border-white/10 pt-6 text-[13.5px] text-[#A08D80]">
+    <p class="mt-10 border-t border-white/10 pt-6 text-caption text-[#A08D80]">
       © {currentYear} {site.company} — Tous droits réservés · supdelices.com
     </p>
   </div>

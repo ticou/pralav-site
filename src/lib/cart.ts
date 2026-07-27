@@ -3,6 +3,8 @@
  * L'état vit dans localStorage sous la clé `cart`.
  */
 
+import Toastify from 'toastify-js';
+
 export interface CartItem {
   id: string;
   name: string;
@@ -14,7 +16,6 @@ export interface CartItem {
 
 declare global {
   interface Window {
-    Toastify?: any;
     fbq?: (...args: any[]) => void;
   }
 }
@@ -101,8 +102,7 @@ export function removeFromCart(id: string): void {
 /* ------------------------------------------------------------------ */
 
 function toast(text: string, background?: string): void {
-  if (!window.Toastify) return;
-  window.Toastify({
+  Toastify({
     text,
     duration: 3000,
     gravity: 'top',

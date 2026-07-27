@@ -9,10 +9,8 @@ import { products, categories } from '../../data/products';
   title="Nos Produits"
   description="Découvrez toute la gamme Sup Délices : couscous de mil Sup Bachi, couscous de maïs, céréales et thé. 100% naturels, fabriqués en Côte d'Ivoire, livrés à Abidjan."
 >
-  <div class="container mx-auto px-5 py-10 sm:px-6 md:py-14">
-    <h1 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">
-      Nos produits
-    </h1>
+  <div class="container-page section">
+    <h1 class="h1">Nos produits</h1>
     <p class="mt-3 max-w-[52ch] text-base text-taupe sm:text-lg">
       Couscous, céréales et thé — 100&nbsp;% naturels, sans additifs ni conservateurs.
     </p>
@@ -21,7 +19,7 @@ import { products, categories } from '../../data/products';
     <div class="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
       <button
         type="button"
-        class="category-btn is-active rounded-lg border border-line px-4 py-2 text-[15px] font-semibold transition-colors"
+        class="category-btn chip is-active border border-line"
         data-category="all"
         aria-pressed="true"
       >
@@ -30,7 +28,7 @@ import { products, categories } from '../../data/products';
       {categories.map((category) => (
         <button
           type="button"
-          class="category-btn rounded-lg border border-line px-4 py-2 text-[15px] font-semibold transition-colors"
+          class="category-btn chip border border-line"
           data-category={category}
           aria-pressed="false"
         >
@@ -62,7 +60,7 @@ import { products, categories } from '../../data/products';
     color: theme('colors.ink');
   }
   .category-btn:hover {
-    border-color: theme('colors.taupe');
+    border-color: theme('colors.line-strong');
   }
   .category-btn.is-active {
     background-color: theme('colors.primary');

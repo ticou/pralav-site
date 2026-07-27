@@ -15,17 +15,15 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
   title="Panier"
   description="Finalisez votre commande de produits PRALAV, Sup Délices en toute simplicité. Livraison rapide dans toute la ville d'Abidjan à seulement 1000 FCFA et service client disponible. Profitez de la livraison gratuite à partir de 15 000 FCFA d'achat."
 >
-  <div class="container mx-auto px-5 py-10 sm:px-6 md:py-14">
-    <h1 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
-      Votre panier
-    </h1>
+  <div class="container-page section">
+    <h1 class="h1">Votre panier</h1>
 
     <div class="mt-7 grid gap-6 lg:grid-cols-3 lg:gap-8">
       <!-- ======================= Articles ======================= -->
       <div class="lg:col-span-2">
         <!-- Progression vers la livraison offerte -->
-        <div id="free-delivery-bar" class="mb-5 hidden rounded-xl border border-line bg-white p-4">
-          <p id="free-delivery-text" class="text-[15px] font-semibold text-ink"></p>
+        <div id="free-delivery-bar" class="card mb-5 hidden p-4">
+          <p id="free-delivery-text" class="text-body font-semibold text-ink"></p>
           <div class="mt-2.5 h-2 overflow-hidden rounded-full bg-line">
             <div
               id="free-delivery-progress"
@@ -40,25 +38,20 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
       <!-- ==================== Récapitulatif ==================== -->
       <div class="lg:col-span-1">
-        <div class="rounded-2xl border border-line bg-white p-5 sm:p-6 lg:sticky lg:top-24">
-          <h2 class="font-display text-xl font-bold text-ink">Récapitulatif</h2>
+        <div class="panel p-5 sm:p-6 lg:sticky lg:top-24">
+          <h2 class="h3">Récapitulatif</h2>
 
-          <dl class="mt-4 grid gap-3 text-[15px]">
+          <dl class="mt-4 grid gap-3 text-body">
             <div class="flex justify-between">
               <dt class="text-taupe">Sous-total</dt>
               <dd id="subtotal" class="font-semibold tabular-nums text-ink">0 FCFA</dd>
             </div>
 
             <div>
-              <label for="commune" class="mb-1.5 block text-sm font-semibold text-ink">
-                Ville / commune de livraison <span class="text-primary">*</span>
+              <label for="commune" class="field-label">
+                Ville / commune de livraison <span class="required">*</span>
               </label>
-              <select
-                name="commune"
-                id="commune"
-                required
-                class="w-full rounded-lg border border-line bg-white px-4 py-2.5 focus:border-primary focus:outline-none"
-              >
+              <select name="commune" id="commune" required class="field">
                 <option value="">Sélectionnez une commune</option>
                 {communes.map((commune) => (
                   <option value={commune.nom} data-frais={commune.frais}>
@@ -66,7 +59,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
                   </option>
                 ))}
               </select>
-              <p id="commune-free-note" class="mt-1.5 hidden text-[13px] font-semibold text-success">
+              <p id="commune-free-note" class="mt-1.5 hidden text-caption font-semibold text-success">
                 Livraison offerte : les frais ne vous seront pas facturés.
               </p>
             </div>
@@ -78,7 +71,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
             <div class="mt-1 flex justify-between border-t border-line pt-3">
               <dt class="font-display text-lg font-bold text-ink">Total</dt>
-              <dd id="total" class="font-display text-lg font-extrabold tabular-nums text-primary">
+              <dd id="total" class="font-display text-lg font-extrabold tabular-nums text-ink">
                 0 FCFA
               </dd>
             </div>
@@ -86,22 +79,15 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
           <form id="checkout-form" class="mt-5 grid gap-4">
             <div>
-              <label for="name" class="mb-1.5 block text-sm font-semibold text-ink">
-                Nom complet <span class="text-primary">*</span>
+              <label for="name" class="field-label">
+                Nom complet <span class="required">*</span>
               </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                autocomplete="name"
-                class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
-              />
+              <input type="text" id="name" name="name" required autocomplete="name" class="field" />
             </div>
 
             <div>
-              <label for="phone" class="mb-1.5 block text-sm font-semibold text-ink">
-                Téléphone <span class="text-primary">*</span>
+              <label for="phone" class="field-label">
+                Téléphone <span class="required">*</span>
               </label>
               <input
                 type="tel"
@@ -111,39 +97,26 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
                 autocomplete="tel"
                 inputmode="tel"
                 placeholder="07 00 00 00 00"
-                class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
+                class="field"
               />
             </div>
 
             <div>
-              <label for="email" class="mb-1.5 block text-sm font-semibold text-ink">
+              <label for="email" class="field-label">
                 Email <span class="font-normal text-taupe">(optionnel)</span>
               </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
-              />
+              <input type="email" id="email" name="email" autocomplete="email" class="field" />
             </div>
 
             <div>
-              <label for="address" class="mb-1.5 block text-sm font-semibold text-ink">
-                Adresse de livraison
-              </label>
-              <textarea
-                id="address"
-                name="address"
-                rows="3"
-                class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
-              ></textarea>
+              <label for="address" class="field-label">Adresse de livraison</label>
+              <textarea id="address" name="address" rows="3" class="field"></textarea>
             </div>
 
             <button
               type="submit"
               id="checkout-submit"
-              class="flex items-center justify-center rounded-lg bg-primary px-6 py-3.5 font-bold text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+              class="btn btn-md btn-primary btn-block"
             >
               <span class="submit-text">Commander</span>
               <span class="loading-text hidden items-center gap-2">
@@ -155,7 +128,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
               </span>
             </button>
 
-            <p class="text-center text-[13px] text-taupe">
+            <p class="text-center text-caption text-taupe">
               Paiement à la livraison — espèces ou Mobile Money.
             </p>
           </form>
@@ -207,12 +180,9 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
     if (cart.length === 0) {
       itemsEl.innerHTML = `
-        <div class="rounded-2xl border border-line bg-white px-6 py-12 text-center">
+        <div class="card px-6 py-12 text-center">
           <p class="text-taupe">Votre panier est vide.</p>
-          <a href="/products"
-             class="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-7 py-3.5 font-bold text-white transition-colors hover:bg-primary-dark">
-            Voir nos produits
-          </a>
+          <a href="/products" class="btn btn-lg btn-primary mt-5">Voir nos produits</a>
         </div>`;
       submitButton.disabled = true;
       return;
@@ -222,15 +192,15 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
     itemsEl.innerHTML = cart
       .map(
         (item) => `
-        <article class="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-white p-4">
+        <article class="card flex flex-wrap items-center gap-4 p-4">
           <img src="${item.image}" alt="${item.name}" width="80" height="80"
-               class="h-20 w-20 shrink-0 rounded-xl bg-secondary-pale object-cover" />
+               class="h-20 w-20 shrink-0 rounded-chip bg-secondary-pale object-cover" />
           <div class="min-w-[8rem] flex-1">
             <h2 class="font-display text-lg font-bold leading-tight text-ink">${item.name}</h2>
-            <p class="text-sm text-taupe">${money(item.price)} l'unité</p>
+            <p class="text-caption text-taupe">${money(item.price)} l'unité</p>
           </div>
           <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:flex-col sm:items-end sm:gap-2">
-            <div class="flex items-center rounded-lg border border-line">
+            <div class="flex items-center rounded-btn border border-line">
               <button type="button" data-action="decrease" data-id="${item.id}"
                       class="px-3 py-2 text-lg font-bold leading-none text-ink hover:text-primary">
                 <span class="sr-only">Retirer un ${item.name}</span><span aria-hidden="true">−</span>
@@ -246,7 +216,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
                 ${money(item.price * item.quantity)}
               </p>
               <button type="button" data-action="remove" data-id="${item.id}"
-                      class="text-[13px] font-semibold text-taupe underline hover:text-primary">
+                      class="text-caption font-semibold text-taupe underline hover:text-primary">
                 Retirer
               </button>
             </div>
@@ -270,11 +240,11 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
     if (subtotal >= FREE_DELIVERY_THRESHOLD) {
       barText.textContent = 'Livraison offerte : c’est acquis !';
-      barText.className = 'text-[15px] font-semibold text-success';
+      barText.className = 'text-body font-semibold text-success';
     } else {
       const missing = FREE_DELIVERY_THRESHOLD - subtotal;
       barText.textContent = `Plus que ${money(missing)} pour la livraison offerte.`;
-      barText.className = 'text-[15px] font-semibold text-ink';
+      barText.className = 'text-body font-semibold text-ink';
     }
   }
 

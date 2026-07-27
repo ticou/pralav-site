@@ -11,7 +11,10 @@ export default defineConfig({
     mode: 'standalone'
   }),
   integrations: [
-    tailwind(),
+    // Les styles de base sont dans `src/styles/global.css`, importé par le
+    // Layout : c'est aussi là que vivent les polices auto-hébergées et les
+    // classes composants (.btn, .card, .field…).
+    tailwind({ applyBaseStyles: false }),
     vue(),
     sitemap()
   ],
