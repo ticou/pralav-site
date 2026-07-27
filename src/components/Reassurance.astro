@@ -1,4 +1,24 @@
 ---
+/**
+ * Bandeau de réassurance — V2.
+ *
+ * Ce qui a changé, et pourquoi :
+ *
+ *  — Les quatre pictogrammes étaient rouges. Le rouge est la couleur d'action
+ *    du site : quatre icônes rouges non cliquables juste sous le bouton
+ *    principal lui volaient son pouvoir d'attraction. Chaque garantie porte
+ *    désormais la couleur de ce qu'elle promet — le vert pour la gratuité, le
+ *    bleu pour le délai, l'ambre pour le naturel.
+ *
+ *  — Sur mobile, une seule colonne : quatre lignes empilées, soit une bande
+ *    plus haute que le pli. Deux colonnes la ramènent à deux rangées.
+ *
+ *  — Les filets verticaux entre colonnes ne séparaient rien que l'espace ne
+ *    séparait déjà. Les pastilles teintées donnent le rythme à leur place.
+ *
+ * La liste est un <ul> : c'est une énumération, les lecteurs d'écran
+ * annoncent le nombre de garanties.
+ */
 import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, formatXOF } from '../data/products';
 
 interface Props {
@@ -12,55 +32,70 @@ const items = [
   {
     label: 'Paiement à la livraison',
     detail: 'Espèces ou Mobile Money',
+    tone: 'bg-cream text-ink ring-1 ring-line',
     path: 'M3 10h18M3 10a2 2 0 012-2h14a2 2 0 012 2M3 10v8a2 2 0 002 2h14a2 2 0 002-2v-8M7 15h4',
   },
   {
     label: 'Livré en 24 h à Abidjan',
     detail: `${formatXOF(DELIVERY_FEE)} la course`,
+    tone: 'bg-secondary-pale text-secondary',
     path: 'M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a2 2 0 11-4 0m4 0a2 2 0 104 0m-4 0h4',
   },
   {
     label: 'Livraison offerte',
     detail: `dès ${formatXOF(FREE_DELIVERY_THRESHOLD)} d'achat`,
+    tone: 'bg-success-pale text-success',
     path: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
   },
   {
     label: '100 % naturel',
     detail: "Mil et maïs de Côte d'Ivoire",
-    path: 'M12 21c4-3 7-6.5 7-10.5A7 7 0 005 10.5C5 14.5 8 18 12 21z',
+    tone: 'bg-accent-pale text-accent-ink',
+    // Une feuille : nervure comprise, elle reste lisible à 20 px.
+    path: 'M20 4C10 4 4 10 4 20c10 0 16-6 16-16zM4 20c4-6 8-10 13-11.5',
   },
 ];
 ---
 
 {variant === 'band' ? (
   <section class="border-y border-line bg-white" aria-label="Nos garanties">
-    <div class="container-page grid grid-cols-1 gap-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:py-7">
-      {items.map((item, index) => (
-        <div
-          class:list={[
-            'flex items-start gap-3',
-            index > 0 && 'lg:border-l lg:border-line lg:pl-6',
-            index < items.length - 1 && 'lg:pr-6',
-          ]}
-        >
-          <svg class="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
-          </svg>
+    <ul class="container-page grid grid-cols-2 gap-x-5 gap-y-7 py-7 lg:grid-cols-4 lg:gap-6 lg:py-8">
+      {items.map((item) => (
+        <li class="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-3.5">
+          <span
+            class:list={[
+              'flex h-10 w-10 shrink-0 items-center justify-center rounded-chip lg:h-11 lg:w-11',
+              item.tone,
+            ]}
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
+            </svg>
+          </span>
           <p class="leading-snug">
             <span class="block text-body font-semibold text-ink">{item.label}</span>
             <span class="block text-caption text-taupe">{item.detail}</span>
           </p>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 ) : (
-  <ul class="card card-pad grid gap-3">
+  <ul class="card card-pad grid gap-4">
     {items.map((item) => (
-      <li class="flex items-start gap-3">
-        <svg class="mt-0.5 h-5 w-5 shrink-0 text-primary" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
-        </svg>
+      <li class="flex items-start gap-3.5">
+        <span
+          class:list={[
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-chip',
+            item.tone,
+          ]}
+          aria-hidden="true"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
+          </svg>
+        </span>
         <span class="leading-snug">
           <span class="block text-body font-semibold text-ink">{item.label}</span>
           <span class="block text-caption text-taupe">{item.detail}</span>

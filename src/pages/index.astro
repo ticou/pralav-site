@@ -5,7 +5,6 @@ import Reassurance from '../components/Reassurance.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import StarRating from '../components/StarRating.astro';
 import GrainMotif from '../components/GrainMotif.astro';
-import FocalImage from '../components/FocalImage.astro';
 import Avatar from '../components/Avatar.astro';
 import PackComparison from '../components/PackComparison.astro';
 import { responsive, smallest } from '../lib/images';
@@ -22,20 +21,7 @@ import {
 const bachiChapelet = getProduct('sup-bachi-chapelet')!;
 const bachiPaquet = getProduct('sup-bachi-paquet')!;
 
-/*
- * Recadrage du visuel héros. Le fichier source est une création publicitaire :
- * titre incrusté en haut, mention « 100 Frs » à droite, hashtag et numéro en
- * bas. On isole le sachet et les épis — le reste est du bruit qui contredit
- * nos propres prix.
- *
- * Bornes vérifiées sur le fichier (1080 × 1080) : le titre s'arrête à y≈200,
- * le cordon rouge du badge commence à x≈705, la mention du bas à y≈960.
- */
-const HERO_CROP = { x: 170, y: 210, width: 530, height: 680 };
-
-/* Le recadrage étant exprimé en pourcentages, il s'applique identiquement à
-   chaque variante de largeur : le srcset est donc utilisable tel quel. */
-const heroImage = responsive('/images/bachi1.webp', '(min-width: 1024px) 42vw, 92vw');
+const heroImage = responsive('/images/sup-bachi.webp', '(min-width: 1024px) 42vw, 92vw');
 
 const partners = [
   { name: 'SOCOCE', logo: '/images/sococe.webp' },
@@ -186,29 +172,17 @@ const localBusinessJsonLd = {
         </div>
 
         <div class="order-1 lg:order-2" data-reveal data-reveal-index="1">
-          <div class="relative mx-auto w-full max-w-[400px] lg:max-w-none">
-            <FocalImage
-              src="/images/bachi1.webp"
-              srcset={heroImage.srcset}
-              sizes="(min-width: 1024px) 42vw, 92vw"
-              alt="Sachet de Sup Bachi, couscous de mil, posé avec des épis de mil"
-              width={1080}
-              height={1080}
-              crop={HERO_CROP}
-              loading="eager"
-              fetchpriority="high"
-              class="frame-organic bg-secondary-pale shadow-lift"
-            />
-
-            <!-- Le visuel d'origine portait un « 100 Frs » incrusté qui n'est
-                 pas notre prix. On affiche le vrai, calculé depuis le catalogue. -->
-            <p class="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-baseline gap-1.5 rounded-full bg-white px-5 py-3 shadow-lift">
-              <span class="font-display text-xl font-extrabold tabular-nums text-ink">
-                {unitPrice(bachiChapelet)}&nbsp;F
-              </span>
-              <span class="text-caption font-semibold text-taupe">le sachet</span>
-            </p>
-          </div>
+          <img
+            src={heroImage.src}
+            srcset={heroImage.srcset}
+            sizes={heroImage.sizes}
+            alt="Sachet de Sup Bachi, couscous de mil, présenté avec des épis de mil"
+            width={heroImage.width}
+            height={heroImage.height}
+            fetchpriority="high"
+            decoding="async"
+            class="mx-auto w-full max-w-[420px] rounded-panel shadow-lift lg:max-w-none"
+          />
         </div>
       </div>
     </div>
@@ -255,11 +229,17 @@ const localBusinessJsonLd = {
     <GrainMotif variant="field" class="text-secondary/[0.12]" />
 
     <div class="container-page relative">
-      <figure class="mb-8 max-w-[20ch] sm:mb-12" data-reveal>
-        <blockquote class="font-display text-display-2 font-bold text-ink">
-          Sup Bachi un jour,<br /><span class="text-primary">Sup Bachi toujours.</span>
+      <!-- Citation sur une seule ligne : plus de retour forcé ni de largeur
+           bridée. `text-balance` évite le mot orphelin quand l'écran est trop
+           étroit et que le repli sur deux lignes devient inévitable. -->
+      <figure
+        class="mb-8 flex flex-wrap items-baseline gap-x-5 gap-y-2 sm:mb-12"
+        data-reveal
+      >
+        <blockquote class="font-display text-display-2 font-bold text-balance text-ink">
+          Sup Bachi un jour, <span class="text-primary">Sup Bachi toujours.</span>
         </blockquote>
-        <figcaption class="mt-4 text-caption font-semibold text-taupe">Porandjo S., cliente</figcaption>
+        <figcaption class="text-caption font-semibold text-taupe">Porandjo S., cliente</figcaption>
       </figure>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
