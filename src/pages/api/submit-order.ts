@@ -2,6 +2,7 @@
 import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
+import { orderEmail } from "../../lib/emailTemplates";
 export const prerender = false;
 
 const getEnv = (key: string) => {
@@ -27,7 +28,7 @@ export const POST: APIRoute = async ({ request }) => {
     console.log("SMTP_USER:", getEnv("SMTP_USER"));
 
     const data = await request.json();
-    const { customer, items, total } = data;
+    const { customer, items, total, deliveryFee } = data;
 
     const itemsList = items
       .map(
@@ -45,6 +46,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: `Sup Délices <${getEnv("SMTP_USER")}>`,
       to: toEmails,
       subject: "Nouvelle commande PRALAV",
+      html: orderEmail(customer, items, total, deliveryFee),
       text: `
 Nouvelle commande reçue !
 
@@ -52,11 +54,13 @@ Informations client :
 Nom : ${customer.name}
 Téléphone : ${customer.phone}
 Email : ${customer.email || "Non renseigné"}
-Adresse : ${customer.address}
+Commune : ${customer.commune || "Non renseignée"}
+Adresse : ${customer.address || "Non renseignée"}
 
 Articles commandés :
 ${itemsList}
 
+Livraison : ${deliveryFee ? `${deliveryFee} FCFA` : "Offerte"}
 Total (avec livraison) : ${total} FCFA
       `,
     };

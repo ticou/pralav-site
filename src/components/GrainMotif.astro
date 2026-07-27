@@ -1,0 +1,83 @@
+---
+/**
+ * Signature graphique Sup Délices : l'épi de mil.
+ *
+ * C'est le seul ornement de la marque, et il est en SVG — donc il ne dépend
+ * d'aucune photo, il se recolore avec la palette et il ne pèse rien. On le
+ * décline en trois emplois, jamais plus d'un par section :
+ *
+ *   field     — tapisserie très discrète, en fond de section
+ *   watermark — un grand épi filigrane, posé dans un angle
+ *   rule      — séparateur : un filet interrompu par trois grains
+ *
+ * Règle de dosage : le motif se voit quand on le cherche, pas avant. Au-delà
+ * de ~6 % d'opacité il devient du décor et concurrence le produit.
+ */
+import { uid } from '../lib/uid';
+
+interface Props {
+  variant?: 'field' | 'watermark' | 'rule';
+  class?: string;
+}
+
+const { variant = 'field', class: className = '' } = Astro.props;
+
+/*
+ * Un identifiant par instance. Sans ça, plusieurs motifs dans la même page
+ * partageraient le même `id` : tous les `url(#…)` résoudraient vers le premier
+ * `<pattern>` et hériteraient de SA couleur — le motif du bandeau rouge se
+ * retrouverait dans la teinte du héros.
+ */
+const patternId = uid('grain-field');
+
+/* Un épi dans une boîte de 60 × 100 : tige courbe, grains en quinconce,
+   une feuille. Réutilisé tel quel par les trois variantes. */
+const STEM = 'M30 100V44';
+const LEAF = 'M30 72c-9-2-15-9-16-19 10 1 16 7 16 19z';
+const GRAINS = [
+  [30, 12], [22, 22], [38, 22], [23, 34], [37, 34],
+  [24, 46], [36, 46], [30, 24], [30, 37],
+] as const;
+---
+
+{variant === 'field' && (
+  <div class:list={['pointer-events-none absolute inset-0 overflow-hidden', className]} aria-hidden="true">
+    <svg class="h-full w-full" width="100%" height="100%">
+      <defs>
+        <pattern id={patternId} width="132" height="132" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+          <g fill="currentColor" transform="translate(36 16) scale(0.6)">
+            <path d={STEM} stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" />
+            <path d={LEAF} />
+            {GRAINS.map(([cx, cy]) => <ellipse cx={cx} cy={cy} rx="5" ry="6.5" />)}
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+    </svg>
+  </div>
+)}
+
+{variant === 'watermark' && (
+  <svg
+    class:list={['pointer-events-none absolute', className]}
+    viewBox="0 0 60 100"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d={STEM} stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d={LEAF} />
+    {GRAINS.map(([cx, cy]) => <ellipse cx={cx} cy={cy} rx="5" ry="6.5" />)}
+  </svg>
+)}
+
+{variant === 'rule' && (
+  <div class:list={['flex items-center gap-3 text-line', className]} aria-hidden="true">
+    <span class="h-px flex-1 bg-current"></span>
+    <svg class="h-3.5 w-9 shrink-0" viewBox="0 0 36 14" fill="currentColor">
+      <ellipse cx="6" cy="7" rx="4" ry="5.5" />
+      <ellipse cx="18" cy="7" rx="4" ry="5.5" />
+      <ellipse cx="30" cy="7" rx="4" ry="5.5" />
+    </svg>
+    <span class="h-px flex-1 bg-current"></span>
+  </div>
+)}

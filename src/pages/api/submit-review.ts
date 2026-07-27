@@ -2,6 +2,7 @@
 import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
+import { reviewEmail } from "../../lib/emailTemplates";
 export const prerender = false;
 
 const getEnv = (key: string) => {
@@ -35,6 +36,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: `Sup Délices <${getEnv("SMTP_USER")}>`,
       to: toEmails,
       subject: `Nouvel avis sur ${productName}`,
+      html: reviewEmail(productId, productName, name, rating, comment),
       text: `
 Nouvel avis client reçu !
 

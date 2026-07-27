@@ -2,6 +2,7 @@
 import nodemailer from "nodemailer";
 
 import type { APIRoute } from "astro";
+import { contactEmail } from "../../lib/emailTemplates";
 export const prerender = false;
 
 const getEnv = (key: string) => {
@@ -34,6 +35,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: `Sup Délices <${getEnv("SMTP_USER")}>`,
       to: toEmails,
       subject: `Contact PRALAV: ${subject}`,
+      html: contactEmail(name, phone, email, subject, message),
       text: `
 Nouveau message de contact :
 
