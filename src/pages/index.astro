@@ -167,7 +167,7 @@ const heroSlides = [
               fetchpriority={index === 0 ? "high" : "low"}
             />
             <div class="absolute inset-0 z-20 flex items-center">
-              <div class="container mx-auto px-4">
+              <div class="container mx-auto px-5 sm:px-6">
                 <div class="max-w-2xl">
                   {index === 0 ? (
                     <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
@@ -183,7 +183,7 @@ const heroSlides = [
                   </p>
                   <a 
                     href="/products" 
-                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary/90 transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
+                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary-dark transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
                   >
                     Voir nos produits
                     <svg class="w-4 h-4 md:w-5 md:h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -230,8 +230,8 @@ const heroSlides = [
   </section>
 
   <!-- Featured Products Section -->
-  <section class="py-16">
-    <div class="container mx-auto px-4">
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl font-bold text-center mb-12">Nos Produits Phares</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         {featuredProducts.map(product => (
@@ -252,7 +252,7 @@ const heroSlides = [
               class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute top-4 right-4">
-              <div class="bg-gray-500 hover:bg-primary/90 text-white px-3 py-1 rounded-full text-sm font-semibold">
+              <div class="bg-accent text-accent-ink px-3 py-1 rounded-md text-sm font-bold">
                 -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
               </div>
             </div>
@@ -277,7 +277,7 @@ const heroSlides = [
             <div class="flex items-center justify-between">
              
               <button 
-                class="add-to-cart w-full bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2"
+                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors flex items-center justify-center space-x-2"
                 data-product={JSON.stringify(product)}
               >
                 <span>Ajouter au panier</span>
@@ -293,7 +293,7 @@ const heroSlides = [
       <div class="text-center mt-12">
         <a 
           href="/products" 
-          class="inline-block bg-gray-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+          class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
         >
           Voir tous nos produits
       </a>
@@ -303,8 +303,8 @@ const heroSlides = [
 
 
   <!-- Section Service de Livraison -->
-  <section class="bg-primary/5 py-16">
-    <div class="container mx-auto px-4">
+  <section class="bg-primary/5 py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Service de Livraison</h2>
       <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-8">
         <div class="flex flex-col md:flex-row items-center justify-between gap-8">
@@ -322,7 +322,7 @@ const heroSlides = [
         <div class="mt-8 text-center">
           <a 
             href="/products" 
-            class="inline-block bg-gray-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+            class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
           >
             Commander maintenant
           </a>
@@ -332,8 +332,8 @@ const heroSlides = [
   </section>
 
   <!-- Why Choose Us Section -->
-  <section class="py-16">
-    <div class="container mx-auto px-4">
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Pourquoi Nous Choisir ?</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="bg-white p-8 rounded-xl shadow-lg text-center">
@@ -370,8 +370,8 @@ const heroSlides = [
 
 
    <!-- Section Livraison
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4">
+  <section class="py-12 md:py-16 bg-gray-50">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Service de Livraison</h2>
       
       <div class="grid md:grid-cols-2 gap-8 items-center">
@@ -436,8 +436,8 @@ const heroSlides = [
   </section> -->
 
   <!-- Section Partenaires -->
- <section class="py-16">
-    <div class="container mx-auto px-4">
+ <section class="py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Nos Partenaires</h2>
       
       {partners.length < 5 ? (
@@ -481,8 +481,8 @@ const heroSlides = [
 
 
   <!-- Testimonials Section -->
-  <section class="bg-gray-50 py-16">
-    <div class="container mx-auto px-4">
+  <section class="bg-gray-50 py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
       <div class="testimonials-carousel relative mx-auto max-w-7xl">
         <div class="testimonials-viewport overflow-hidden">
@@ -531,8 +531,8 @@ const heroSlides = [
   </section>
 
   <!-- FAQ Section -->
-  <section class="py-16">
-    <div class="container mx-auto px-4">
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
       <h2 class="text-3xl font-bold text-center mb-12">Questions Fréquentes</h2>
       <div class="max-w-3xl mx-auto space-y-4">
         {faqs.map(faq => (
@@ -551,8 +551,8 @@ const heroSlides = [
   </section>
 
   <!-- CTA Section -->
-  <section class="bg-gray-400 py-8">
-    <div class="container mx-auto px-4 text-center">
+  <section class="bg-primary py-12 md:py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6 text-center">
       <h2 class="text-3xl font-bold text-white mb-6">
         Prêt à découvrir nos produits ?
       </h2>

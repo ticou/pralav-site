@@ -64,7 +64,7 @@ const categories = [...new Set(products.map(p => p.category))];
 ---
 
 <Layout title="Nos Produits">
-  <div class="container mx-auto px-4 py-12">
+  <div class="container mx-auto px-5 sm:px-6 py-12">
     <h1 class="text-4xl font-bold mb-8">Nos Produits</h1>
 
     <!-- Categories -->
@@ -106,7 +106,7 @@ const categories = [...new Set(products.map(p => p.category))];
               class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
             />
             <div class="absolute top-4 right-4">
-              <div class="bg-gray-500 hover:bg-primary/90 text-white px-3 py-1 rounded-full text-sm font-semibold">
+              <div class="bg-accent text-accent-ink px-3 py-1 rounded-md text-sm font-bold">
                 -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
               </div>
             </div>
@@ -131,7 +131,7 @@ const categories = [...new Set(products.map(p => p.category))];
             <div class="flex items-center justify-between">
              
               <button 
-                class="add-to-cart w-full bg-gray-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors flex items-center justify-center space-x-2"
+                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors flex items-center justify-center space-x-2"
                 data-product={JSON.stringify(product)}
               >
                 <span>Ajouter au panier</span>

@@ -15,7 +15,7 @@ export function getStaticPaths() {
         "/images/bachi2.jpeg",
         "/images/bachi3.jpeg",
         "/images/bachi4.jpeg",
-        "/images/bachi5.jpeg",,
+        "/images/bachi5.jpeg",
       ],
       category: "Couscous",
       details: [
@@ -46,7 +46,7 @@ export function getStaticPaths() {
         "/images/bachi2.jpeg",
         "/images/bachi3.jpeg",
         "/images/bachi4.jpeg",
-        "/images/bachi5.jpeg",,
+        "/images/bachi5.jpeg",
       ],
       category: "Couscous",
       details: [
@@ -70,7 +70,7 @@ export function getStaticPaths() {
       description: "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
       price: 2000,
       originalPrice: 2500,
-      secondDescription:  "Lot de 10 sachets de Sup Céréale",
+      secondDescription: "Paquet de 50 sachets",
       images: [
         "/images/couscous1.jpeg",
         "/images/couscous2.jpeg",
@@ -80,7 +80,7 @@ export function getStaticPaths() {
       ],
       category: "Couscous",
       details: [
-        "Lot de 10 sachets de Sup Céréale",
+        "Paquet de 50 sachets",
         "100% naturel",
         "Très doux",
         "Riche en fibres",
@@ -100,7 +100,7 @@ export function getStaticPaths() {
       description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
       price: 900,
       originalPrice: 1000,
-      secondDescription : "Paquet de 12 chapelets (120 sachets)",
+      secondDescription: "Lot de 10 sachets de Sup Céréale",
       images: [
         "/images/cereale1.jpeg",
         "/images/all1.jpeg",
@@ -108,7 +108,7 @@ export function getStaticPaths() {
       ],
       category: "Céréales",
       details: [
-        "Paquet de 12 chapelets (120 sachets)",
+        "Lot de 10 sachets de Sup Céréale",
         "100% naturel",
         "Riche en vitamines",
         "Sans sucres ajoutés",
@@ -235,7 +235,7 @@ const breadcrumbJsonLd = {
 <Layout title={product.name} description={product.description} image={product.images[0]} type="product">
   <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <div class="container mx-auto px-4 py-12">
+  <div class="container mx-auto px-5 sm:px-6 py-12">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
       <!-- Product Images Gallery -->
       <div class="space-y-4">
@@ -249,7 +249,7 @@ const breadcrumbJsonLd = {
             fetchpriority="high"
             class="w-full aspect-square object-cover"
           />
-          <span class="absolute top-4 right-4 bg-gray-500 hover:bg-primary/90 text-white px-4 py-2 rounded-full">
+          <span class="absolute top-4 right-4 bg-accent text-accent-ink px-4 py-2 rounded-md font-bold">
             -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
           </span>
           
@@ -320,7 +320,7 @@ const breadcrumbJsonLd = {
         </div>
 
         <button 
-          class="add-to-cart w-full bg-gray-500 text-white py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors mb-8"
+          class="add-to-cart w-full bg-primary text-white py-4 rounded-lg font-semibold hover:bg-primary-dark transition-colors mb-8"
           data-product={JSON.stringify(product)}
         >
           Ajouter au panier
@@ -405,7 +405,7 @@ const breadcrumbJsonLd = {
               </div>
               <button
                 type="submit"
-                class="w-full bg-gray-500 text-white py-2 rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                class="w-full bg-primary text-white py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span class="submit-text">Envoyer mon avis</span>
                 <span class="loading-text hidden">
