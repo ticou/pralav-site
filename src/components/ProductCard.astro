@@ -1,0 +1,91 @@
+---
+import {
+  cardImage,
+  cartPayload,
+  discountPercent,
+  formatXOF,
+  type Product,
+} from '../data/products';
+
+interface Props {
+  product: Product;
+  /** Niveau de titre, à accorder au contexte de la page. */
+  headingLevel?: 'h2' | 'h3';
+  eager?: boolean;
+}
+
+const { product, headingLevel = 'h3', eager = false } = Astro.props;
+const Heading = headingLevel;
+
+const discount = discountPercent(product);
+---
+
+{/*
+  La carte entière est cliquable via un lien étiré (`after:absolute after:inset-0`)
+  posé sur le titre : le bouton « Ajouter au panier » reste un vrai bouton frère,
+  au lieu d'être imbriqué dans un <a> — ce qui était du HTML invalide et cassait
+  la navigation clavier.
+*/}
+<article
+  class="product-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-200 hover:border-[#D8C8B2] hover:shadow-lg hover:shadow-ink/10 focus-within:border-[#D8C8B2]"
+  data-category={product.category}
+  data-product-id={product.id}
+>
+  <div class="relative bg-secondary-pale">
+    <img
+      src={cardImage(product)}
+      alt={product.name}
+      width="600"
+      height="600"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+    {discount > 0 && (
+      <span class="absolute left-3 top-3 rounded-md bg-accent px-2.5 py-1 text-sm font-bold tabular-nums text-accent-ink">
+        −{discount}&nbsp;%
+      </span>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col gap-1.5 p-4 sm:p-5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-taupe">
+      {product.category}
+    </p>
+
+    <Heading class="font-display text-xl font-bold leading-tight text-ink">
+      <a
+        href={`/products/${product.id}`}
+        class="after:absolute after:inset-0 after:content-[''] hover:text-primary focus-visible:text-primary"
+      >
+        {product.name}
+      </a>
+    </Heading>
+
+    <p class="text-sm leading-relaxed text-taupe">
+      {product.packaging} — {product.tagline}
+    </p>
+
+    <p class="mt-auto flex items-baseline gap-2 pt-3 tabular-nums">
+      <span class="font-display text-2xl font-extrabold leading-none text-primary">
+        {formatXOF(product.price)}
+      </span>
+      {product.originalPrice > product.price && (
+        <span class="text-sm text-taupe line-through">
+          {product.originalPrice.toLocaleString('fr-FR')}&nbsp;F
+        </span>
+      )}
+    </p>
+
+    <button
+      type="button"
+      class="add-to-cart relative z-10 mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-[15px] font-bold text-white transition-colors hover:bg-primary-dark"
+      data-product={JSON.stringify(cartPayload(product))}
+    >
+      Ajouter au panier
+      <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" d="M12 6v12M18 12H6" />
+      </svg>
+    </button>
+  </div>
+</article>

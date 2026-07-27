@@ -1,913 +1,316 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-// src="https://images.pexels.com/photos/7363064/pexels-photo-7363064.jpeg" 
-
+import ProductCard from '../components/ProductCard.astro';
+import Reassurance from '../components/Reassurance.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import StarRating from '../components/StarRating.astro';
+import { site } from '../data/site';
+import {
+  featuredProducts,
+  DELIVERY_FEE,
+  FREE_DELIVERY_THRESHOLD,
+  formatXOF,
+} from '../data/products';
 
 const partners = [
-  { name: "GDIS NLLE", logo: "/images/gdisnlle.png" },
-  { name: "SOCOCE", logo: "/images/sococe.webp" },
-  { name: "GDIS NLLE", logo: "/images/gdisnlle.png" },
-  { name: "SOCOCE", logo: "/images/sococe.webp" }
-];
-const testimonials = [
-  {
-    name: "Porandjo S.",
-    comment: "Je confirme... Sup Bachi un jour ... Sup Bachi toujours...",
-    rating: 5
-  },
-  {
-    name: "Mariko A.",
-    comment: "Moi depuis 2 ans je ne peux plus m'en passer mes enfants aussi. Vous avez vraiment reussi",
-    rating: 5
-  },
-  {
-    name: "Kouanda M.",
-    comment: "C'est trop doux j'en raffole même",
-    rating: 5
-  },
-  {
-    name: "Noor K.",
-    comment: "C'est aujourd'hui que je découvre cette pépite. J'aime trooooooop. Demain je vais chercher le carton et sécuriser",
-    rating: 5
-  },
-  {
-    name: "Belinda T.",
-    comment: "C'est mal doux. je mange pour moi directement là directement hein sans eau mais j'utilise de l'eau pour celui des enfants Couscous De Mil et lait",
-    rating: 5
-  }
+  { name: 'SOCOCE', logo: '/images/sococe.webp' },
+  { name: 'GDIS Nouvelle', logo: '/images/gdisnlle.png' },
 ];
 
-const featuredProducts = [
+const testimonials = [
   {
-    id: "sup-bachi-chapelet",
-    name: "Sup Bachi Chapelet",
-    description: "Lot de 10 sachets de Sup Bachi",
-    price: 900,
-    originalPrice: 1000,
-    image: "/images/bachi1.webp",
-    category: "Couscous"
+    name: 'Mariko A.',
+    comment:
+      "Moi depuis 2 ans je ne peux plus m'en passer, mes enfants aussi. Vous avez vraiment réussi.",
   },
   {
-    id: "sup-cereale-chapelet",
-    name: "Sup Céréale Chapelet",
-    description: "Lot de 10 sachets de Sup Céréale",
-    price: 900,
-    originalPrice: 1000,
-    image: "/images/cereale1.webp",
-    category: "Céréales"
+    name: 'Noor K.',
+    comment:
+      "C'est aujourd'hui que je découvre cette pépite. J'aime trop. Demain je vais chercher le carton et sécuriser.",
   },
   {
-    id: "sup-couscous-paquet",
-    name: "Sup Couscous Paquet",
-    description: "Paquet de 50 sachets",
-    price: 2000,
-    originalPrice: 2500,
-    image: "/images/couscous1.webp",
-    category: "Couscous"
-  }
+    name: 'Belinda T.',
+    comment:
+      "C'est mal doux. Je le mange directement, et avec de l'eau pour le couscous de mil des enfants.",
+  },
+  { name: 'Kouanda M.', comment: "C'est trop doux, j'en raffole même." },
 ];
 
 const faqs = [
   {
-    question: "Quels sont les frais de livraison à Abidjan ?",
-    answer: "La livraison à Abidjan coûte 1 000 FCFA. Elle est gratuite pour toute commande supérieure à 15 000 FCFA."
+    question: 'Quels sont les frais de livraison à Abidjan ?',
+    answer: `La livraison à Abidjan coûte ${formatXOF(DELIVERY_FEE)}. Elle est gratuite pour toute commande supérieure à ${formatXOF(FREE_DELIVERY_THRESHOLD)}.`,
   },
   {
     question: "Qu'est-ce que le Sup Bachi ?",
-    answer: "Le Sup Bachi est un couscous de mil sucré, 100% naturel, fabriqué en Côte d'Ivoire par PRALAV. Il est vendu en chapelet de 10 sachets (900 FCFA) ou en paquet de 12 chapelets (10 000 FCFA)."
+    answer:
+      "Le Sup Bachi est un couscous de mil sucré, 100% naturel, fabriqué en Côte d'Ivoire par PRALAV. Il est vendu en chapelet de 10 sachets (900 FCFA) ou en paquet de 12 chapelets (10 000 FCFA).",
   },
   {
-    question: "Où acheter les produits Sup Délices ?",
-    answer: "Vous pouvez commander en ligne sur supdelices.com avec livraison à Abidjan, ou retrouver nos produits chez nos partenaires distributeurs comme SOCOCE et GDIS NLLE."
+    question: 'Où acheter les produits Sup Délices ?',
+    answer:
+      'Vous pouvez commander en ligne sur supdelices.com avec livraison à Abidjan, ou retrouver nos produits chez nos partenaires distributeurs comme SOCOCE et GDIS NLLE.',
   },
   {
-    question: "Comment passer une commande ?",
-    answer: "Ajoutez vos produits au panier sur supdelices.com puis validez votre commande : nous vous contactons pour confirmer la livraison. Vous pouvez aussi commander par WhatsApp au +225 01 50 47 07 07."
+    question: 'Comment passer une commande ?',
+    answer: `Ajoutez vos produits au panier sur supdelices.com puis validez votre commande : nous vous contactons pour confirmer la livraison. Vous pouvez aussi commander par WhatsApp au ${site.phoneDisplay}.`,
   },
   {
-    question: "Les produits Sup Délices sont-ils naturels ?",
-    answer: "Oui, tous nos produits (couscous Sup Bachi, Sup Couscous, céréales Sup Céréale et thé Sup Thé) sont 100% naturels, sans additifs ni conservateurs, et fabriqués en Côte d'Ivoire."
-  }
+    question: 'Les produits Sup Délices sont-ils naturels ?',
+    answer:
+      "Oui, tous nos produits (couscous Sup Bachi, Sup Couscous, céréales Sup Céréale et thé Sup Thé) sont 100% naturels, sans additifs ni conservateurs, et fabriqués en Côte d'Ivoire.",
+  },
 ];
 
 const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(faq => ({
-    "@type": "Question",
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
     name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer }
-  }))
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
 };
 
 const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Store",
-  name: "Sup Délices (PRALAV)",
-  description: "Vente de produits alimentaires africains 100% naturels : couscous de mil Sup Bachi, couscous de maïs, céréales et thé. Fabriqués en Côte d'Ivoire, livrés à Abidjan.",
-  url: "https://supdelices.com",
-  telephone: "+2250150470707",
-  email: "contact@supdelices.com",
-  image: "https://supdelices.com/images/all2.jpeg",
-  currenciesAccepted: "XOF",
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: 'Sup Délices (PRALAV)',
+  description:
+    "Vente de produits alimentaires africains 100% naturels : couscous de mil Sup Bachi, couscous de maïs, céréales et thé. Fabriqués en Côte d'Ivoire, livrés à Abidjan.",
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: `${site.url}/images/all2.jpeg`,
+  currenciesAccepted: 'XOF',
   address: {
-    "@type": "PostalAddress",
-    addressLocality: "Abidjan",
-    addressCountry: "CI"
+    '@type': 'PostalAddress',
+    addressLocality: 'Abidjan',
+    addressCountry: 'CI',
   },
-  areaServed: {
-    "@type": "City",
-    name: "Abidjan"
-  }
+  areaServed: { '@type': 'City', name: 'Abidjan' },
 };
-
-const heroSlides = [
-  {
-    title: "Découvrez nos produits alimentaires africains",
-    description: "Des produits 100% naturels, fabriqués avec soin en Côte d'Ivoire",
-    image: "/images/hero-image-1.webp"
-  },
-  {
-    title: "La qualité au meilleur prix",
-    description: "Des produits authentiques pour votre bien-être quotidien",
-    image: "/images/hero-image-2.webp"
-  },
-  {
-    title: "Livraison dans toute la Côte d'Ivoire",
-    description: "Commandez en ligne et faites-vous livrer où que vous soyez",
-    image: "/images/hero-image-1.webp"
-  }
-];
 ---
 
-<Layout title="Accueil"
+<Layout
+  title="Accueil"
   description="PRALAV, Sup Délices votre spécialiste des produits alimentaires africains de qualité en Côte d'Ivoire. Découvrez notre gamme de couscous, thés et céréales 100% naturels, fabriqués selon les traditions ancestrales. Livraison disponible à Abidjan."
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(localBusinessJsonLd)} />
-  <!-- Hero Section -->
-  <section class="hero-section relative w-full">
-    <div class="hero-carousel relative w-full h-full overflow-hidden">
-      {heroSlides.map((slide, index) => (
-        <div 
-          class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
-          data-index={index}
-        >
-          <div class="relative w-full h-full">
-            <div class="absolute inset-0 bg-black/40 z-10"></div>
-            <img
-              src={slide.image}
-              alt={slide.title}
-              width="1080"
-              height="411"
-              class="w-full h-full object-cover"
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-              fetchpriority={index === 0 ? "high" : "low"}
-            />
-            <div class="absolute inset-0 z-20 flex items-center">
-              <div class="container mx-auto px-5 sm:px-6">
-                <div class="max-w-2xl">
-                  {index === 0 ? (
-                    <h1 class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
-                      {slide.title}
-                    </h1>
-                  ) : (
-                    <p class="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
-                      {slide.title}
-                    </p>
-                  )}
-                  <p class="text-white/90 text-base sm:text-lg md:text-xl mb-6 md:mb-8 [text-shadow:_0_1px_2px_rgb(0_0_0_/_40%)]">
-                    {slide.description}
-                  </p>
-                  <a 
-                    href="/products" 
-                    class="bg-primary text-white px-6 py-3 md:px-8 md:py-4 rounded-lg text-base md:text-lg font-semibold hover:bg-primary-dark transition-all duration-300 inline-flex items-center group shadow-lg hover:shadow-xl"
-                  >
-                    Voir nos produits
-                    <svg class="w-4 h-4 md:w-5 md:h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+
+  <!-- ============================= HERO ============================= -->
+  <section class="container mx-auto px-5 sm:px-6">
+    <div class="grid items-center gap-8 py-9 sm:gap-12 md:py-16 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="order-2 lg:order-1">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-taupe sm:text-[13px]">
+          Fabriqué en Côte d'Ivoire · 100 % naturel
+        </p>
+
+        <h1 class="font-display text-[34px] font-extrabold leading-[1.06] text-ink sm:text-5xl lg:text-[56px]">
+          Le vrai goût du mil, <span class="text-primary">tout doux</span>, tout naturel.
+        </h1>
+
+        <p class="mt-4 max-w-[44ch] text-base text-taupe sm:mt-5 sm:text-lg">
+          Couscous de mil Sup Bachi, céréales et thé — sans additifs ni conservateurs,
+          préparés à Abidjan et livrés chez vous en 24&nbsp;h.
+        </p>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href="/products"
+            class="group inline-flex items-center justify-center gap-2.5 rounded-lg bg-primary px-7 py-4 font-bold text-white transition-colors hover:bg-primary-dark"
+          >
+            Voir nos produits
+            <svg class="h-[18px] w-[18px] transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
+            </svg>
+          </a>
+          <a
+            href={site.whatsappMessage}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-success/30 px-7 py-4 font-bold text-success transition-colors hover:border-success hover:bg-success-pale"
+          >
+            <WhatsAppIcon class="h-5 w-5" />
+            Commander sur WhatsApp
+          </a>
         </div>
-      ))}
-      <!-- Navigation -->
-      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-3 z-30">
-        {heroSlides.map((_, index) => (
-          <button 
-            class="hero-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/75 transition-all duration-300 shadow-md hover:scale-110"
-            data-index={index}
-            aria-label={`Slide ${index + 1}`}
-          ></button>
-        ))}
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5 text-sm text-taupe">
+          <StarRating label="Note de 5 sur 5" />
+          <span>Adopté par les familles d'Abidjan</span>
+          <span aria-hidden="true" class="text-line">·</span>
+          <span>
+            En rayon chez <strong class="font-semibold text-ink">SOCOCE</strong> et
+            <strong class="font-semibold text-ink">GDIS</strong>
+          </span>
+        </div>
       </div>
 
-      <!-- Arrow Navigation -->
-      <button 
-        class="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 backdrop-blur-sm hidden md:block"
-        id="prev-slide"
-        aria-label="Previous slide"
-      >
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-      <button 
-        class="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-2 rounded-full bg-white/20 hover:bg-white/30 transition-all duration-300 backdrop-blur-sm hidden md:block"
-        id="next-slide"
-        aria-label="Next slide"
-      >
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
+      <div class="order-1 lg:order-2">
+        <img
+          src="/images/sup-bachi.webp"
+          alt="Sachet de Sup Bachi, couscous de mil, présenté avec des épis de mil"
+          width="1080"
+          height="1080"
+          fetchpriority="high"
+          decoding="async"
+          class="mx-auto w-full max-w-[420px] rounded-2xl shadow-xl shadow-ink/10 lg:max-w-none"
+        />
+      </div>
     </div>
   </section>
 
-  <!-- Featured Products Section -->
-  <section class="py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl font-bold text-center mb-12">Nos Produits Phares</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {featuredProducts.map(product => (
-          <a 
-          href={`/products/${product.id}`}
-          class="product-card group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-          data-category={product.category}
-          data-product-id={product.id}
-        >
-          <div class="relative">
-            <img
-              src={product.image}
-              alt={product.name}
-              width="1080"
-              height="1080"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
-            />
-            <div class="absolute top-4 right-4">
-              <div class="bg-accent text-accent-ink px-3 py-1 rounded-md text-sm font-bold">
-                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="mb-4">
-              <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
-              <p class="text-gray-600">{product.description}</p>
-            </div>
-            <div class="mb-4">
-              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
-            </div>
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
-              </div>
-              
-              <span class="text-sm text-green-600 font-medium">
-                Économisez {(product.originalPrice - product.price).toLocaleString()} FCFA
-              </span>
-            </div>
-            <div class="flex items-center justify-between">
-             
-              <button 
-                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors flex items-center justify-center space-x-2"
-                data-product={JSON.stringify(product)}
-              >
-                <span>Ajouter au panier</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </a>
-        ))}
-      </div>
-      <div class="text-center mt-12">
-        <a 
-          href="/products" 
-          class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
-        >
-          Voir tous nos produits
+  <Reassurance />
+
+  <!-- =========================== PRODUITS =========================== -->
+  <section class="container mx-auto px-5 py-12 sm:px-6 md:py-16">
+    <div class="mb-7 flex flex-wrap items-baseline justify-between gap-4 sm:mb-10">
+      <h2 class="font-display text-[26px] font-bold leading-tight text-ink sm:text-4xl">
+        Nos produits phares
+      </h2>
+      <a href="/products" class="inline-flex items-center gap-1.5 font-bold text-primary hover:underline">
+        Tout le catalogue
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
+        </svg>
       </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+      {featuredProducts.map((product) => <ProductCard product={product} headingLevel="h3" />)}
+    </div>
+  </section>
+
+  <!-- ========================= TÉMOIGNAGES ========================= -->
+  <section class="bg-secondary-pale py-12 md:py-16">
+    <div class="container mx-auto px-5 sm:px-6">
+      <figure class="mb-8 max-w-[20ch] sm:mb-12">
+        <blockquote class="font-display text-[28px] font-bold leading-[1.1] text-ink sm:text-4xl lg:text-[46px]">
+          Sup Bachi un jour,<br /><span class="text-primary">Sup Bachi toujours.</span>
+        </blockquote>
+        <figcaption class="mt-4 text-sm font-semibold text-taupe">Porandjo S., cliente</figcaption>
+      </figure>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        {testimonials.map((testimonial) => (
+          <figure class="rounded-xl bg-white p-5">
+            <StarRating label="5 étoiles sur 5" />
+            <blockquote class="my-3 text-[15px] leading-relaxed text-ink">
+              «&nbsp;{testimonial.comment}&nbsp;»
+            </blockquote>
+            <figcaption class="text-[13px] font-semibold text-taupe">{testimonial.name}</figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- ========================== LIVRAISON ========================== -->
+  <section class="container mx-auto px-5 py-12 sm:px-6 md:py-16">
+    <h2 class="mb-7 font-display text-[26px] font-bold leading-tight text-ink sm:mb-10 sm:text-4xl">
+      La livraison, simple et claire
+    </h2>
 
-  <!-- Section Service de Livraison -->
-  <section class="bg-primary/5 py-12 md:py-16">
+    <div class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <p class="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-taupe">
+          Partout à Abidjan
+        </p>
+        <p class="font-display text-3xl font-extrabold leading-none tabular-nums text-primary sm:text-4xl">
+          {formatXOF(DELIVERY_FEE)}
+        </p>
+        <p class="mt-3 text-[15px] text-taupe">
+          Course unique, quelle que soit la taille de la commande. Livré sous 24&nbsp;h ouvrées.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-success/20 bg-success-pale p-6 sm:p-8">
+        <p class="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-taupe">
+          Livraison offerte
+        </p>
+        <p class="font-display text-3xl font-extrabold leading-none tabular-nums text-success sm:text-4xl">
+          dès {formatXOF(FREE_DELIVERY_THRESHOLD)}
+        </p>
+        <p class="mt-3 text-[15px] text-success/90">
+          Commandez en famille ou entre voisins : au-delà de {formatXOF(FREE_DELIVERY_THRESHOLD)},
+          la course est pour nous.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PARTENAIRES ========================= -->
+  <section class="border-y border-line bg-white" aria-label="Nos distributeurs">
+    <div class="container mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-5 px-5 py-8 sm:gap-x-16 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.13em] text-taupe">Déjà en rayon chez</p>
+      {partners.map((partner) => (
+        <img
+          src={partner.logo}
+          alt={partner.name}
+          height="52"
+          loading="lazy"
+          decoding="async"
+          class="h-11 w-auto object-contain sm:h-14"
+        />
+      ))}
+    </div>
+  </section>
+
+  <!-- ============================= FAQ ============================= -->
+  <section class="container mx-auto px-5 py-12 sm:px-6 md:py-16">
+    <h2 class="mb-7 font-display text-[26px] font-bold leading-tight text-ink sm:mb-10 sm:text-4xl">
+      Questions fréquentes
+    </h2>
+    <div class="mx-auto grid max-w-3xl gap-3">
+      {faqs.map((faq) => (
+        <details class="group rounded-xl border border-line bg-white">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            {faq.question}
+            <svg class="h-5 w-5 shrink-0 text-taupe transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="px-5 pb-5 text-[15px] leading-relaxed text-taupe">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- =========================== CTA FINAL =========================== -->
+  <section class="bg-primary py-12 text-white md:py-16">
     <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Service de Livraison</h2>
-      <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-8">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div class="text-center md:text-left">
-            <h3 class="text-2xl font-semibold mb-4">Livraison à Abidjan</h3>
-            <p class="text-gray-600 mb-2">Frais de livraison unique :</p>
-            <p class="text-3xl font-bold text-primary">1000 FCFA</p>
-          </div>
-          <div class="text-center md:text-left">
-            <h3 class="text-2xl font-semibold mb-4">Livraison Gratuite</h3>
-            <p class="text-gray-600 mb-2">Pour toute commande supérieure à :</p>
-            <p class="text-3xl font-bold text-green-600">15 000 FCFA</p>
-          </div>
-        </div>
-        <div class="mt-8 text-center">
-          <a 
-            href="/products" 
-            class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-dark transition-colors"
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl font-extrabold leading-tight sm:text-[46px]">
+          Prêt à goûter ?
+        </h2>
+        <p class="mt-3.5 text-base text-white/90 sm:text-lg">
+          Commandez maintenant, payez à la livraison. On s'occupe du reste, partout à Abidjan.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href="/products"
+            class="inline-flex items-center justify-center rounded-lg bg-white px-7 py-4 font-bold text-primary-dark transition-colors hover:bg-accent-pale"
           >
             Commander maintenant
+          </a>
+          <a
+            href={site.whatsappMessage}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 rounded-lg border-2 border-white/55 px-7 py-4 font-bold text-white transition-colors hover:border-white hover:bg-white/10"
+          >
+            <WhatsAppIcon class="h-5 w-5" />
+            {site.phoneDisplay}
           </a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Why Choose Us Section -->
-  <section class="py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Pourquoi Nous Choisir ?</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 rounded-xl shadow-lg text-center">
-          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <span class="text-3xl text-primary">🌿</span>
-          </div>
-          <h3 class="text-xl font-semibold mb-4">100% Naturel</h3>
-          <p class="text-gray-600">
-            Des produits authentiques, sans additifs ni conservateurs, pour préserver votre santé.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-lg text-center">
-          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <span class="text-3xl text-primary">🏆</span>
-          </div>
-          <h3 class="text-xl font-semibold mb-4">Qualité Premium</h3>
-          <p class="text-gray-600">
-            Une sélection rigoureuse des matières premières pour des produits d'excellence.
-          </p>
-        </div>
-        <div class="bg-white p-8 rounded-xl shadow-lg text-center">
-          <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <span class="text-3xl text-primary">🚚</span>
-          </div>
-          <h3 class="text-xl font-semibold mb-4">Livraison Rapide</h3>
-          <p class="text-gray-600">
-            Service de livraison efficace à Abidjan pour vous servir dans les meilleurs délais.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-
-   <!-- Section Livraison
-  <section class="py-12 md:py-16 bg-gray-50">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Service de Livraison</h2>
-      
-      <div class="grid md:grid-cols-2 gap-8 items-center">
-        <div class="space-y-6">
-          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
-            <div class="flex items-start space-x-4">
-              <div class="bg-primary/10 p-3 rounded-full">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-2">Livraison Gratuite</h3>
-                <p class="text-gray-600">Pour toute commande supérieure à 15 000 FCFA, profitez de la livraison gratuite !</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
-            <div class="flex items-start space-x-4">
-              <div class="bg-primary/10 p-3 rounded-full">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-2">Livraison Rapide</h3>
-                <p class="text-gray-600">Recevez votre commande dans les meilleurs délais grâce à notre service de livraison.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-1 transition-all">
-            <div class="flex items-start space-x-4">
-              <div class="bg-primary/10 p-3 rounded-full">
-                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-semibold mb-2">Suivi en Temps Réel</h3>
-                <p class="text-gray-600">Suivez votre commande en temps réel et restez informé de son statut de livraison.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="relative">
-          <img 
-            src="/images/livraison.jpg" 
-            alt="Service de livraison" 
-            class="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
-          />
-          <div class="absolute -bottom-6 -right-6 bg-primary/90 text-white p-6 rounded-xl shadow-xl">
-            <p class="text-2xl font-bold">Livraison Gratuite</p>
-            <p class="text-lg">dès 15 000 FCFA</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section> -->
-
-  <!-- Section Partenaires -->
- <section class="py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Nos Partenaires</h2>
-      
-      {partners.length < 5 ? (
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 justify-items-center">
-          {partners.map(partner => (
-            <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-[300px] h-[250px] flex flex-col items-center justify-center">
-              <img
-                src={partner.logo}
-                alt={partner.name}
-                loading="lazy"
-                decoding="async"
-                class="w-50 h-50 object-cover mb-4"
-              />
-              <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div class="partners-slider swiper">
-          <div class="swiper-wrapper">
-            {partners.map(partner => (
-              <div class="swiper-slide">
-                <div class="bg-white p-6 rounded-xl shadow-lg h-[250px] flex flex-col items-center justify-center">
-                  <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    loading="lazy"
-                    decoding="async"
-                    class="w-50 h-50 object-cover mb-4"
-                  />
-                  <h3 class="text-xl font-semibold text-center">{partner.name}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div class="swiper-pagination mt-8"></div>
-        </div>
-      )}
-    </div>
-  </section>
-
-
-  <!-- Testimonials Section -->
-  <section class="bg-gray-50 py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl font-bold text-center mb-12">Ce que disent nos clients</h2>
-      <div class="testimonials-carousel relative mx-auto max-w-7xl">
-        <div class="testimonials-viewport overflow-hidden">
-          <div class="testimonials-track flex transition-transform duration-500 ease-out">
-            {testimonials.map(testimonial => (
-              <div class="testimonial-slide w-full md:w-1/3 flex-shrink-0 px-4">
-                <div class="bg-white p-6 rounded-lg shadow-md h-full">
-                  <div class="flex items-center mb-4">
-                    {Array.from({ length: testimonial.rating }).map(() => (
-                      <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p class="text-gray-600 mb-4">{testimonial.comment}</p>
-                  <p class="font-semibold">{testimonial.name}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-        
-        <!-- Testimonials Navigation -->
-        <div class="flex justify-center mt-8 space-x-2">
-          <button 
-            id="prev-testimonial" 
-            class="p-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
-            aria-label="Previous testimonial"
-          >
-            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button 
-            id="next-testimonial" 
-            class="p-2 rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
-            aria-label="Next testimonial"
-          >
-            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6">
-      <h2 class="text-3xl font-bold text-center mb-12">Questions Fréquentes</h2>
-      <div class="max-w-3xl mx-auto space-y-4">
-        {faqs.map(faq => (
-          <details class="bg-white rounded-lg shadow-md group">
-            <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg list-none [&::-webkit-details-marker]:hidden">
-              {faq.question}
-              <svg class="w-5 h-5 flex-shrink-0 ml-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-              </svg>
-            </summary>
-            <p class="px-6 pb-6 text-gray-600">{faq.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="bg-primary py-12 md:py-12 md:py-16">
-    <div class="container mx-auto px-5 sm:px-6 text-center">
-      <h2 class="text-3xl font-bold text-white mb-6">
-        Prêt à découvrir nos produits ?
-      </h2>
-      <p class="text-white/90 text-xl mb-8">
-        Commandez dès maintenant et faites-vous livrer partout en Côte d'Ivoire
-      </p>
-      <a 
-        href="/products" 
-        class="bg-white text-primary px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors inline-block"
-      >
-        Voir le catalogue
-      </a>
-    </div>
-  </section>
 </Layout>
 
 <script>
-
-  import Swiper from 'swiper';
-  import { Pagination, Autoplay } from 'swiper/modules';
-  import 'swiper/css';
-  import 'swiper/css/pagination';
-
-
-  // Hero Carousel
-  let currentSlide = 0;
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.hero-dot');
-  const prevButton = document.getElementById('prev-slide');
-  const nextButton = document.getElementById('next-slide');
-  let autoplayInterval: number;
-
-  function showSlide(index: number) {
-    slides.forEach((slide) => {
-      slide.classList.remove('opacity-100');
-      slide.classList.add('opacity-0');
-    });
-    dots.forEach((dot) => {
-      dot.classList.remove('bg-white', 'scale-110');
-      dot.classList.add('bg-white/50');
-    });
-
-    slides[index].classList.remove('opacity-0');
-    slides[index].classList.add('opacity-100');
-    dots[index].classList.remove('bg-white/50');
-    dots[index].classList.add('bg-white', 'scale-110');
-  }
-
-  function nextSlide() {
-    currentSlide = (currentSlide + 1) % slides.length;
-    showSlide(currentSlide);
-  }
-
-  function prevSlide() {
-    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
-    showSlide(currentSlide);
-  }
-
-  function startAutoplay() {
-    autoplayInterval = setInterval(nextSlide, 5000);
-  }
-
-  function stopAutoplay() {
-    clearInterval(autoplayInterval);
-  }
-
-  // Initialize hero carousel
-  showSlide(0);
-  startAutoplay();
-
-  // Hero carousel event listeners
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      currentSlide = index;
-      showSlide(currentSlide);
-      stopAutoplay();
-      startAutoplay();
-    });
-  });
-
-  prevButton?.addEventListener('click', () => {
-    prevSlide();
-    stopAutoplay();
-    startAutoplay();
-  });
-
-  nextButton?.addEventListener('click', () => {
-    nextSlide();
-    stopAutoplay();
-    startAutoplay();
-  });
-
-  const carousel = document.querySelector('.hero-carousel');
-  carousel?.addEventListener('mouseenter', stopAutoplay);
-  carousel?.addEventListener('mouseleave', startAutoplay);
-
-  // Testimonials Carousel
-  const testimonialTrack = document.querySelector('.testimonials-track');
-  const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-  const prevTestimonial = document.getElementById('prev-testimonial');
-  const nextTestimonial = document.getElementById('next-testimonial');
-  let currentTestimonial = 0;
-  let testimonialAutoplayInterval: number;
-
-  function updateTestimonialsTrack() {
-    const slideWidth = testimonialSlides[0].offsetWidth;
-    if (testimonialTrack) {
-      testimonialTrack.style.transform = `translateX(-${currentTestimonial * slideWidth}px)`;
-    }
-  }
-
-  function nextTestimonialSlide() {
-    const maxSlide = window.innerWidth >= 768 ? testimonialSlides.length - 3 : testimonialSlides.length - 1;
-    currentTestimonial = Math.min(currentTestimonial + 1, maxSlide);
-    updateTestimonialsTrack();
-  }
-
-  function prevTestimonialSlide() {
-    currentTestimonial = Math.max(currentTestimonial - 1, 0);
-    updateTestimonialsTrack();
-  }
-
-  function startTestimonialAutoplay() {
-    testimonialAutoplayInterval = setInterval(() => {
-      const maxSlide = window.innerWidth >= 768 ? testimonialSlides.length - 3 : testimonialSlides.length - 1;
-      if (currentTestimonial >= maxSlide) {
-        currentTestimonial = 0;
-      } else {
-        currentTestimonial++;
-      }
-      updateTestimonialsTrack();
-    }, 5000);
-  }
-
-  function stopTestimonialAutoplay() {
-    clearInterval(testimonialAutoplayInterval);
-  }
-
-  // Initialize testimonials carousel
-  updateTestimonialsTrack();
-  startTestimonialAutoplay();
-
-  // Testimonials carousel event listeners
-  prevTestimonial?.addEventListener('click', () => {
-    prevTestimonialSlide();
-    stopTestimonialAutoplay();
-    startTestimonialAutoplay();
-  });
-
-  nextTestimonial?.addEventListener('click', () => {
-    nextTestimonialSlide();
-    stopTestimonialAutoplay();
-    startTestimonialAutoplay();
-  });
-
-  const testimonialCarousel = document.querySelector('.testimonials-carousel');
-  testimonialCarousel?.addEventListener('mouseenter', stopTestimonialAutoplay);
-  testimonialCarousel?.addEventListener('mouseleave', startTestimonialAutoplay);
-
-  // Handle window resize
-  let resizeTimeout: number;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      currentTestimonial = 0;
-      updateTestimonialsTrack();
-    }, 100);
-  });
-
-  // Cart functionality
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const cartCount = document.getElementById('cart-count');
-    if (cartCount) {
-      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
-    }
-  }
-
-  // Initialize cart
-  updateCartCount();
-
-
-
-   // Only initialize Partners Carousel if there are 5 or more partners
-  const partners = document.querySelectorAll('.partners-slider .swiper-slide');
-  if (partners.length >= 5) {
-    new Swiper('.partners-slider', {
-      modules: [Pagination, Autoplay],
-      centerInsufficientSlides:true,
-      slidesPerView: 1,
-      spaceBetween: 20,
-      loop: true,
-      autoplay: {
-        delay: 3000,
-        disableOnInteraction: false,
-      },
-      pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-      },
-      breakpoints: {
-        640: {
-          slidesPerView: 2,
-        },
-        768: {
-          slidesPerView: 3,
-        },
-        1024: {
-          slidesPerView: 4,
-        },
-      },
-    });
-  }else{
-    new Swiper('.partners-slider', {
-      modules: [Pagination, Autoplay],
-      centeredSlides:true,
-            centerInsufficientSlides:true,
-
-    });
-  }
-
-  // Add to cart functionality
-  document.querySelectorAll('.add-to-cart').forEach(button => {
-    button.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const productData = JSON.parse(button.getAttribute('data-product') || '{}');
-      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-
-      const existingItem = cart.find(item => item.id === productData.id);
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        cart.push({ ...productData, quantity: 1 });
-      }
-
-      localStorage.setItem('cart', JSON.stringify(cart));
-      updateCartCount();
-
-      Toastify({
-        text: "Produit ajouté au panier !",
-        duration: 3000,
-        gravity: "top",
-        position: "right",
-        className: "toastify",
-        close: true,
-      }).showToast();
-    });
-  });
+  import { initCart } from '../lib/cart';
+  initCart();
 </script>
-<style>
-  /* Hero styles */
-  .hero-section {
-    height: 60vh; /* Hauteur réduite */
-    max-height: 600px;
-    min-height: 350px;
-    width: 100%;
-  }
-
-  .hero-carousel,
-  .hero-slide {
-    height: 100%;
-    width: 100%;
-  }
-
-  /* Assurer que les images couvrent bien la section sans être tronquées */
-  .hero-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-
-  /* Optimisation pour mobile */
-  @media (max-width: 640px) {
-    .hero-section {
-      height: 50vh; /* Hauteur encore plus réduite sur mobile */
-      min-height: 300px;
-      max-height: 450px;
-    }
-    
-    /* Ajustement du texte pour mobile */
-    .hero-section h1 {
-      font-size: 1.75rem; /* Taille de police réduite */
-    }
-    
-    .hero-section p {
-      font-size: 1rem;
-    }
-  }
-
-  /* Ajustements pour tablettes */
-  @media (min-width: 641px) and (max-width: 1024px) {
-    .hero-section {
-      height: 55vh;
-      min-height: 350px;
-    }
-  }
-
-  /* Testimonials styles */
-  .testimonials-carousel {
-    position: relative;
-    width: 100%;
-  }
-
-  .testimonials-viewport {
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .testimonials-track {
-    display: flex;
-    width: 100%;
-  }
-
-  .testimonial-slide {
-    flex: 0 0 100%;
-  }
-
-  @media (min-width: 768px) {
-    .testimonial-slide {
-      flex: 0 0 33.333333%;
-    }
-  }
-
-  /* Ensure proper sizing and centering */
-  .testimonials-viewport {
-    overflow: hidden;
-  }
-
-  .testimonials-track {
-    transform: translateX(0);
-    transition: transform 0.5s ease-out;
-  }
-
-  
-
-  .partners-slider .swiper-wrapper {
-    align-items: center;
-  }
-
-  .swiper-pagination-bullet {
-    background: theme('colors.primary');
-  }
-
-   .partners-slider .swiper-slide {
-    height: 200px;
-  }
-
-  .swiper-pagination {
-    position: relative;
-    margin-top: 2rem;
-  }
-
-  .swiper-pagination-bullet {
-    background: theme('colors.primary');
-  }
-</style>

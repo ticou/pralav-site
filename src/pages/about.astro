@@ -3,28 +3,28 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="À Propos"
-escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans la valorisation des produits alimentaires africains. Notre mission : allier tradition et qualité pour vous offrir des produits 100% naturels, fabriqués localement dans le respect des normes."
+description="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans la valorisation des produits alimentaires africains. Notre mission : allier tradition et qualité pour vous offrir des produits 100% naturels, fabriqués localement dans le respect des normes."
 >
   <div class="container mx-auto px-5 sm:px-6 py-12">
-    <!-- Hero Section -->
-    <div class="relative h-[300px] mb-16 rounded-2xl overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-secondary/90"></div>
-      <div class="absolute inset-0 flex items-center justify-center text-white text-center p-8">
-        <div>
-          <h1 class="text-5xl font-bold mb-6">Notre Histoire</h1>
-          <p class="text-xl max-w-2xl mx-auto">
-            Depuis notre création, PRALAV s'engage à valoriser les produits alimentaires africains 
-            en proposant des alternatives saines et naturelles aux produits industriels.
-          </p>
-        </div>
-      </div>
-    </div>
+    <!-- En-tête -->
+    <header class="mb-12 max-w-2xl">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-taupe">
+        PRALAV · Produits Alimentaires Africains Valorisés
+      </p>
+      <h1 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">
+        Notre histoire
+      </h1>
+      <p class="mt-4 text-base text-taupe sm:text-lg">
+        Depuis notre création, PRALAV s'engage à valoriser les produits alimentaires africains
+        en proposant des alternatives saines et naturelles aux produits industriels.
+      </p>
+    </header>
 
     <!-- Main Content -->
     <div class="max-w-4xl mx-auto">
       <!-- Mission Section -->
       <div class="mb-16">
-        <h2 class="text-3xl font-bold mb-8 text-center">Notre Mission</h2>
+        <h2 class="mb-8 text-center font-display text-2xl font-bold text-ink sm:text-3xl">Notre Mission</h2>
         <div class="grid md:grid-cols-3 gap-8">
           <div class="bg-white p-6 rounded-xl shadow-lg transform hover:-translate-y-2 transition-transform">
             <div class="text-primary mb-4">
@@ -32,7 +32,7 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 class="text-xl font-semibold mb-2">Qualité Premium</h3>
+            <h3 class="mb-2 font-display text-xl font-bold text-ink">Qualité Premium</h3>
             <p class="text-gray-600">
               Nous sélectionnons rigoureusement nos ingrédients pour garantir des produits d'excellence.
             </p>
@@ -43,7 +43,7 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <h3 class="text-xl font-semibold mb-2">Innovation</h3>
+            <h3 class="mb-2 font-display text-xl font-bold text-ink">Innovation</h3>
             <p class="text-gray-600">
               Nous modernisons les processus tout en préservant l'authenticité de nos produits.
             </p>
@@ -54,7 +54,7 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
               </svg>
             </div>
-            <h3 class="text-xl font-semibold mb-2">Durabilité</h3>
+            <h3 class="mb-2 font-display text-xl font-bold text-ink">Durabilité</h3>
             <p class="text-gray-600">
               Notre production est responsable et respectueuse de l'environnement.
             </p>
@@ -64,17 +64,17 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
 
       <!-- Values Section -->
       <div class="mb-16">
-        <h2 class="text-3xl font-bold mb-8 text-center">Nos Valeurs</h2>
+        <h2 class="mb-8 text-center font-display text-2xl font-bold text-ink sm:text-3xl">Nos Valeurs</h2>
         <div class="grid md:grid-cols-2 gap-8">
           <div class="bg-gradient-to-br from-primary/5 to-secondary/5 p-8 rounded-xl">
-            <h3 class="text-2xl font-semibold mb-4">Authenticité</h3>
+            <h3 class="mb-4 font-display text-2xl font-bold text-ink">Authenticité</h3>
             <p class="text-gray-700">
               Nos recettes respectent les traditions culinaires africaines tout en 
               répondant aux exigences modernes de qualité et de sécurité alimentaire.
             </p>
           </div>
           <div class="bg-gradient-to-br from-secondary/5 to-primary/5 p-8 rounded-xl">
-            <h3 class="text-2xl font-semibold mb-4">Innovation</h3>
+            <h3 class="mb-4 font-display text-2xl font-bold text-ink">Innovation</h3>
             <p class="text-gray-700">
               Nous investissons dans des technologies modernes pour améliorer nos 
               processus tout en préservant la qualité traditionnelle de nos produits.
@@ -85,10 +85,10 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
 
       <!-- Contact Section -->
       <div class="bg-white p-8 rounded-xl shadow-lg">
-        <h2 class="text-3xl font-bold mb-8 text-center">Contactez-nous</h2>
+        <h2 class="mb-8 text-center font-display text-2xl font-bold text-ink sm:text-3xl">Contactez-nous</h2>
         <div class="grid md:grid-cols-2 gap-8 items-center">
           <div>
-            <h3 class="text-xl font-semibold mb-4">Nos Coordonnées</h3>
+            <h3 class="mb-4 font-display text-xl font-bold text-ink">Nos Coordonnées</h3>
             <div class="space-y-4">
               <p class="flex items-center text-gray-700">
                 <svg class="w-6 h-6 mr-3 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,14 +119,6 @@ escription="Découvrez l'histoire de PRALAV, entreprise ivoirienne engagée dans
 </Layout>
 
 <script>
-  const cartCount = document.getElementById('cart-count');
-
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    if (cartCount) {
-      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
-    }
-  }
-  // Initialize cart count
-  updateCartCount();
+  import { initCart } from '../lib/cart';
+  initCart();
 </script>

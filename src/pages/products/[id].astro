@@ -1,742 +1,524 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Reassurance from '../../components/Reassurance.astro';
+import StarRating from '../../components/StarRating.astro';
+import WhatsAppIcon from '../../components/icons/WhatsAppIcon.astro';
+import { site } from '../../data/site';
+import {
+  products,
+  displayImages,
+  cartPayload,
+  discountPercent,
+  formatXOF,
+  type Product,
+} from '../../data/products';
 
 export function getStaticPaths() {
-  const products = {
-    "sup-bachi-chapelet": {
-      id: "sup-bachi-chapelet",
-      name: "Sup Bachi Chapelet",
-      description: "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
-      price: 900,
-      originalPrice: 1000,
-      secondDescription: "Lot de 10 sachets de Sup Bachi",
-      images: [
-        "/images/bachi1.jpeg",
-        "/images/bachi2.jpeg",
-        "/images/bachi3.jpeg",
-        "/images/bachi4.jpeg",
-        "/images/bachi5.jpeg",
-      ],
-      category: "Couscous",
-      details: [
-        "Lot de 10 sachets de Sup Bachi",
-        "100% naturel",
-        "Riche en nutriments",
-        "Sans conservateurs",
-        "Préparation facile"
-      ],
-      reviews: [
-        {
-          name: "Coulibaly A.",
-          rating: 5,
-          comment: "Sup Bachi c'est trop doux"
-        }
-      ]
-    },
-
-    "sup-bachi-paquet": {
-      id: "sup-bachi-paquet",
-      name: "Sup Bachi Paquet",
-      description: "Le vrai goût du couscous au mil. Couscous de mil & sucre, 100% naturel. Notre Sup Bachi est préparé avec les meilleurs grains de mil sélectionnés avec soin pour vous offrir un petit-déjeuner sain et énergétique.",
-      price: 10000,
-      originalPrice: 12000,
-      secondDescription: "Paquet de 12 chapelets (120 sachets)",
-      images: [
-        "/images/bachi1.jpeg",
-        "/images/bachi2.jpeg",
-        "/images/bachi3.jpeg",
-        "/images/bachi4.jpeg",
-        "/images/bachi5.jpeg",
-      ],
-      category: "Couscous",
-      details: [
-        "Paquet de 12 chapelets (120 sachets)",
-        "100% naturel",
-        "Riche en nutriments",
-        "Sans conservateurs",
-        "Préparation facile"
-      ],
-      reviews: [
-         {
-          name: "Coulibaly A.",
-          rating: 5,
-          comment: "Sup Bachi c'est trop doux"
-        }
-      ]
-    },
-    "sup-couscous-paquet": {
-      id: "sup-couscous-paquet",
-      name: "Sup Couscous Paquet",
-      description: "Couscous au maïs, très doux. Notre Sup Couscous est fabriqué à partir de maïs soigneusement sélectionné pour vous offrir un goût authentique et une texture parfaite.",
-      price: 2000,
-      originalPrice: 2500,
-      secondDescription: "Paquet de 50 sachets",
-      images: [
-        "/images/couscous1.jpeg",
-        "/images/couscous2.jpeg",
-        "/images/couscous3.jpeg",
-        "/images/couscous4.jpeg",
-        "/images/couscous5.jpeg",
-      ],
-      category: "Couscous",
-      details: [
-        "Paquet de 50 sachets",
-        "100% naturel",
-        "Très doux",
-        "Riche en fibres",
-        "Préparation rapide"
-      ],
-      reviews: [
-        {
-          name: "Sophie M.",
-          rating: 5,
-          comment: "Parfait pour le petit-déjeuner !"
-        }
-      ]
-    },
-    "sup-cereale-chapelet": {
-      id: "sup-cereale-chapelet",
-      name: "Sup Céréale Chapelet",
-      description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
-      price: 900,
-      originalPrice: 1000,
-      secondDescription: "Lot de 10 sachets de Sup Céréale",
-      images: [
-        "/images/cereale1.jpeg",
-        "/images/all1.jpeg",
-        "/images/all2.jpeg",
-      ],
-      category: "Céréales",
-      details: [
-        "Lot de 10 sachets de Sup Céréale",
-        "100% naturel",
-        "Riche en vitamines",
-        "Sans sucres ajoutés",
-        "Idéal pour le petit-déjeuner"
-      ],
-      reviews: [
-        {
-          name: "Paul R.",
-          rating: 5,
-          comment: "Mes enfants adorent !"
-        }
-      ]
-    },
-    "sup-cereale-paquet": {
-      id: "sup-cereale-paquet",
-      name: "Sup Céréale Paquet",
-      description: "Céréale à base de maïs, 100% naturel. Nos céréales sont préparées selon des méthodes traditionnelles pour préserver tous les nutriments et vous offrir un petit-déjeuner équilibré.",
-      price: 10000,
-      originalPrice: 12000,
-      secondDescription: "Paquet de 12 chapelets (120 sachets)",
-      images: [
-        "/images/cereale1.jpeg",
-        "/images/all1.jpeg",
-        "/images/all2.jpeg",
-      ],
-      category: "Céréales",
-      details: [
-        "Paquet de 12 chapelets (120 sachets)",
-        "100% naturel",
-        "Riche en vitamines",
-        "Sans sucres ajoutés",
-        "Idéal pour le petit-déjeuner"
-      ],
-      reviews: [
-        {
-          name: "Paul R.",
-          rating: 5,
-          comment: "Mes enfants adorent !"
-        }
-      ]
-    },
-    "sup-the-carton": {
-      id: "sup-the-carton",
-      name: "Sup Thé Carton",
-      description: "Thé Sougban - Pure saveur et une vie saine ! Notre thé traditionnel est composé d'ingrédients naturels sélectionnés pour leurs bienfaits et leur goût unique.",
-      price: 500,
-      originalPrice: 625,
-      secondDescription: "Carton de 25 sachets",
-      images: [
-        "/images/the1.jpeg"
-      ],
-      category: "Boissons",
-      details: [
-        "Carton de 25 sachets",
-        "100% naturel",
-        "25 sachets par boîte",
-        "Riche en antioxydants",
-        "Saveur authentique"
-      ],
-      
-    }
-  };
-
-  return Object.keys(products).map(id => ({
-    params: { id },
-    props: { product: products[id] }
+  return products.map((product) => ({
+    params: { id: product.id },
+    props: { product },
   }));
+}
+
+interface Props {
+  product: Product;
 }
 
 const { product } = Astro.props;
 
-// Versions WebP pour l'affichage (les .jpeg sont conservés pour og:image et JSON-LD)
-const displayImages = product.images.filter(Boolean).map(img => img.replace(/\.(jpeg|jpg)$/i, '.webp'));
+const gallery = displayImages(product);
+const discount = discountPercent(product);
+const payload = cartPayload(product);
 
 const productJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Product",
+  '@context': 'https://schema.org',
+  '@type': 'Product',
   name: product.name,
   description: product.description,
-  image: product.images.filter(Boolean).map(img => new URL(img, Astro.site).href),
+  image: product.images.map((img) => new URL(img, Astro.site).href),
   category: product.category,
-  brand: {
-    "@type": "Brand",
-    name: "Sup Délices"
-  },
+  brand: { '@type': 'Brand', name: 'Sup Délices' },
   offers: {
-    "@type": "Offer",
+    '@type': 'Offer',
     url: new URL(`/products/${product.id}`, Astro.site).href,
     price: product.price,
-    priceCurrency: "XOF",
-    availability: "https://schema.org/InStock",
-    itemCondition: "https://schema.org/NewCondition",
-    seller: {
-      "@type": "Organization",
-      name: "PRALAV"
-    }
+    priceCurrency: 'XOF',
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'Organization', name: 'PRALAV' },
   },
-  ...(product.reviews?.length ? {
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: (product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length).toFixed(1),
-      reviewCount: product.reviews.length
-    },
-    review: product.reviews.map(r => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.name },
-      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-      reviewBody: r.comment
-    }))
-  } : {})
+  ...(product.reviews.length
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: (
+            product.reviews.reduce((sum, r) => sum + r.rating, 0) / product.reviews.length
+          ).toFixed(1),
+          reviewCount: product.reviews.length,
+        },
+        review: product.reviews.map((r) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.name },
+          reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5 },
+          reviewBody: r.comment,
+        })),
+      }
+    : {}),
 };
 
 const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Accueil", item: new URL("/", Astro.site).href },
-    { "@type": "ListItem", position: 2, name: "Produits", item: new URL("/products", Astro.site).href },
-    { "@type": "ListItem", position: 3, name: product.name, item: new URL(`/products/${product.id}`, Astro.site).href }
-  ]
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Produits', item: new URL('/products', Astro.site).href },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: product.name,
+      item: new URL(`/products/${product.id}`, Astro.site).href,
+    },
+  ],
 };
 ---
 
-<Layout title={product.name} description={product.description} image={product.images[0]} type="product">
+<Layout
+  title={product.name}
+  description={product.description}
+  image={product.images[0]}
+  type="product"
+>
   <script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
-  <div class="container mx-auto px-5 sm:px-6 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-      <!-- Product Images Gallery -->
-      <div class="space-y-4">
-        <div class="relative rounded-lg overflow-hidden">
+
+  <div class="container mx-auto px-5 py-8 sm:px-6 md:py-12">
+    <!-- Fil d'ariane -->
+    <nav aria-label="Fil d'ariane" class="mb-6 text-sm text-taupe">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/" class="hover:text-primary">Accueil</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href="/products" class="hover:text-primary">Produits</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="font-semibold text-ink" aria-current="page">{product.name}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+      <!-- ===================== Galerie ===================== -->
+      <div class="flex flex-col gap-3">
+        <div class="relative overflow-hidden rounded-2xl bg-secondary-pale">
           <img
             id="main-image"
-            src={displayImages[0]}
+            src={gallery[0]}
             alt={product.name}
             width="1080"
             height="1080"
             fetchpriority="high"
-            class="w-full aspect-square object-cover"
+            decoding="async"
+            class="aspect-square w-full object-cover"
           />
-          <span class="absolute top-4 right-4 bg-accent text-accent-ink px-4 py-2 rounded-md font-bold">
-            -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
-          </span>
-          
-          <!-- Navigation Arrows -->
-          <button 
-            id="prev-image" 
-            class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button 
-            id="next-image" 
-            class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-colors"
-          >
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          {discount > 0 && (
+            <span class="absolute left-4 top-4 rounded-md bg-accent px-3 py-1.5 font-bold tabular-nums text-accent-ink">
+              −{discount}&nbsp;%
+            </span>
+          )}
+
+          {gallery.length > 1 && (
+            <>
+              <button
+                type="button"
+                id="prev-image"
+                class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2.5 text-ink shadow-md transition-colors hover:bg-white"
+              >
+                <span class="sr-only">Image précédente</span>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="next-image"
+                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2.5 text-ink shadow-md transition-colors hover:bg-white"
+              >
+                <span class="sr-only">Image suivante</span>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
-        
-        <!-- Thumbnails -->
-        <div class="flex gap-4 overflow-x-auto pb-2">
-          {displayImages.map((image, index) => (
-            <button
-              class="thumbnail-btn flex-shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 transition-colors"
-              data-index={index}
-            >
-              <img
-                src={image}
-                alt={`${product.name} - Vue ${index + 1}`}
-                width="96"
-                height="96"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
+
+        {gallery.length > 1 && (
+          <div class="flex gap-3 overflow-x-auto pb-1">
+            {gallery.map((image, index) => (
+              <button
+                type="button"
+                class="thumbnail-btn h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 border-line transition-colors"
+                data-index={index}
+              >
+                <span class="sr-only">{`Voir l'image ${index + 1}`}</span>
+                <img
+                  src={image}
+                  alt=""
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      <!-- Product Info -->
+      <!-- =================== Informations =================== -->
       <div>
-        <h1 class="text-4xl font-bold mb-4">{product.name}</h1>
-        <p class="text-gray-600 mb-8">{product.description}</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.11em] text-taupe">
+          {product.category}
+        </p>
+        <h1 class="mt-1.5 font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+          {product.name}
+        </h1>
+        <p class="mt-1.5 text-[15px] font-semibold text-taupe">{product.packaging}</p>
 
-        <div class="mb-8">
-          <h2 class="text-2xl font-semibold mb-4">Caractéristiques</h2>
-          <ul class="space-y-2">
-            {product.details.map(detail => (
-              <li class="flex items-center">
-                <svg class="w-5 h-5 text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        <p class="mt-4 text-base leading-relaxed text-taupe">{product.description}</p>
+
+        <!-- Prix -->
+        <p class="mt-6 flex flex-wrap items-baseline gap-3 tabular-nums">
+          <span class="font-display text-4xl font-extrabold leading-none text-primary">
+            {formatXOF(product.price)}
+          </span>
+          {product.originalPrice > product.price && (
+            <>
+              <span class="text-lg text-taupe line-through">
+                {product.originalPrice.toLocaleString('fr-FR')}&nbsp;F
+              </span>
+              <span class="rounded-md bg-success-pale px-2 py-1 text-sm font-semibold text-success">
+                Économisez {formatXOF(product.originalPrice - product.price)}
+              </span>
+            </>
+          )}
+        </p>
+
+        <!-- Quantité + ajout au panier -->
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div class="flex items-center rounded-lg border border-line bg-white">
+            <button
+              type="button"
+              id="qty-minus"
+              class="px-4 py-3.5 text-xl font-bold leading-none text-ink transition-colors hover:text-primary disabled:opacity-40"
+            >
+              <span class="sr-only">Diminuer la quantité</span>
+              <span aria-hidden="true">−</span>
+            </button>
+            <input
+              type="number"
+              id="qty"
+              value="1"
+              min="1"
+              max="99"
+              inputmode="numeric"
+              class="w-14 border-0 bg-transparent p-0 text-center text-lg font-bold tabular-nums text-ink [appearance:textfield] focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+            <label for="qty" class="sr-only">Quantité</label>
+            <button
+              type="button"
+              id="qty-plus"
+              class="px-4 py-3.5 text-xl font-bold leading-none text-ink transition-colors hover:text-primary"
+            >
+              <span class="sr-only">Augmenter la quantité</span>
+              <span aria-hidden="true">+</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="add-to-cart flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 font-bold text-white transition-colors hover:bg-primary-dark"
+            data-product={JSON.stringify(payload)}
+            data-quantity-source="qty"
+          >
+            Ajouter au panier
+            <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" d="M12 6v12M18 12H6" />
+            </svg>
+          </button>
+        </div>
+
+        <a
+          href={site.whatsappMessage}
+          target="_blank"
+          rel="noopener"
+          class="mt-3 flex items-center justify-center gap-2.5 rounded-lg border-2 border-success/30 px-6 py-3.5 font-bold text-success transition-colors hover:border-success hover:bg-success-pale"
+        >
+          <WhatsAppIcon class="h-5 w-5" />
+          Commander sur WhatsApp
+        </a>
+
+        <div class="mt-6">
+          <Reassurance variant="inline" />
+        </div>
+
+        <!-- Caractéristiques -->
+        <div class="mt-8">
+          <h2 class="font-display text-xl font-bold text-ink">Caractéristiques</h2>
+          <ul class="mt-3 grid gap-2">
+            {product.details.map((detail) => (
+              <li class="flex items-start gap-2.5 text-[15px] text-ink">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
                 {detail}
               </li>
             ))}
           </ul>
         </div>
-
-        <div class="mb-4">
-              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
-              <div>
-                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
-              </div>
-        </div>
-
-        <button 
-          class="add-to-cart w-full bg-primary text-white py-4 rounded-lg font-semibold hover:bg-primary-dark transition-colors mb-8"
-          data-product={JSON.stringify(product)}
-        >
-          Ajouter au panier
-        </button>
-
-        <!-- Reviews Section -->
-        <div class="mt-12">
-          <h2 class="text-2xl font-semibold mb-6">Avis clients</h2>
-          
-          <!-- Reviews List -->
-          <div class="space-y-4 mb-8">
-            {product.reviews?.map(review => (
-              <div class="bg-gray-50 p-4 rounded-lg">
-                <div class="flex items-center mb-2">
-                  <div class="flex mr-2">
-                    {Array.from({ length: review.rating }).map(() => (
-                      <svg class="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span class="font-semibold">{review.name}</span>
-                </div>
-                <p class="text-gray-600">{review.comment}</p>
-              </div>
-            ))}
-          </div>
-
-          <!-- Review Form -->
-          <div class="bg-white p-6 rounded-lg shadow-md">
-            <h3 class="text-xl font-semibold mb-4">Donnez votre avis</h3>
-            <form id="review-form" class="space-y-4">
-              <input type="hidden" name="productId" value={product.id} />
-              <input type="hidden" name="productName" value={product.name} />
-              
-              <div>
-                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-                  Votre nom
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  class="w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-                />
-              </div>
-
-              <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">
-                  Note
-                </label>
-                <div class="rating flex gap-1">
-                  {[5, 4, 3, 2, 1].map(rating => (
-                    <label class="rating-label cursor-pointer">
-                      <input
-                        type="radio"
-                        name="rating"
-                        value={rating}
-                        required
-                        class="hidden"
-                      />
-                      <svg class="w-8 h-8 star-icon text-gray-300 hover:text-yellow-400" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label for="comment" class="block text-sm font-medium text-gray-700 mb-1">
-                  Votre commentaire
-                </label>
-                <textarea
-                  id="comment"
-                  name="comment"
-                  required
-                  rows="4"
-                  class="w-full px-4 py-2 rounded-md border border-gray-300 shadow-sm"
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                class="w-full bg-primary text-white py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <span class="submit-text">Envoyer mon avis</span>
-                <span class="loading-text hidden">
-                  Envoi en cours...
-                  <svg class="animate-spin h-5 w-5 ml-2 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                  </svg>
-                </span>
-              </button>
-            </form>
-          </div>
-        </div>
       </div>
     </div>
+
+    <!-- ======================== Avis ======================== -->
+    <section class="mx-auto mt-14 max-w-3xl md:mt-20">
+      <h2 class="font-display text-2xl font-bold text-ink sm:text-3xl">Avis clients</h2>
+
+      {product.reviews.length > 0 ? (
+        <div class="mt-5 grid gap-3">
+          {product.reviews.map((review) => (
+            <figure class="rounded-xl border border-line bg-white p-5">
+              <div class="flex items-center gap-2.5">
+                <StarRating rating={review.rating} label={`${review.rating} étoiles sur 5`} />
+                <figcaption class="text-sm font-semibold text-ink">{review.name}</figcaption>
+              </div>
+              <blockquote class="mt-2.5 text-[15px] leading-relaxed text-taupe">
+                «&nbsp;{review.comment}&nbsp;»
+              </blockquote>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="mt-4 text-[15px] text-taupe">
+          Aucun avis pour ce produit — soyez le premier à donner le vôtre.
+        </p>
+      )}
+
+      <!-- Formulaire d'avis -->
+      <div class="mt-8 rounded-2xl border border-line bg-white p-5 sm:p-7">
+        <h3 class="font-display text-xl font-bold text-ink">Donnez votre avis</h3>
+
+        <form id="review-form" class="mt-5 grid gap-5">
+          <input type="hidden" name="productId" value={product.id} />
+          <input type="hidden" name="productName" value={product.name} />
+
+          <div>
+            <label for="review-name" class="mb-1.5 block text-sm font-semibold text-ink">
+              Votre nom
+            </label>
+            <input
+              type="text"
+              id="review-name"
+              name="name"
+              required
+              class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
+            />
+          </div>
+
+          <fieldset>
+            <legend class="mb-1.5 text-sm font-semibold text-ink">Note</legend>
+            <div class="rating flex flex-row-reverse justify-end gap-1">
+              {[5, 4, 3, 2, 1].map((rating) => (
+                <>
+                  <input
+                    type="radio"
+                    name="rating"
+                    id={`rating-${rating}`}
+                    value={rating}
+                    required
+                    class="peer sr-only"
+                  />
+                  <label
+                    for={`rating-${rating}`}
+                    class="cursor-pointer text-line transition-colors peer-checked:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-secondary"
+                  >
+                    <span class="sr-only">{`${rating} étoile${rating > 1 ? 's' : ''}`}</span>
+                    <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  </label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="review-comment" class="mb-1.5 block text-sm font-semibold text-ink">
+              Votre commentaire
+            </label>
+            <textarea
+              id="review-comment"
+              name="comment"
+              required
+              rows="4"
+              class="w-full rounded-lg border border-line px-4 py-2.5 focus:border-primary focus:outline-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span class="submit-text">Envoyer mon avis</span>
+            <span class="loading-text hidden items-center gap-2">
+              Envoi en cours…
+              <svg class="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </span>
+          </button>
+        </form>
+      </div>
+    </section>
   </div>
 </Layout>
 
 <style>
- /* Style de base pour les étoiles */
-  .star-icon {
-    fill: currentColor;
-    transition: color 0.2s ease;
+  /* Les étoiles sont en ordre DOM décroissant (5 → 1) et la rangée est en
+     `flex-row-reverse` : à l'écran elles se lisent donc de 1 à 5. Du coup
+     « l'étoile N et toutes celles en dessous » = « le frère suivant ». */
+
+  /* Note choisie */
+  .rating input:checked ~ label {
+    color: theme('colors.accent');
   }
-  
-  /* Configuration de la direction RTL pour le système de notation */
-  .rating {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
+
+  /* Pendant le survol, la sélection s'efface au profit de l'aperçu */
+  .rating:hover input:checked ~ label {
+    color: theme('colors.line');
   }
-  
-  /* État par défaut */
-  .rating-label .star-icon {
-    color: #D1D5DB; /* text-gray-300 */
-  }
-  
-  /* État au survol - colore cette étoile et toutes les précédentes */
-  .rating-label:hover .star-icon,
-  .rating-label:hover ~ .rating-label .star-icon {
-    color: #FBBF24; /* text-yellow-400 */
-  }
-  
-  /* État sélectionné */
-  .rating-label input:checked ~ .rating-label .star-icon,
-  .rating-label input:checked + .star-icon {
-    color: #FBBF24; /* text-yellow-400 */
-  }
-  
-  /* Style pour les étoiles sélectionnées */
-  input:checked ~ .rating-label .star-icon {
-    color: #FBBF24; /* text-yellow-400 */
+  .rating label:hover,
+  .rating label:hover ~ label {
+    color: theme('colors.accent');
   }
 </style>
 
 <script>
-  // Image Gallery
-  const mainImage = document.getElementById('main-image') as HTMLImageElement;
-  const prevButton = document.getElementById('prev-image');
-  const nextButton = document.getElementById('next-image');
-  const thumbnails = document.querySelectorAll('.thumbnail-btn');
-  
-  let currentImageIndex = 0;
-  const images = Array.from(thumbnails).map(thumb => 
-    thumb.querySelector('img')?.getAttribute('src')
-  ).filter(Boolean) as string[];
+  import { initCart, toastSuccess, toastError } from '../../lib/cart';
 
-  function updateMainImage(index: number) {
-    currentImageIndex = index;
-    mainImage.src = images[index];
-    
-    // Update thumbnails active state
+  initCart();
+
+  /* ---------------------------- Galerie ---------------------------- */
+  const mainImage = document.getElementById('main-image') as HTMLImageElement | null;
+  const thumbnails = Array.from(document.querySelectorAll<HTMLElement>('.thumbnail-btn'));
+  const sources = thumbnails
+    .map((thumb) => thumb.querySelector('img')?.getAttribute('src'))
+    .filter((src): src is string => Boolean(src));
+
+  let currentIndex = 0;
+
+  function showImage(index: number) {
+    if (!mainImage || sources.length === 0) return;
+    currentIndex = (index + sources.length) % sources.length;
+    mainImage.src = sources[currentIndex];
     thumbnails.forEach((thumb, i) => {
-      if (i === index) {
-        thumb.classList.add('border-primary');
-      } else {
-        thumb.classList.remove('border-primary');
-      }
+      thumb.classList.toggle('border-primary', i === currentIndex);
+      thumb.classList.toggle('border-line', i !== currentIndex);
     });
   }
 
-  // Initialize first thumbnail as active
-  updateMainImage(0);
+  if (thumbnails.length > 0) {
+    showImage(0);
+    thumbnails.forEach((thumb, index) =>
+      thumb.addEventListener('click', () => showImage(index))
+    );
+    document
+      .getElementById('prev-image')
+      ?.addEventListener('click', () => showImage(currentIndex - 1));
+    document
+      .getElementById('next-image')
+      ?.addEventListener('click', () => showImage(currentIndex + 1));
+  }
 
-  // Previous image
-  prevButton?.addEventListener('click', () => {
-    const newIndex = (currentImageIndex - 1 + images.length) % images.length;
-    updateMainImage(newIndex);
-  });
+  /* --------------------------- Quantité ---------------------------- */
+  const qty = document.getElementById('qty') as HTMLInputElement | null;
+  const minus = document.getElementById('qty-minus') as HTMLButtonElement | null;
 
-  // Next image
-  nextButton?.addEventListener('click', () => {
-    const newIndex = (currentImageIndex + 1) % images.length;
-    updateMainImage(newIndex);
-  });
+  function clampQuantity(value: number) {
+    return Math.min(99, Math.max(1, Number.isFinite(value) ? value : 1));
+  }
 
-  // Thumbnail clicks
-  thumbnails.forEach((thumb, index) => {
-    thumb.addEventListener('click', () => {
-      updateMainImage(index);
-    });
-  });
+  function setQuantity(value: number) {
+    if (!qty) return;
+    const next = clampQuantity(value);
+    qty.value = String(next);
+    if (minus) minus.disabled = next <= 1;
+  }
 
-  // ---- SYSTÈME D'ÉVALUATION PAR ÉTOILES AMÉLIORÉ ----
-  const ratingLabels = document.querySelectorAll('.rating-label');
-  const ratingInputs = document.querySelectorAll('input[name="rating"]');
+  minus?.addEventListener('click', () => setQuantity(parseInt(qty?.value || '1', 10) - 1));
+  document
+    .getElementById('qty-plus')
+    ?.addEventListener('click', () => setQuantity(parseInt(qty?.value || '1', 10) + 1));
+  qty?.addEventListener('change', () => setQuantity(parseInt(qty.value, 10)));
+  setQuantity(1);
 
-  let currentRating = 0;
-
-  // Initialiser les étoiles
-  function initRatingSystem() {
-    // Ajouter des événements pour le survol
-    ratingLabels.forEach((label, index) => {
-      // Événement au survol
-      
-      
-      label.addEventListener('mouseenter', () => {
-        const hoverRating = 5 - index; // Convertir l'index (inversé à cause du RTL)
-        console.log("hoverRating mouseenter : ", hoverRating)
-        highlightStars(hoverRating);
+  /* ------------------- Meta Pixel : vue produit -------------------- */
+  const addButton = document.querySelector('.add-to-cart');
+  try {
+    const viewed = JSON.parse(addButton?.getAttribute('data-product') || '{}');
+    if (viewed.id) {
+      window.fbq?.('track', 'ViewContent', {
+        content_ids: [viewed.id],
+        content_name: viewed.name,
+        content_type: 'product',
+        content_category: viewed.category,
+        value: viewed.price,
+        currency: 'XOF',
       });
-      
-      
-      // Quitter le survol
-      label.addEventListener('mouseleave', () => {
-        // Revenir à la sélection actuelle
-        const selectedInput = document.querySelector('input[name="rating"]:checked') as HTMLInputElement;
-        console.log("currentRating mouseleave : ", currentRating)
-        currentRating = selectedInput ? parseInt(selectedInput.value) : 0;
-        highlightStars(currentRating);
-      });
-      
-      // Clic sur une étoile
-      label.addEventListener('click', () => {
-        const input = label.querySelector('input') as HTMLInputElement;
-        if (input) {
-          input.checked = true;
-          currentRating = parseInt(input.value);
-          updateStars(currentRating);
-          // highlightStars(parseInt(input.value));
-        }
-      });
-    });
-    
-    // Zone entière du rating
-    const ratingContainer = document.querySelector('.rating');
-   ratingContainer?.addEventListener('mouseleave', () => {
-      console.log("currentRating mouseleave : ", currentRating)
-
-      highlightStars(currentRating);
-    });
-  }
-  
-  // Fonction pour mettre en évidence les étoiles lors du survol
-  function highlightStars(rating: number) {
-    ratingLabels.forEach((label, index) => {
-      const star = label.querySelector('.star-icon');
-      const labelRating = 5 - index; // La valeur de cette étoile (5, 4, 3, 2, 1)
-      console.log("index " , index);
-      console.log("labelRating " , labelRating);
-      console.log("rating dd " , rating);
-      if (star) {
-        // Si la valeur de l'étoile est inférieure ou égale à la note, colorier en jaune
-        if(labelRating >= rating) {
-          star.classList.remove('text-gray-300');
-          star.classList.add('text-yellow-400');
-        } else {
-          star.classList.add('text-gray-300');
-          star.classList.remove('text-yellow-400');
-        }
-      }
-    });
+    }
+  } catch {
+    /* données produit illisibles : on n'envoie rien */
   }
 
-  // Fonction pour mettre à jour les étoiles de façon permanente
-  function updateStars(rating: number) {
-    currentRating = rating;
-    highlightStars(rating);
+  /* -------------------------- Avis client -------------------------- */
+  const reviewForm = document.getElementById('review-form') as HTMLFormElement | null;
 
-    console.log('ratingInputs  ', ratingInputs)
-    
-    // Mise à jour des inputs radio
-    /*ratingInputs.forEach((input: Element) => {
-      const inputEl = input as HTMLInputElement;
-      if (parseInt(inputEl.value) === rating) {
-        inputEl.checked = true;
-      } else {
-        inputEl.checked = false;
-      }
-      inputEl.checked = true;
+  reviewForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
 
-    });*/
+    const submit = reviewForm.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const submitText = submit.querySelector('.submit-text') as HTMLElement;
+    const loadingText = submit.querySelector('.loading-text') as HTMLElement;
 
-        console.log('after ratingInputs  ', ratingInputs)
-
-  }
-  
-  
-  // Initialiser le système d'évaluation
-  initRatingSystem();
-
-  // Review Form
-  const reviewForm = document.getElementById('review-form');
-
-  reviewForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const submitButton = e.target.querySelector('button[type="submit"]') as HTMLButtonElement;
-    const submitText = submitButton.querySelector('.submit-text') as HTMLElement;
-    const loadingText = submitButton.querySelector('.loading-text') as HTMLElement;
-
-    // Désactive le bouton et affiche l'état de chargement
-    submitButton.disabled = true;
+    submit.disabled = true;
     submitText.classList.add('hidden');
     loadingText.classList.remove('hidden');
+    loadingText.classList.add('flex');
 
-    const formData = new FormData(e.target as HTMLFormElement);
-
-    const data = {
-      productId: formData.get('productId'),
-      productName: formData.get('productName'),
-      name: formData.get('name'),
-      rating: parseInt(formData.get('rating') as string),
-      comment: formData.get('comment')
-    };
+    const formData = new FormData(reviewForm);
 
     try {
       const response = await fetch('/api/submit-review', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: formData.get('productId'),
+          productName: formData.get('productName'),
+          name: formData.get('name'),
+          rating: parseInt(formData.get('rating') as string, 10),
+          comment: formData.get('comment'),
+        }),
       });
 
-      if (response.ok) {
-        Toastify({
-          text: "Merci pour votre avis !",
-          duration: 3000,
-          gravity: "top",
-          position: "right",
-          close: true,
-          className: "toastify",
-        }).showToast();
-        
-        (e.target as HTMLFormElement).reset();
-        currentRating = 0; // Réinitialiser la notation actuelle
-        updateStars(0); // Réinitialiser l'affichage des étoiles
-      } else {
-        throw new Error('Erreur lors de l\'envoi de l\'avis');
-      }
-    } catch (error) {
-      Toastify({
-        text: "Une erreur est survenue. Veuillez réessayer plus tard.",
-        duration: 3000,
-        gravity: "top",
-        position: "right",
-        close: true,
-        className: "toastify",
-        style: {
-          background: "linear-gradient(to right, #ff0000, #ff5555)",
-        }
-      }).showToast();
-     // console.error('Error:', error);
+      if (!response.ok) throw new Error('Envoi impossible');
+
+      toastSuccess('Merci pour votre avis !');
+      reviewForm.reset();
+    } catch {
+      toastError('Une erreur est survenue. Veuillez réessayer plus tard.');
     } finally {
-      // Réactive le bouton et restaure son état initial
-      submitButton.disabled = false;
+      submit.disabled = false;
       submitText.classList.remove('hidden');
       loadingText.classList.add('hidden');
+      loadingText.classList.remove('flex');
     }
   });
-
-  // Cart functionality
-  const addToCartButton = document.querySelector('.add-to-cart');
-  const cartCount = document.getElementById('cart-count');
-
-  // Meta Pixel — vue de la fiche produit
-  const viewedProduct = JSON.parse(addToCartButton?.getAttribute('data-product') || '{}');
-  if (viewedProduct.id) {
-    window.fbq?.('track', 'ViewContent', {
-      content_ids: [viewedProduct.id],
-      content_name: viewedProduct.name,
-      content_type: 'product',
-      content_category: viewedProduct.category,
-      value: viewedProduct.price,
-      currency: 'XOF'
-    });
-  }
-
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    if (cartCount) {
-      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
-    }
-  }
-
-  addToCartButton?.addEventListener('click', () => {
-    const productData = JSON.parse(addToCartButton.getAttribute('data-product') || '{}');
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-
-    const existingItem = cart.find(item => item.id === productData.id);
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({ ...productData, quantity: 1 });
-    }
-
-    localStorage.setItem('cart', JSON.stringify(cart));
-    updateCartCount();
-
-    // Meta Pixel — ajout au panier
-    window.fbq?.('track', 'AddToCart', {
-      content_ids: [productData.id],
-      content_name: productData.name,
-      content_type: 'product',
-      content_category: productData.category,
-      value: productData.price,
-      currency: 'XOF'
-    });
-
-    // Show notification
-    Toastify({
-      text: "Produit " + productData.name + " ajouté au panier !",
-      duration: 3000,
-      gravity: "top",
-      position: "right",
-      close: true,
-      className: "toastify",
-    }).showToast();
-  });
-
-  // Initialize cart count
-  updateCartCount();
 </script>

@@ -4,96 +4,90 @@ import CartIcon from './icons/CartIcon.astro';
 const currentPath = Astro.url.pathname;
 
 function isActive(path: string) {
-  if (path === '/') {
-    return currentPath === path;
-  }
+  if (path === '/') return currentPath === path;
   return currentPath.startsWith(path);
 }
+
+const links = [
+  { href: '/', label: 'Accueil' },
+  { href: '/products', label: 'Nos Produits' },
+  { href: '/about', label: 'À Propos' },
+  { href: '/contact', label: 'Contact' },
+];
 ---
 
-<header class="bg-white shadow-sm sticky top-0 z-50">
-  <nav class="container mx-auto px-5 sm:px-6 py-4">
-    <div class="flex items-center justify-between">
-      <a href="/" class="text-2xl font-bold text-primary">Sup Délices</a>
-      
-      <div class="hidden md:flex items-center space-x-8">
-        <a 
-          href="/" 
-          class={`text-gray-700 hover:text-primary border-b-2 transition-colors ${isActive('/') ? 'border-primary text-primary' : 'border-transparent'}`}
+<header class="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
+  <nav class="container mx-auto flex items-center justify-between gap-5 px-5 py-3 sm:px-6" aria-label="Navigation principale">
+    <a href="/" class="shrink-0 font-display text-2xl font-extrabold leading-none text-primary sm:text-[27px]">
+      Sup Délices<span class="ml-2 align-[2px] font-sans text-[9.5px] font-semibold uppercase tracking-[0.16em] text-taupe">par Pralav</span>
+    </a>
+
+    <div class="hidden items-center gap-7 md:flex">
+      {links.map(link => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'border-b-2 pb-0.5 text-[15px] font-semibold transition-colors hover:text-primary',
+            isActive(link.href) ? 'border-primary text-primary' : 'border-transparent text-ink',
+          ]}
         >
-          Accueil
+          {link.label}
         </a>
-        <a 
-          href="/products" 
-          class={`text-gray-700 hover:text-primary border-b-2 transition-colors ${isActive('/products') ? 'border-primary text-primary' : 'border-transparent'}`}
-        >
-          Nos Produits
-        </a>
-        <a 
-          href="/about" 
-          class={`text-gray-700 hover:text-primary border-b-2 transition-colors ${isActive('/about') ? 'border-primary text-primary' : 'border-transparent'}`}
-        >
-          À Propos
-        </a>
-        <a 
-          href="/contact" 
-          class={`text-gray-700 hover:text-primary border-b-2 transition-colors ${isActive('/contact') ? 'border-primary text-primary' : 'border-transparent'}`}
-        >
-          Contact
-        </a>
-      </div>
-      
-      <div class="flex items-center space-x-4">
-        <a href="/cart" class="relative">
-          <CartIcon />
-          <span id="cart-count" class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
-        </a>
-        
-        <button class="md:hidden" id="menu-toggle">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
+      ))}
     </div>
-    
-    <!-- Mobile menu -->
-    <div class="md:hidden hidden" id="mobile-menu">
-      <div class="px-2 pt-2 pb-3 space-y-1">
-        <a 
-          href="/" 
-          class={`block px-3 py-2 rounded-md ${isActive('/') ? 'bg-primary/10 text-primary' : 'text-gray-700 hover:text-primary'}`}
-        >
-          Accueil
-        </a>
-        <a 
-          href="/products" 
-          class={`block px-3 py-2 rounded-md ${isActive('/products') ? 'bg-primary/10 text-primary' : 'text-gray-700 hover:text-primary'}`}
-        >
-          Nos Produits
-        </a>
-        <a 
-          href="/about" 
-          class={`block px-3 py-2 rounded-md ${isActive('/about') ? 'bg-primary/10 text-primary' : 'text-gray-700 hover:text-primary'}`}
-        >
-          À Propos
-        </a>
-        <a 
-          href="/contact" 
-          class={`block px-3 py-2 rounded-md ${isActive('/contact') ? 'bg-primary/10 text-primary' : 'text-gray-700 hover:text-primary'}`}
-        >
-          Contact
-        </a>
-      </div>
+
+    <div class="flex items-center gap-1">
+      <a href="/cart" class="relative p-2 text-ink hover:text-primary">
+        <span class="sr-only">Panier</span>
+        <CartIcon />
+        <span
+          id="cart-count"
+          class="absolute right-0 top-0 hidden h-[18px] min-w-[18px] items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-white"
+        >0</span>
+      </a>
+
+      <button
+        type="button"
+        class="p-2 text-ink md:hidden"
+        id="menu-toggle"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <span class="sr-only" id="menu-toggle-label">Ouvrir le menu</span>
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
   </nav>
+
+  <div class="hidden border-t border-line md:hidden" id="mobile-menu">
+    <div class="container mx-auto flex flex-col gap-1 px-5 py-3 sm:px-6">
+      {links.map(link => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-3 py-2.5 font-semibold',
+            isActive(link.href) ? 'bg-primary/10 text-primary' : 'text-ink hover:bg-black/5',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </div>
 </header>
 
 <script>
-  const menuToggle = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
-  menuToggle?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const label = document.getElementById('menu-toggle-label');
+
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Fermer le menu' : 'Ouvrir le menu';
   });
 </script>

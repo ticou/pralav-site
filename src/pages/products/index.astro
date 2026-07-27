@@ -1,302 +1,103 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-
-
-
-const products = [
-  {
-    id: "sup-bachi-chapelet",
-    name: "Sup Bachi Chapelet",
-    description: "Lot de 10 sachets de Sup Bachi",
-    price: 900,
-    originalPrice: 1000,
-    image: "/images/bachi1.webp",
-    category: "Couscous"
-  },
-  {
-    id: "sup-bachi-paquet",
-    name: "Sup Bachi Paquet",
-    description: "Paquet de 12 chapelets (120 sachets)",
-    price: 10000,
-    originalPrice: 12000,
-    image: "/images/bachi1.webp",
-    category: "Couscous"
-  },
-  {
-    id: "sup-cereale-chapelet",
-    name: "Sup Céréale Chapelet",
-    description: "Lot de 10 sachets de Sup Céréale",
-    price: 900,
-    originalPrice: 1000,
-    image: "/images/cereale1.webp",
-    category: "Céréales"
-  },
-  {
-    id: "sup-cereale-paquet",
-    name: "Sup Céréale Paquet",
-    description: "Paquet de 12 chapelets (120 sachets)",
-    price: 10000,
-    originalPrice: 12000,
-    image: "/images/cereale1.webp",
-    category: "Céréales"
-  },
-  {
-    id: "sup-the-carton",
-    name: "Sup Thé Carton",
-    description: "Carton de 25 sachets",
-    price: 500,
-    originalPrice: 625,
-    image: "/images/the1.webp",
-    category: "Boissons"
-  },
-  {
-    id: "sup-couscous-paquet",
-    name: "Sup Couscous Paquet",
-    description: "Paquet de 50 sachets",
-    price: 2000,
-    originalPrice: 2500,
-    image: "/images/couscous1.webp",
-    category: "Couscous"
-  }
-];
-
-const categories = [...new Set(products.map(p => p.category))];
+import ProductCard from '../../components/ProductCard.astro';
+import Reassurance from '../../components/Reassurance.astro';
+import { products, categories } from '../../data/products';
 ---
 
-<Layout title="Nos Produits">
-  <div class="container mx-auto px-5 sm:px-6 py-12">
-    <h1 class="text-4xl font-bold mb-8">Nos Produits</h1>
+<Layout
+  title="Nos Produits"
+  description="Découvrez toute la gamme Sup Délices : couscous de mil Sup Bachi, couscous de maïs, céréales et thé. 100% naturels, fabriqués en Côte d'Ivoire, livrés à Abidjan."
+>
+  <div class="container mx-auto px-5 py-10 sm:px-6 md:py-14">
+    <h1 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">
+      Nos produits
+    </h1>
+    <p class="mt-3 max-w-[52ch] text-base text-taupe sm:text-lg">
+      Couscous, céréales et thé — 100&nbsp;% naturels, sans additifs ni conservateurs.
+    </p>
 
-    <!-- Categories -->
-    <div class="flex flex-wrap gap-4 mb-8">
-      <button 
-        class="category-btn active bg-primary text-white px-4 py-2 rounded-lg"
+    <!-- Filtres par catégorie -->
+    <div class="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+      <button
+        type="button"
+        class="category-btn is-active rounded-lg border border-line px-4 py-2 text-[15px] font-semibold transition-colors"
         data-category="all"
+        aria-pressed="true"
       >
         Tous
       </button>
-      {categories.map(category => (
-        <button 
-          class="category-btn bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg"
+      {categories.map((category) => (
+        <button
+          type="button"
+          class="category-btn rounded-lg border border-line px-4 py-2 text-[15px] font-semibold transition-colors"
           data-category={category}
+          aria-pressed="false"
         >
           {category}
         </button>
       ))}
     </div>
 
-    <!-- Products Grid -->
-     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {products.map(product => (
-        
-        <a 
-          href={`/products/${product.id}`}
-          class="product-card group bg-white rounded-lg shadow-md overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-          data-category={product.category}
-          data-product-id={product.id}
-        >
-          <div class="relative">
-            <img
-              src={product.image}
-              alt={product.name}
-              width="1080"
-              height="1080"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-300"
-            />
-            <div class="absolute top-4 right-4">
-              <div class="bg-accent text-accent-ink px-3 py-1 rounded-md text-sm font-bold">
-                -{Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}%
-              </div>
-            </div>
-          </div>
-          <div class="p-6">
-            <div class="mb-4">
-              <h2 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{product.name}</h2>
-              <p class="text-gray-600">{product.description}</p>
-            </div>
-            <div class="mb-4">
-              <span class="text-gray-500 line-through text-sm">{product.originalPrice.toLocaleString()} FCFA</span>
-            </div>
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <span class="text-2xl font-bold text-primary">{product.price.toLocaleString()} FCFA</span>
-              </div>
-              
-              <span class="text-sm text-green-600 font-medium">
-                Économisez {(product.originalPrice - product.price).toLocaleString()} FCFA
-              </span>
-            </div>
-            <div class="flex items-center justify-between">
-             
-              <button 
-                class="add-to-cart w-full bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-dark transition-colors flex items-center justify-center space-x-2"
-                data-product={JSON.stringify(product)}
-              >
-                <span>Ajouter au panier</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </a>
+    <!-- Grille produits -->
+    <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+      {products.map((product, index) => (
+        <ProductCard product={product} headingLevel="h2" eager={index < 3} />
       ))}
     </div>
-   </div>
+
+    <p id="no-result" class="hidden py-12 text-center text-taupe">
+      Aucun produit dans cette catégorie.
+    </p>
+
+    <div class="mt-12">
+      <Reassurance variant="inline" />
+    </div>
+  </div>
 </Layout>
 
-<script>
-  // Category filtering
-  const categoryButtons = document.querySelectorAll('.category-btn');
-  const productCards = document.querySelectorAll('.product-card');
-
-  categoryButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      // Update active button
-      categoryButtons.forEach(btn => btn.classList.remove('active', 'bg-primary', 'text-white'));
-      button.classList.add('active', 'bg-primary', 'text-white');
-
-      const category = button.getAttribute('data-category');
-
-      productCards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-
-  // Cart functionality
-  const addToCartButtons = document.querySelectorAll('.add-to-cart');
-  const cartCount = document.getElementById('cart-count');
-
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    if (cartCount) {
-      cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0).toString();
-    }
-  }
-
-  function updateProductCard(productId: string) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const cartItem = cart.find(item => item.id === productId);
-    const productCard = document.querySelector(`[data-product-id="${productId}"]`);
-    
-    if (!productCard) return;
-
-    const quantityControls = productCard.querySelector('.quantity-controls');
-    const addToCartButton = productCard.querySelector('.add-to-cart');
-    const quantitySpan = productCard.querySelector('.quantity');
-
-    /*
-    if (cartItem) {
-      if (quantityControls) quantityControls.classList.remove('hidden');
-      if (addToCartButton) addToCartButton.classList.add('hidden');
-      if (quantitySpan) quantitySpan.textContent = cartItem.quantity.toString();
-    } else {
-      if (quantityControls) quantityControls.classList.add('hidden');
-      if (addToCartButton) addToCartButton.classList.remove('hidden');
-    }
-    */
-  }
-
-  function updateAllProductCards() {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    cart.forEach(item => updateProductCard(item.id));
-  }
-
-  function updateQuantity(productId: string, change: number) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const item = cart.find(item => item.id === productId);
-    
-    if (item) {
-      item.quantity = Math.max(0, item.quantity + change);
-      if (item.quantity === 0) {
-        const newCart = cart.filter(i => i.id !== productId);
-        localStorage.setItem('cart', JSON.stringify(newCart));
-      } else {
-        localStorage.setItem('cart', JSON.stringify(cart));
-      }
-      updateCartCount();
-      updateProductCard(productId);
-    }
-  }
-
-  // Initialize product cards
-  document.querySelectorAll('.product-card').forEach(card => {
-    const productId = card.getAttribute('data-product-id');
-    if (!productId) return;
-
-    const decreaseBtn = card.querySelector('.decrease-btn');
-    const increaseBtn = card.querySelector('.increase-btn');
-
-    decreaseBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      updateQuantity(productId, -1);
-    });
-
-    increaseBtn?.addEventListener('click', (e) => {
-      e.preventDefault();
-      updateQuantity(productId, 1);
-    });
-  });
-
-  addToCartButtons.forEach(button => {
-    button.addEventListener('click', (e) => {
-      e.preventDefault();
-      const product = JSON.parse(button.getAttribute('data-product') || '{}');
-      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-
-      const existingItem = cart.find(item => item.id === product.id);
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        cart.push({ ...product, quantity: 1 });
-      }
-
-      localStorage.setItem('cart', JSON.stringify(cart));
-      updateCartCount();
-      updateProductCard(product.id);
-
-      // Show toast notification
-      Toastify({
-        text: "Produit " + product.name + " ajouté au panier !",
-        duration: 3000,
-        gravity: "top",
-        position: "right",
-        close: true,
-        className: "toastify",
-      }).showToast();
-    });
-  });
-
-  // Initialize cart count and product cards
-  updateCartCount();
-  updateAllProductCards();
-
-  // Update cart count when storage changes
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'cart') {
-      updateCartCount();
-      updateAllProductCards();
-    }
-  });
-</script>
-
 <style>
-  .category-btn.active {
-    @apply bg-primary text-white;
+  .category-btn {
+    background-color: theme('colors.white');
+    color: theme('colors.ink');
   }
-
-  .product-actions {
-    @apply flex items-center space-x-2;
+  .category-btn:hover {
+    border-color: theme('colors.taupe');
   }
-
-  .quantity-controls {
-    @apply flex items-center;
+  .category-btn.is-active {
+    background-color: theme('colors.primary');
+    border-color: theme('colors.primary');
+    color: theme('colors.white');
   }
 </style>
+
+<script>
+  import { initCart } from '../../lib/cart';
+
+  initCart();
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.product-card');
+  const emptyState = document.getElementById('no-result');
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.category;
+
+      buttons.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+
+      emptyState?.classList.toggle('hidden', visible > 0);
+    });
+  });
+</script>

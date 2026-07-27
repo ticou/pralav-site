@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
 
 interface Props {
   title: string;
@@ -59,7 +60,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://connect.facebook.net">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chargé ici (et non en fin de body) pour éviter un flash de toast non stylé. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     
     <!-- Meta Pixel Code -->
     <script is:inline>
@@ -117,8 +121,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <WhatsAppFab />
     <script is:inline src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
   </body>
 </html>
 
@@ -135,9 +139,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     background-color: #FCFAF6;
   }
 
-  /* Toast de succès : vert. Les toasts d'erreur passent un `style.background` inline
-     qui prend le dessus sur cette règle. */
-  .toastify {
+  /* Toast de succès : vert.
+     Classe doublée à dessein : la feuille de style de Toastify est servie par un
+     CDN et définit aussi `.toastify`. À spécificité égale, c'est l'ordre de
+     chargement qui tranche — donc on monte la spécificité pour gagner à coup sûr.
+     Les toasts d'erreur passent un `style.background` inline, qui prime encore. */
+  .toastify.toastify {
     background: #1E8A54;
     border-radius: 10px;
     font-family: 'Inter', sans-serif;
