@@ -38,7 +38,9 @@ const links = [
     </div>
 
     <div class="flex items-center gap-1">
-      <a href="/cart" class="relative p-2 text-ink hover:text-primary">
+      <!-- Reste un lien : sans JavaScript il mène au panier. Le script
+           intercepte le clic pour ouvrir le mini-panier à la place. -->
+      <a href="/cart" data-cart-open class="relative p-2 text-ink hover:text-primary">
         <span class="sr-only">Panier</span>
         <CartIcon />
         <span

@@ -8,6 +8,7 @@ import GrainMotif from '../components/GrainMotif.astro';
 import FocalImage from '../components/FocalImage.astro';
 import Avatar from '../components/Avatar.astro';
 import PackComparison from '../components/PackComparison.astro';
+import { responsive, smallest } from '../lib/images';
 import { site } from '../data/site';
 import {
   featuredProducts,
@@ -31,6 +32,10 @@ const bachiPaquet = getProduct('sup-bachi-paquet')!;
  * le cordon rouge du badge commence à x≈705, la mention du bas à y≈960.
  */
 const HERO_CROP = { x: 170, y: 210, width: 530, height: 680 };
+
+/* Le recadrage étant exprimé en pourcentages, il s'applique identiquement à
+   chaque variante de largeur : le srcset est donc utilisable tel quel. */
+const heroImage = responsive('/images/bachi1.webp', '(min-width: 1024px) 42vw, 92vw');
 
 const partners = [
   { name: 'SOCOCE', logo: '/images/sococe.webp' },
@@ -184,6 +189,8 @@ const localBusinessJsonLd = {
           <div class="relative mx-auto w-full max-w-[400px] lg:max-w-none">
             <FocalImage
               src="/images/bachi1.webp"
+              srcset={heroImage.srcset}
+              sizes="(min-width: 1024px) 42vw, 92vw"
               alt="Sachet de Sup Bachi, couscous de mil, posé avec des épis de mil"
               width={1080}
               height={1080}
@@ -314,7 +321,7 @@ const localBusinessJsonLd = {
       <p class="eyebrow">Déjà en rayon chez</p>
       {partners.map((partner) => (
         <img
-          src={partner.logo}
+          src={smallest(partner.logo)}
           alt={partner.name}
           height="52"
           loading="lazy"

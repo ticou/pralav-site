@@ -3,19 +3,23 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import CartDrawer from '../components/CartDrawer.astro';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
   type?: string;
+  /** Pages sans intérêt pour la recherche : confirmation de commande, etc. */
+  noindex?: boolean;
 }
 
-const { 
-  title, 
-  description = "Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire.", 
+const {
+  title,
+  description = "Sup Délices - Suite de produit de PRALAV Produits Alimentaires Africains Valorisés. Découvrez nos produits naturels et authentiques fabriqués en Côte d'Ivoire.",
   image = "/images/all2.jpeg",
-  type = "website"
+  type = "website",
+  noindex = false
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -38,7 +42,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Keywords and additional meta -->
     <meta name="keywords" content="PRALAV, Sup Délices, SupDélices, produits africains, couscous, thé, céréales, Côte d'Ivoire, naturel, authentique, sup bachi, sup couscous, sup céréale, sup thé" />
     <meta name="author" content="PRALAV, Sup Délices" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
@@ -117,5 +121,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <WhatsAppFab />
+    <CartDrawer />
   </body>
 </html>

@@ -23,6 +23,9 @@ interface Props {
   class?: string;
   loading?: 'eager' | 'lazy';
   fetchpriority?: 'high' | 'auto';
+  /** Variantes de largeur. Le recadrage est en pourcentages, donc il suit. */
+  srcset?: string;
+  sizes?: string;
 }
 
 const {
@@ -34,6 +37,8 @@ const {
   class: className = '',
   loading = 'lazy',
   fetchpriority = 'auto',
+  srcset,
+  sizes,
 } = Astro.props;
 
 const pct = (value: number) => `${(value * 100).toFixed(4)}%`;
@@ -53,6 +58,8 @@ const style = [
 >
   <img
     src={src}
+    srcset={srcset}
+    sizes={sizes}
     alt={alt}
     width={width}
     height={height}

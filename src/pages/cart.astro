@@ -15,7 +15,9 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
   title="Panier"
   description="Finalisez votre commande de produits PRALAV, Sup Délices en toute simplicité. Livraison rapide dans toute la ville d'Abidjan à seulement 1000 FCFA et service client disponible. Profitez de la livraison gratuite à partir de 15 000 FCFA d'achat."
 >
-  <div class="container-page section">
+  <!-- `pb-28` sur mobile : réserve la place de la barre fixe, sinon elle
+       recouvrirait le bas du formulaire. -->
+  <div class="container-page section pb-28 lg:pb-12">
     <h1 class="h1">Votre panier</h1>
 
     <div class="mt-7 grid gap-6 lg:grid-cols-3 lg:gap-8">
@@ -136,7 +138,41 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
       </div>
     </div>
   </div>
+
+  <!-- ================== Barre d'action fixe (mobile) ================== -->
+  <!--
+    Sur mobile, le bouton « Commander » se trouve après quatre champs : il
+    fallait dérouler toute la page pour savoir combien on paie. Cette barre
+    garde le total et l'action à portée de pouce. `requestSubmit()` déclenche
+    la validation native — le navigateur amène lui-même au champ fautif.
+  -->
+  <div
+    id="sticky-checkout"
+    class="fixed inset-x-0 bottom-0 z-40 hidden border-t border-line bg-white/95 px-5 py-3 backdrop-blur lg:!hidden"
+  >
+    <div class="flex items-center gap-4">
+      <p class="leading-tight">
+        <span class="block text-caption text-taupe">Total</span>
+        <span id="sticky-total" class="font-display text-lg font-extrabold tabular-nums text-ink">
+          0 FCFA
+        </span>
+      </p>
+      <button type="button" id="sticky-submit" class="btn btn-md btn-primary flex-1">
+        Commander
+      </button>
+    </div>
+  </div>
 </Layout>
+
+<style is:global>
+  /* Le bouton WhatsApp flottant se cognerait à la barre fixe : on le remonte,
+     uniquement sur cette page et uniquement là où la barre existe. */
+  @media (max-width: 1023px) {
+    body:has(#sticky-checkout:not(.hidden)) .wa-fab {
+      bottom: 5.75rem;
+    }
+  }
+</style>
 
 <script>
   import {
@@ -146,10 +182,10 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
     removeFromCart,
     clearCart,
     updateCartBadge,
-    toastSuccess,
     toastError,
     CART_CHANGED,
   } from '../lib/cart';
+  import { makeOrderReference, saveOrder } from '../lib/order';
 
   const DELIVERY_FEE = 1000;
   const FREE_DELIVERY_THRESHOLD = 15000;
@@ -164,6 +200,9 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
   const barText = document.getElementById('free-delivery-text')!;
   const barFill = document.getElementById('free-delivery-progress')!;
   const submitButton = document.getElementById('checkout-submit') as HTMLButtonElement;
+  const stickyBar = document.getElementById('sticky-checkout')!;
+  const stickyTotal = document.getElementById('sticky-total')!;
+  const stickySubmit = document.getElementById('sticky-submit') as HTMLButtonElement;
 
   /** Frais de la commune choisie, avant application de la gratuité. */
   function selectedCommuneFee(): number {
@@ -256,8 +295,12 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
     document.getElementById('subtotal')!.textContent = money(subtotal);
     document.getElementById('delivery-fee')!.textContent = free ? 'Offerte' : money(fee);
     document.getElementById('total')!.textContent = money(subtotal + fee);
+    stickyTotal.textContent = money(subtotal + fee);
 
     communeFreeNote.classList.toggle('hidden', !free);
+
+    /* La barre n'a pas lieu d'être quand le panier est vide. */
+    stickyBar.classList.toggle('hidden', getCart().length === 0);
   }
 
   function render() {
@@ -282,6 +325,11 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
   window.addEventListener(CART_CHANGED, render);
   render();
 
+  stickySubmit.addEventListener('click', () => {
+    document.getElementById('checkout-form')?.scrollIntoView({ block: 'center' });
+    (document.getElementById('checkout-form') as HTMLFormElement | null)?.requestSubmit();
+  });
+
   /* --------------------------- Commande --------------------------- */
   const form = document.getElementById('checkout-form') as HTMLFormElement;
 
@@ -302,6 +350,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
     const loadingText = submitButton.querySelector('.loading-text') as HTMLElement;
 
     submitButton.disabled = true;
+    stickySubmit.disabled = true;
     submitText.classList.add('hidden');
     loadingText.classList.remove('hidden');
     loadingText.classList.add('flex');
@@ -323,7 +372,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
       total: subtotal + fee,
     };
 
-    const pixelPayload = {
+    window.fbq?.('track', 'InitiateCheckout', {
       content_ids: cart.map((item) => item.id),
       contents: cart.map((item) => ({
         id: item.id,
@@ -334,9 +383,7 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
       num_items: cart.reduce((total, item) => total + item.quantity, 0),
       value: orderData.total,
       currency: 'XOF',
-    };
-
-    window.fbq?.('track', 'InitiateCheckout', pixelPayload);
+    });
 
     try {
       const response = await fetch('/api/submit-order', {
@@ -347,15 +394,27 @@ communes.push({ nom: 'Autres (à préciser)', frais: DELIVERY_FEE * 2 });
 
       if (!response.ok) throw new Error('Envoi impossible');
 
-      window.fbq?.('track', 'Purchase', pixelPayload);
-      toastSuccess('Commande envoyée ! Nous vous contactons très vite.');
+      /* Le récapitulatif est mis de côté AVANT de vider le panier : c'est lui
+         que la page de confirmation affichera. Purchase est déclenché là-bas,
+         une fois la confirmation réellement atteinte. */
+      saveOrder({
+        reference: makeOrderReference(),
+        commune: communeSelect.value,
+        items: cart,
+        subtotal,
+        deliveryFee: fee,
+        total: orderData.total,
+      });
+
       form.reset();
       clearCart();
-      render();
+      window.location.href = '/commande-confirmee';
+      return;
     } catch {
       toastError('Une erreur est survenue. Veuillez réessayer plus tard.');
     } finally {
       submitButton.disabled = getCart().length === 0;
+      stickySubmit.disabled = false;
       submitText.classList.remove('hidden');
       loadingText.classList.add('hidden');
       loadingText.classList.remove('flex');

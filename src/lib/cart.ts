@@ -25,6 +25,13 @@ const KEY = 'cart';
 /** Événement émis à chaque mutation, pour que l'UI de la page se resynchronise. */
 export const CART_CHANGED = 'cart:changed';
 
+/**
+ * Émis uniquement lors d'un ajout volontaire — pas quand on change une
+ * quantité. C'est ce qui déclenche l'ouverture du mini-panier : le rouvrir à
+ * chaque « + » alors qu'il est déjà ouvert n'aurait aucun sens.
+ */
+export const CART_ADDED = 'cart:added';
+
 export function getCart(): CartItem[] {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -151,10 +158,12 @@ export function initAddToCartButtons(): void {
       const quantity = Math.max(1, parseInt(input?.value || '1', 10) || 1);
 
       addToCart(product, quantity);
-      toastSuccess(
-        quantity > 1
-          ? `${quantity} × ${product.name} ajoutés au panier`
-          : `${product.name} ajouté au panier`
+
+      /* Pas de toast ici : le mini-panier s'ouvre et montre le résultat, ce
+         qui est un retour plus utile qu'une notification. La page qui n'a pas
+         de mini-panier (le panier lui-même) n'a pas besoin d'être confirmée. */
+      window.dispatchEvent(
+        new CustomEvent(CART_ADDED, { detail: { product, quantity } })
       );
     });
   });

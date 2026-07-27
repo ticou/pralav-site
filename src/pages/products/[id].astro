@@ -4,6 +4,7 @@ import Reassurance from '../../components/Reassurance.astro';
 import StarRating from '../../components/StarRating.astro';
 import WhatsAppIcon from '../../components/icons/WhatsAppIcon.astro';
 import PackComparison from '../../components/PackComparison.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { site } from '../../data/site';
 import {
   products,
@@ -15,6 +16,7 @@ import {
   biggerPack,
   type Product,
 } from '../../data/products';
+import { responsive, smallest } from '../../lib/images';
 
 export function getStaticPaths() {
   return products.map((product) => ({
@@ -36,6 +38,28 @@ const payload = cartPayload(product);
 /* Le grand format du même produit, s'il existe : on le propose plutôt que de
    laisser le visiteur faire lui-même la division. */
 const upsell = biggerPack(product);
+
+/*
+ * Produits similaires. On écarte le produit courant et tout ce que le
+ * comparatif de format montre déjà juste au-dessus — sans quoi la même carte
+ * apparaîtrait deux fois sur la page.
+ *
+ * On complète avec d'autres catégories si la sienne est trop petite : une
+ * fiche produit ne doit pas être un cul-de-sac.
+ */
+const shown = new Set([product.id, ...(upsell ? [upsell.id] : []), ...(product.family ? products.filter((p) => p.family === product.family).map((p) => p.id) : [])]);
+
+const sameCategory = products.filter(
+  (other) => !shown.has(other.id) && other.category === product.category
+);
+const otherCategory = products.filter(
+  (other) => !shown.has(other.id) && other.category !== product.category
+);
+
+const related = [...sameCategory, ...otherCategory].slice(0, 3);
+
+/* Le visuel principal occupe une demi-largeur au-delà du pli tablette. */
+const mainImage = responsive(gallery[0], '(min-width: 768px) 45vw, 92vw');
 
 const productJsonLd = {
   '@context': 'https://schema.org',
@@ -114,12 +138,20 @@ const breadcrumbJsonLd = {
       <!-- ===================== Galerie ===================== -->
       <div class="flex flex-col gap-3">
         <div class="relative overflow-hidden rounded-panel bg-secondary-pale">
+          <!--
+            `srcset` n'est posé qu'au rendu initial : dès que le visiteur
+            change de vue, le script remplace `src` seul. On retire alors
+            `srcset`/`sizes`, sinon le navigateur continuerait de choisir
+            parmi les variantes de la PREMIÈRE image.
+          -->
           <img
             id="main-image"
-            src={gallery[0]}
+            src={mainImage.src}
+            srcset={mainImage.srcset}
+            sizes={mainImage.sizes}
             alt={product.name}
-            width="1080"
-            height="1080"
+            width={mainImage.width}
+            height={mainImage.height}
             fetchpriority="high"
             decoding="async"
             class="aspect-square w-full object-cover"
@@ -163,10 +195,14 @@ const breadcrumbJsonLd = {
                 type="button"
                 class="thumbnail-btn h-20 w-20 shrink-0 overflow-hidden rounded-chip border-2 border-line transition-colors"
                 data-index={index}
+                data-full={image}
               >
                 <span class="sr-only">{`Voir l'image ${index + 1}`}</span>
+                {/* La vignette fait 80 px : elle n'a aucune raison de
+                    télécharger le fichier de 1080. `data-full` conserve le
+                    chemin d'origine pour l'affichage principal. */}
                 <img
-                  src={image}
+                  src={smallest(image)}
                   alt=""
                   width="80"
                   height="80"
@@ -381,6 +417,27 @@ const breadcrumbJsonLd = {
         </form>
       </div>
     </section>
+
+    <!-- ===================== Produits similaires ===================== -->
+    {related.length > 0 && (
+      <section class="mt-14 md:mt-20">
+        <div class="section-head flex flex-wrap items-baseline justify-between gap-4">
+          <h2 class="h2">Vous aimerez aussi</h2>
+          <a href="/products" class="link-action">
+            Tout le catalogue
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          {related.map((item, index) => (
+            <ProductCard product={item} headingLevel="h3" reveal={index} />
+          ))}
+        </div>
+      </section>
+    )}
   </div>
 </Layout>
 
@@ -414,8 +471,10 @@ const breadcrumbJsonLd = {
   /* ---------------------------- Galerie ---------------------------- */
   const mainImage = document.getElementById('main-image') as HTMLImageElement | null;
   const thumbnails = Array.from(document.querySelectorAll<HTMLElement>('.thumbnail-btn'));
+  /* `data-full` et non le `src` de la vignette : celle-ci est volontairement
+     servie en petite taille, l'afficher en grand donnerait une image floue. */
   const sources = thumbnails
-    .map((thumb) => thumb.querySelector('img')?.getAttribute('src'))
+    .map((thumb) => thumb.dataset.full)
     .filter((src): src is string => Boolean(src));
 
   let currentIndex = 0;
@@ -423,6 +482,12 @@ const breadcrumbJsonLd = {
   function showImage(index: number) {
     if (!mainImage || sources.length === 0) return;
     currentIndex = (index + sources.length) % sources.length;
+
+    /* Le srcset rendu côté serveur décrit la première image. Dès qu'on en
+       affiche une autre, il devient faux : on le retire pour que `src` fasse
+       autorité. */
+    mainImage.removeAttribute('srcset');
+    mainImage.removeAttribute('sizes');
     mainImage.src = sources[currentIndex];
     thumbnails.forEach((thumb, i) => {
       thumb.classList.toggle('border-primary', i === currentIndex);

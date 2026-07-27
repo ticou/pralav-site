@@ -3,6 +3,17 @@ import Layout from '../../layouts/Layout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Reassurance from '../../components/Reassurance.astro';
 import { products, categories } from '../../data/products';
+
+/* Compteurs calculés au build : le visiteur sait ce qu'il y a derrière un
+   filtre avant de cliquer, et ne tombe jamais sur une grille vide. */
+const filters = [
+  { value: 'all', label: 'Tous', count: products.length },
+  ...categories.map((category) => ({
+    value: category,
+    label: category,
+    count: products.filter((product) => product.category === category).length,
+  })),
+];
 ---
 
 <Layout
@@ -15,27 +26,30 @@ import { products, categories } from '../../data/products';
       Couscous, céréales et thé — 100&nbsp;% naturels, sans additifs ni conservateurs.
     </p>
 
-    <!-- Filtres par catégorie -->
-    <div class="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
-      <button
-        type="button"
-        class="category-btn chip is-active border border-line"
-        data-category="all"
-        aria-pressed="true"
-      >
-        Tous
-      </button>
-      {categories.map((category) => (
-        <button
-          type="button"
-          class="category-btn chip border border-line"
-          data-category={category}
-          aria-pressed="false"
+    <!--
+      Filtres par catégorie.
+      Ce sont des liens, pas des boutons : chaque filtre a sa propre URL, donc
+      il se partage, se met en favori et répond au bouton Retour. Le script
+      intercepte le clic pour filtrer sans recharger, mais la navigation
+      fonctionne telle quelle si le JavaScript ne s'exécute pas.
+    -->
+    <nav class="mt-7 flex flex-wrap gap-2" aria-label="Filtrer par catégorie">
+      {filters.map((filter) => (
+        <a
+          href={filter.value === 'all' ? '/products' : `/products?categorie=${encodeURIComponent(filter.value)}`}
+          class:list={[
+            'category-btn chip border border-line',
+            /* État par défaut sans JavaScript : la grille est complète, donc
+               c'est « Tous » qui est vrai. Le script corrige au chargement. */
+            filter.value === 'all' && 'is-active',
+          ]}
+          data-category={filter.value}
         >
-          {category}
-        </button>
+          {filter.label}
+          <span class="ml-1.5 tabular-nums opacity-60">{filter.count}</span>
+        </a>
       ))}
-    </div>
+    </nav>
 
     <!-- Grille produits -->
     <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -52,6 +66,9 @@ import { products, categories } from '../../data/products';
     <p id="no-result" class="hidden py-12 text-center text-taupe">
       Aucun produit dans cette catégorie.
     </p>
+
+    <!-- Le nombre de résultats est annoncé aux lecteurs d'écran après filtrage. -->
+    <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
 
     <div class="mt-12">
       <Reassurance variant="inline" />
@@ -81,28 +98,56 @@ import { products, categories } from '../../data/products';
   initCart();
   initReveal();
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.category-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.product-card');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.category-btn'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.product-card'));
   const emptyState = document.getElementById('no-result');
+  const status = document.getElementById('filter-status');
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const category = button.dataset.category;
+  /** Applique un filtre à la grille. Ne touche jamais à l'URL : c'est l'appelant qui décide. */
+  function applyFilter(category: string) {
+    links.forEach((link) => {
+      const active = link.dataset.category === category;
+      link.classList.toggle('is-active', active);
+      /* `aria-current` et non `aria-pressed` : ce sont des liens de navigation,
+         pas des interrupteurs. */
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
 
-      buttons.forEach((other) => {
-        const active = other === button;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
 
-      let visible = 0;
-      cards.forEach((card) => {
-        const match = category === 'all' || card.dataset.category === category;
-        card.classList.toggle('hidden', !match);
-        if (match) visible++;
-      });
+    emptyState?.classList.toggle('hidden', visible > 0);
+    if (status) {
+      status.textContent =
+        visible > 1 ? `${visible} produits affichés` : `${visible} produit affiché`;
+    }
+  }
 
-      emptyState?.classList.toggle('hidden', visible > 0);
+  /** Catégorie demandée par l'URL, validée contre les filtres réellement présents. */
+  function categoryFromUrl(): string {
+    const asked = new URL(window.location.href).searchParams.get('categorie');
+    if (!asked) return 'all';
+    return links.some((link) => link.dataset.category === asked) ? asked : 'all';
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+
+      const category = link.dataset.category || 'all';
+      /* `pushState` : le bouton Retour du navigateur défait le filtre. */
+      history.pushState({ category }, '', link.href);
+      applyFilter(category);
     });
   });
+
+  window.addEventListener('popstate', () => applyFilter(categoryFromUrl()));
+
+  applyFilter(categoryFromUrl());
 </script>

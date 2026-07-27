@@ -1,0 +1,175 @@
+---
+/**
+ * Confirmation de commande.
+ *
+ * Avant, valider une commande vidait le panier et affichait un toast de trois
+ * secondes : aucune trace de ce qu'on venait de commander, aucun numéro à
+ * rappeler, et un événement Purchase tiré depuis une page qu'on quittait
+ * aussitôt. Cette page donne un récapitulatif durable et un point d'appui
+ * pour le suivi.
+ *
+ * Le récapitulatif transite par `sessionStorage` : il ne survit pas à la
+ * fermeture de l'onglet, ne part jamais dans l'URL, et reste lisible si le
+ * client actualise la page.
+ */
+import Layout from '../layouts/Layout.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import GrainMotif from '../components/GrainMotif.astro';
+import { site } from '../data/site';
+---
+
+<!-- `noindex` : une confirmation n'a rien à faire dans les résultats de recherche. -->
+<Layout
+  title="Commande confirmée"
+  description="Votre commande Sup Délices a bien été enregistrée. Nous vous contactons pour confirmer la livraison."
+  noindex
+>
+  <section class="relative overflow-hidden section">
+    <GrainMotif variant="field" class="text-success/[0.06]" />
+
+    <div class="container-page relative">
+      <div class="mx-auto max-w-2xl">
+        <span class="flex h-14 w-14 items-center justify-center rounded-full bg-success-pale text-success">
+          <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+
+        <h1 class="h1 mt-5">Commande enregistrée</h1>
+        <p class="mt-4 text-base text-taupe sm:text-lg">
+          Merci ! Nous vous appelons très vite pour confirmer la livraison.
+          Le paiement se fait à la réception, en espèces ou par Mobile Money.
+        </p>
+
+        <!-- Récapitulatif, rempli au chargement depuis sessionStorage. -->
+        <div id="order-recap" class="panel mt-8 hidden">
+          <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
+            <p>
+              <span class="eyebrow block">Référence</span>
+              <span id="order-ref" class="font-display text-xl font-bold tabular-nums text-ink"></span>
+            </p>
+            <p class="text-body text-taupe">
+              Livraison à <span id="order-commune" class="font-semibold text-ink"></span>
+            </p>
+          </div>
+
+          <ul id="order-items" class="grid gap-3 py-4 text-body"></ul>
+
+          <dl class="grid gap-2 border-t border-line pt-4 text-body">
+            <div class="flex justify-between">
+              <dt class="text-taupe">Sous-total</dt>
+              <dd id="order-subtotal" class="font-semibold tabular-nums text-ink"></dd>
+            </div>
+            <div class="flex justify-between">
+              <dt class="text-taupe">Livraison</dt>
+              <dd id="order-delivery" class="font-semibold tabular-nums text-ink"></dd>
+            </div>
+            <div class="flex justify-between border-t border-line pt-2">
+              <dt class="font-display text-lg font-bold text-ink">Total à payer</dt>
+              <dd id="order-total" class="font-display text-lg font-extrabold tabular-nums text-ink"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Repli : arrivée directe sur l'URL, ou session expirée. -->
+        <p id="order-missing" class="card card-pad mt-8 hidden text-body text-taupe">
+          Le détail de cette commande n'est plus disponible dans ce navigateur.
+          Si vous avez un doute, appelez-nous — nous la retrouvons avec votre numéro.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={site.whatsappMessage}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-lg btn-whatsapp"
+          >
+            <WhatsAppIcon class="h-5 w-5" />
+            Suivre ma commande
+          </a>
+          <a href="/products" class="btn btn-lg btn-outline">Continuer mes achats</a>
+        </div>
+
+        <p class="mt-6 text-body text-taupe">
+          Une question ? <a href={`tel:${site.phone}`} class="font-semibold text-primary hover:underline">{site.phoneDisplay}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { initCart } from '../lib/cart';
+  import { LAST_ORDER_KEY, type StoredOrder } from '../lib/order';
+
+  initCart();
+
+  const money = (amount: number) =>
+    `${amount.toLocaleString('fr-FR').replace(/ | /g, ' ')} FCFA`;
+
+  const recap = document.getElementById('order-recap')!;
+  const missing = document.getElementById('order-missing')!;
+
+  function readOrder(): StoredOrder | null {
+    try {
+      const raw = sessionStorage.getItem(LAST_ORDER_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed?.items) && parsed.items.length ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  const order = readOrder();
+
+  if (!order) {
+    missing.classList.remove('hidden');
+  } else {
+    recap.classList.remove('hidden');
+
+    document.getElementById('order-ref')!.textContent = order.reference;
+    document.getElementById('order-commune')!.textContent = order.commune;
+    document.getElementById('order-subtotal')!.textContent = money(order.subtotal);
+    document.getElementById('order-delivery')!.textContent =
+      order.deliveryFee === 0 ? 'Offerte' : money(order.deliveryFee);
+    document.getElementById('order-total')!.textContent = money(order.total);
+
+    document.getElementById('order-items')!.innerHTML = order.items
+      .map(
+        (item) => `
+        <li class="flex justify-between gap-4">
+          <span class="text-ink">${item.quantity} × ${item.name}</span>
+          <span class="shrink-0 font-semibold tabular-nums text-taupe">
+            ${money(item.price * item.quantity)}
+          </span>
+        </li>`
+      )
+      .join('');
+
+    /*
+     * Purchase est déclenché ici, et non à l'envoi du formulaire : c'est le
+     * seul endroit qui prouve que la commande est bien partie. Le drapeau
+     * empêche un double comptage si le client actualise la page.
+     */
+    if (!order.tracked) {
+      window.fbq?.('track', 'Purchase', {
+        content_ids: order.items.map((item) => item.id),
+        contents: order.items.map((item) => ({
+          id: item.id,
+          quantity: item.quantity,
+          item_price: item.price,
+        })),
+        content_type: 'product',
+        num_items: order.items.reduce((total, item) => total + item.quantity, 0),
+        value: order.total,
+        currency: 'XOF',
+      });
+
+      sessionStorage.setItem(
+        LAST_ORDER_KEY,
+        JSON.stringify({ ...order, tracked: true })
+      );
+    }
+  }
+</script>

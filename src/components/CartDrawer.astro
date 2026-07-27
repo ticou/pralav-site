@@ -1,0 +1,77 @@
+---
+/**
+ * Mini-panier latéral.
+ *
+ * Sans lui, ajouter un produit ne produisait qu'un toast : le visiteur ne
+ * voyait jamais son panier avant de cliquer sur l'icône. Le tiroir s'ouvre à
+ * l'ajout, montre l'état réel, et propose la suite.
+ *
+ * Le balisage est présent dès le rendu (pas injecté en JS) pour que le lecteur
+ * d'écran trouve un dialogue déjà décrit. Il est inerte tant qu'il est fermé :
+ * `hidden` retire le contenu de l'arbre d'accessibilité et empêche le focus
+ * d'y entrer au clavier.
+ */
+import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, formatXOF } from '../data/products';
+---
+
+<div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+  <div
+    data-drawer-backdrop
+    class="absolute inset-0 bg-ink/50 opacity-0 transition-opacity duration-200"
+  ></div>
+
+  <aside
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    class="absolute right-0 top-0 flex h-full w-full max-w-md translate-x-full flex-col bg-cream shadow-lift transition-transform duration-200"
+    data-drawer-panel
+  >
+    <header class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
+      <h2 id="cart-drawer-title" class="h3">Votre panier</h2>
+      <button type="button" class="p-2 text-taupe hover:text-primary" data-drawer-close>
+        <span class="sr-only">Fermer le panier</span>
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- `aria-live` : l'ajout d'un article est annoncé sans voler le focus. -->
+    <div
+      id="cart-drawer-items"
+      class="flex-1 overflow-y-auto px-5 py-4"
+      aria-live="polite"
+      aria-relevant="additions removals"
+    ></div>
+
+    <footer class="border-t border-line bg-white px-5 py-4">
+      <p
+        id="cart-drawer-hint"
+        class="mb-3 hidden rounded-btn bg-success-pale px-3 py-2 text-caption font-semibold text-success"
+      ></p>
+
+      <p class="flex items-baseline justify-between gap-4">
+        <span class="text-body text-taupe">Sous-total</span>
+        <span id="cart-drawer-subtotal" class="font-display text-xl font-extrabold tabular-nums text-ink">
+          {formatXOF(0)}
+        </span>
+      </p>
+      <p class="mt-1 text-caption text-taupe">
+        Livraison {formatXOF(DELIVERY_FEE)} à Abidjan, offerte dès {formatXOF(FREE_DELIVERY_THRESHOLD)}.
+      </p>
+
+      <div class="mt-4 grid gap-2">
+        <a href="/cart" class="btn btn-md btn-primary btn-block">Voir le panier et commander</a>
+        <button type="button" class="btn btn-sm btn-outline btn-block" data-drawer-close>
+          Continuer mes achats
+        </button>
+      </div>
+    </footer>
+  </aside>
+</div>
+
+<script>
+  import { initCartDrawer } from '../lib/cart-drawer';
+  initCartDrawer();
+</script>

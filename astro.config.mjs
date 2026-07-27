@@ -16,7 +16,11 @@ export default defineConfig({
     // classes composants (.btn, .card, .field…).
     tailwind({ applyBaseStyles: false }),
     vue(),
-    sitemap()
+    // La confirmation de commande est en `noindex` : elle n'a pas non plus sa
+    // place dans le sitemap.
+    sitemap({
+      filter: (page) => !page.includes('/commande-confirmee'),
+    })
   ],
   compressHTML: true,
   build: {
