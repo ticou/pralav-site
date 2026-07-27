@@ -1,0 +1,33 @@
+---
+/**
+ * Une garantie : pastille teintée + libellé + précision.
+ *
+ * Extrait dans son propre fichier parce que `Reassurance` le rend depuis deux
+ * branches (bande et encart) : le dupliquer, c'était garantir qu'un jour l'une
+ * des deux dérive de l'autre.
+ */
+interface Props {
+  label: string;
+  detail: string;
+  /** Classes de fond et de texte de la pastille. */
+  tone: string;
+  path: string;
+}
+
+const { label, detail, tone, path } = Astro.props;
+---
+
+<li class="flex items-start gap-3.5">
+  <span
+    class:list={['flex h-10 w-10 shrink-0 items-center justify-center rounded-chip', tone]}
+    aria-hidden="true"
+  >
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d={path} />
+    </svg>
+  </span>
+  <p class="leading-snug">
+    <span class="block text-body font-semibold text-ink">{label}</span>
+    <span class="block text-caption text-taupe">{detail}</span>
+  </p>
+</li>

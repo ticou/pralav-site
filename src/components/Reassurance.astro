@@ -2,27 +2,30 @@
 /**
  * Bandeau de réassurance — V2.
  *
- * Ce qui a changé, et pourquoi :
+ * Deux présentations, une seule liste de garanties :
  *
- *  — Les quatre pictogrammes étaient rouges. Le rouge est la couleur d'action
- *    du site : quatre icônes rouges non cliquables juste sous le bouton
- *    principal lui volaient son pouvoir d'attraction. Chaque garantie porte
- *    désormais la couleur de ce qu'elle promet — le vert pour la gratuité, le
- *    bleu pour le délai, l'ambre pour le naturel.
+ *   band   — carte posée dans la page sur mobile, bande blanche pleine
+ *            largeur à partir de `lg`.
+ *   inline — carte, à toutes les tailles (colonne d'une fiche produit).
  *
- *  — Sur mobile, une seule colonne : quatre lignes empilées, soit une bande
- *    plus haute que le pli. Deux colonnes la ramènent à deux rangées.
+ * Sur mobile, la bande pleine largeur ne servait à rien : sans les quatre
+ * colonnes qui la justifient, elle n'était plus qu'un fond blanc collé aux
+ * bords. La carte, elle, reprend le langage du reste de la page — et les deux
+ * variantes se rejoignent, ce qui rend le composant plus simple qu'avant.
  *
- *  — Les filets verticaux entre colonnes ne séparaient rien que l'espace ne
- *    séparait déjà. Les pastilles teintées donnent le rythme à leur place.
+ * Choix de couleurs : chaque garantie porte la teinte de ce qu'elle promet.
+ * Les pictogrammes étaient tous rouges, or le rouge est la couleur d'action du
+ * site — quatre icônes rouges non cliquables sous le bouton principal lui
+ * volaient son pouvoir d'attraction.
  *
- * La liste est un <ul> : c'est une énumération, les lecteurs d'écran
- * annoncent le nombre de garanties.
+ * La liste est un <ul> : c'est une énumération, les lecteurs d'écran en
+ * annoncent le nombre.
  */
+import ReassuranceItem from './ReassuranceItem.astro';
 import { DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, formatXOF } from '../data/products';
 
 interface Props {
-  /** `band` : bande pleine largeur (accueil). `inline` : encart dans une colonne (fiche produit). */
+  /** `band` : bande pleine largeur (accueil). `inline` : encart dans une colonne. */
   variant?: 'band' | 'inline';
 }
 
@@ -51,56 +54,27 @@ const items = [
     label: '100 % naturel',
     detail: "Mil et maïs de Côte d'Ivoire",
     tone: 'bg-accent-pale text-accent-ink',
-    // Une feuille : nervure comprise, elle reste lisible à 20 px.
+    // Une feuille, nervure comprise : elle reste lisible à 20 px.
     path: 'M20 4C10 4 4 10 4 20c10 0 16-6 16-16zM4 20c4-6 8-10 13-11.5',
   },
 ];
 ---
 
 {variant === 'band' ? (
-  <section class="border-y border-line bg-white" aria-label="Nos garanties">
-    <ul class="container-page grid grid-cols-2 gap-x-5 gap-y-7 py-7 lg:grid-cols-4 lg:gap-6 lg:py-8">
-      {items.map((item) => (
-        <li class="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-3.5">
-          <span
-            class:list={[
-              'flex h-10 w-10 shrink-0 items-center justify-center rounded-chip lg:h-11 lg:w-11',
-              item.tone,
-            ]}
-            aria-hidden="true"
-          >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
-            </svg>
-          </span>
-          <p class="leading-snug">
-            <span class="block text-body font-semibold text-ink">{item.label}</span>
-            <span class="block text-caption text-taupe">{item.detail}</span>
-          </p>
-        </li>
-      ))}
-    </ul>
+  <section class="lg:border-y lg:border-line lg:bg-white" aria-label="Nos garanties">
+    <div class="container-page py-8">
+      {/* Mobile : une carte. À partir de `lg` : la carte perd son cadre et
+          s'étale en quatre colonnes sur la bande blanche de la section. */}
+      <ul
+        class="grid gap-4 rounded-card border border-line bg-white p-5
+               lg:grid-cols-4 lg:gap-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
+      >
+        {items.map((item) => <ReassuranceItem {...item} />)}
+      </ul>
+    </div>
   </section>
 ) : (
   <ul class="card card-pad grid gap-4">
-    {items.map((item) => (
-      <li class="flex items-start gap-3.5">
-        <span
-          class:list={[
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-chip',
-            item.tone,
-          ]}
-          aria-hidden="true"
-        >
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d={item.path} />
-          </svg>
-        </span>
-        <span class="leading-snug">
-          <span class="block text-body font-semibold text-ink">{item.label}</span>
-          <span class="block text-caption text-taupe">{item.detail}</span>
-        </span>
-      </li>
-    ))}
+    {items.map((item) => <ReassuranceItem {...item} />)}
   </ul>
 )}
