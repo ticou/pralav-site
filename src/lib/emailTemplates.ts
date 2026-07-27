@@ -6,30 +6,31 @@
  * `tailwind.config.mjs` — le rouge reste réservé à la marque et aux actions.
  */
 
-import { site } from '../data/site';
+import { site } from "../data/site";
 
-const primary = '#E8232B';
-const primaryDark = '#C2151C';
-const accent = '#F7A81B';
-const ink = '#2E1F18';
-const cream = '#FCFAF6';
-const taupe = '#7C6656';
-const line = '#E9DECE';
+const primary = "#E8232B";
+const primaryDark = "#C2151C";
+const accent = "#F7A81B";
+const ink = "#2E1F18";
+const cream = "#FCFAF6";
+const taupe = "#7C6656";
+const line = "#E9DECE";
 
-const fontStack = "'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
+const fontStack =
+  "'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 /** Échappe le HTML : tout ce qui vient d'un formulaire passe par là. */
 function esc(value: unknown): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function money(amount: number): string {
-  return `${Number(amount || 0).toLocaleString('fr-FR')} FCFA`;
+  return `${Number(amount || 0).toLocaleString("fr-FR")} FCFA`;
 }
 
 function layout(title: string, content: string): string {
@@ -66,7 +67,7 @@ function layout(title: string, content: string): string {
                 &copy; ${new Date().getFullYear()} ${esc(site.company)} &mdash; ${esc(site.name)}. Tous droits r&eacute;serv&eacute;s.
               </p>
               <p style="margin:0;">
-                <a href="${site.url}" style="color:${accent};font-size:12px;text-decoration:none;">${esc(site.url.replace('https://', ''))}</a>
+                <a href="${site.url}" style="color:${accent};font-size:12px;text-decoration:none;">${esc(site.url.replace("https://", ""))}</a>
                 &nbsp;&middot;&nbsp;
                 <a href="tel:${esc(site.phone)}" style="color:${accent};font-size:12px;text-decoration:none;">${esc(site.phoneDisplay)}</a>
               </p>
@@ -93,7 +94,7 @@ function sectionTitle(text: string): string {
 }
 
 const notFilled = (feminine = false) =>
-  `<span style="color:${taupe};font-weight:400;">Non renseign&eacute;${feminine ? 'e' : ''}</span>`;
+  `<span style="color:${taupe};font-weight:400;">Non renseign&eacute;${feminine ? "e" : ""}</span>`;
 
 // ─── Commande ─────────────────────────────────────────────
 
@@ -116,7 +117,7 @@ export function orderEmail(
   customer: OrderCustomer,
   items: OrderItem[],
   total: number,
-  deliveryFee?: number
+  deliveryFee?: number,
 ): string {
   const itemRows = (items || [])
     .map(
@@ -125,9 +126,9 @@ export function orderEmail(
       <td style="padding:12px 14px;font-size:15px;color:${ink};border-top:1px solid ${line};">${esc(item.name)}</td>
       <td style="padding:12px 14px;font-size:15px;color:${taupe};text-align:center;border-top:1px solid ${line};">&times;${esc(item.quantity)}</td>
       <td style="padding:12px 14px;font-size:15px;font-weight:600;color:${ink};text-align:right;border-top:1px solid ${line};white-space:nowrap;">${money(item.price * item.quantity)}</td>
-    </tr>`
+    </tr>`,
     )
-    .join('');
+    .join("");
 
   const content = `
     <p style="font-size:20px;font-weight:600;color:${ink};margin:0 0 6px;">Nouvelle commande re&ccedil;ue</p>
@@ -142,17 +143,17 @@ export function orderEmail(
       </tr>
     </table>
 
-    ${sectionTitle('Client')}
+    ${sectionTitle("Client")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-radius:16px;">
-      ${infoRow('Nom', esc(customer?.name))}
-      ${infoRow('T&eacute;l&eacute;phone', `<a href="tel:${esc(customer?.phone)}" style="color:${primary};text-decoration:none;font-weight:600;">${esc(customer?.phone)}</a>`)}
-      ${infoRow('Email', customer?.email ? `<a href="mailto:${esc(customer.email)}" style="color:${primary};text-decoration:none;">${esc(customer.email)}</a>` : notFilled())}
-      ${infoRow('Adresse', customer?.address ? esc(customer.address) : notFilled(true))}
-      ${infoRow('Commune', customer?.commune ? esc(customer.commune) : notFilled(true))}
-      ${customer?.note ? infoRow('Note', esc(customer.note)) : ''}
+      ${infoRow("Nom", esc(customer?.name))}
+      ${infoRow("Téléphone", `<a href="tel:${esc(customer?.phone)}" style="color:${primary};text-decoration:none;font-weight:600;">${esc(customer?.phone)}</a>`)}
+      ${infoRow("Email", customer?.email ? `<a href="mailto:${esc(customer.email)}" style="color:${primary};text-decoration:none;">${esc(customer.email)}</a>` : notFilled())}
+      ${infoRow("Adresse", customer?.address ? esc(customer.address) : notFilled(true))}
+      ${infoRow("Commune", customer?.commune ? esc(customer.commune) : notFilled(true))}
+      ${customer?.note ? infoRow("Note", esc(customer.note)) : ""}
     </table>
 
-    ${sectionTitle('Articles command&eacute;s')}
+    ${sectionTitle("Articles commandés")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-radius:16px;">
       <tr>
         <td style="padding:10px 14px;font-size:11px;letter-spacing:0.11em;text-transform:uppercase;color:${taupe};">Produit</td>
@@ -162,10 +163,10 @@ export function orderEmail(
       ${itemRows}
       ${
         deliveryFee === undefined
-          ? ''
+          ? ""
           : `<tr>
         <td colspan="2" style="padding:12px 14px;font-size:15px;color:${taupe};text-align:right;border-top:1px solid ${line};">Livraison</td>
-        <td style="padding:12px 14px;font-size:15px;font-weight:600;text-align:right;white-space:nowrap;border-top:1px solid ${line};color:${deliveryFee > 0 ? ink : '#1E8A54'};">${deliveryFee > 0 ? money(deliveryFee) : 'Offerte'}</td>
+        <td style="padding:12px 14px;font-size:15px;font-weight:600;text-align:right;white-space:nowrap;border-top:1px solid ${line};color:${deliveryFee > 0 ? ink : "#1E8A54"};">${deliveryFee > 0 ? money(deliveryFee) : "Offerte"}</td>
       </tr>`
       }
       <tr>
@@ -179,7 +180,7 @@ export function orderEmail(
     </p>
   `;
 
-  return layout('Nouvelle commande', content);
+  return layout("Nouvelle commande", content);
 }
 
 // ─── Contact ──────────────────────────────────────────────
@@ -189,26 +190,26 @@ export function contactEmail(
   phone: string,
   email: string,
   subject: string,
-  message: string
+  message: string,
 ): string {
   const content = `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-left:4px solid ${primary};border-radius:16px;">
       <tr>
         <td style="padding:20px 24px;">
-          <p style="font-size:18px;font-weight:600;color:${ink};margin:0 0 4px;">${subject ? esc(subject) : 'Sans sujet'}</p>
+          <p style="font-size:18px;font-weight:600;color:${ink};margin:0 0 4px;">${subject ? esc(subject) : "Sans sujet"}</p>
           <p style="font-size:13px;color:${taupe};margin:0;">de ${esc(name)}</p>
         </td>
       </tr>
     </table>
 
-    ${sectionTitle('Coordonn&eacute;es')}
+    ${sectionTitle("Coordonnées")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-radius:16px;">
-      ${infoRow('Nom', esc(name))}
-      ${infoRow('T&eacute;l&eacute;phone', phone ? `<a href="tel:${esc(phone)}" style="color:${primary};text-decoration:none;font-weight:600;">${esc(phone)}</a>` : notFilled())}
-      ${infoRow('Email', email ? `<a href="mailto:${esc(email)}" style="color:${primary};text-decoration:none;">${esc(email)}</a>` : notFilled())}
+      ${infoRow("Nom", esc(name))}
+      ${infoRow("Téléphone", phone ? `<a href="tel:${esc(phone)}" style="color:${primary};text-decoration:none;font-weight:600;">${esc(phone)}</a>` : notFilled())}
+      ${infoRow("Email", email ? `<a href="mailto:${esc(email)}" style="color:${primary};text-decoration:none;">${esc(email)}</a>` : notFilled())}
     </table>
 
-    ${sectionTitle('Message')}
+    ${sectionTitle("Message")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-radius:16px;">
       <tr>
         <td style="padding:18px 22px;">
@@ -220,13 +221,13 @@ export function contactEmail(
     ${
       email
         ? `<p style="text-align:center;margin:28px 0 0;">
-      <a href="mailto:${esc(email)}?subject=${encodeURIComponent(`Re: ${subject || 'Votre message'}`)}" style="display:inline-block;background-color:${primary};color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:13px 32px;border-radius:10px;">R&eacute;pondre par email</a>
+      <a href="mailto:${esc(email)}?subject=${encodeURIComponent(`Re: ${subject || "Votre message"}`)}" style="display:inline-block;background-color:${primary};color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;padding:13px 32px;border-radius:10px;">R&eacute;pondre par email</a>
     </p>`
-        : ''
+        : ""
     }
   `;
 
-  return layout('Nouveau message', content);
+  return layout("Nouveau message", content);
 }
 
 // ─── Avis ─────────────────────────────────────────────────
@@ -236,23 +237,23 @@ export function reviewEmail(
   productName: string,
   name: string,
   rating: number,
-  comment: string
+  comment: string,
 ): string {
   const score = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
   const stars =
-    `<span style="color:${accent};">${'&#9733;'.repeat(score)}</span>` +
-    `<span style="color:${line};">${'&#9733;'.repeat(5 - score)}</span>`;
+    `<span style="color:${accent};">${"&#9733;".repeat(score)}</span>` +
+    `<span style="color:${line};">${"&#9733;".repeat(5 - score)}</span>`;
 
   const content = `
     <p style="font-size:32px;margin:0;letter-spacing:6px;text-align:center;">${stars}</p>
     <p style="font-size:28px;font-weight:700;color:${ink};margin:8px 0 0;text-align:center;">${score}/5</p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;background-color:${cream};border:1px solid ${line};border-radius:16px;">
-      ${infoRow('Produit', `<strong>${esc(productName)}</strong> <span style="color:${taupe};font-size:12px;">(${esc(productId)})</span>`)}
-      ${infoRow('Client', esc(name))}
+      ${infoRow("Produit", `<strong>${esc(productName)}</strong> <span style="color:${taupe};font-size:12px;">(${esc(productId)})</span>`)}
+      ${infoRow("Client", esc(name))}
     </table>
 
-    ${sectionTitle('Commentaire')}
+    ${sectionTitle("Commentaire")}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${cream};border:1px solid ${line};border-left:4px solid ${accent};border-radius:16px;">
       <tr>
         <td style="padding:20px 24px;">
@@ -267,5 +268,5 @@ export function reviewEmail(
     </p>
   `;
 
-  return layout('Nouvel avis client', content);
+  return layout("Nouvel avis client", content);
 }
